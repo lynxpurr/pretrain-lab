@@ -5,6 +5,8 @@
 > 本报告面向"完整经历一次小模型全生命周期"的复盘叙事：设定 → 数据 → 预训练 → SFT 数据五轮迭代 → 评测 → LoRA 对比 → 部署 → 成本 → 经验。
 > 历史 commit 说明：早期 commit message 使用 `day-N` 并可能含初步结论；以本报告 §13 与 [HISTORY.md](HISTORY.md) 为准。
 > 证据链：`reports/`（每次 run 三分 = 摘要 md + 曲线 csv + 原始 log，只增不改）。
+>
+> **2026-12-18 后续**：本报告为 3B 时代定稿，正文不再改写。此后项目完成了 30B token 数据升级（manifest 管线）→ 同配方重训（受控对比 G1–G4 PASS）→ 部署切换 `zhenlm-140m-sft-v2e-30b-q8` → HF 公开发布；见 [CHANGELOG.md](CHANGELOG.md) [1.1.0]、[docs/evaluation.md](docs/evaluation.md) §10 与 `reports/2026-12-1*`。
 
 ## 0. 成绩单（TL;DR）
 

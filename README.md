@@ -4,34 +4,37 @@
 
 This is not a competitive open model. It is a complete, reproducible pipeline:
 tokenizer → 3B-token pre-training → six SFT iterations → LoRA ablations →
-GGUF/Ollama deployment, with every run's evidence in [`reports/`](reports/).
+manifest-driven 30B-token re-training → GGUF/Ollama deployment, with every
+run's evidence in [`reports/`](reports/).
 The evaluation section documents the contamination finding, the
 deduplication-checker fix, the 90-question holdout, the 47-question second
 review, and the failure modes (math, translation).
 
 **Naming**: **ZhenLM** (真) is the model family; "140M" is the family label
-(exact 137,847,552 params); the deployed SFT variant is **v2e**.
+(exact 137,847,552 params); the deployed SFT variant is **v2e-30b**
+(30B-token base; the 3B-era **v2e** remains published).
 This repository is the `pretrain-lab` project.
 
 - **Model**: **ZhenLM-140M** · 137,847,552 params · d_model 768 · 16 layers · 12 heads · RoPE + RMSNorm + SwiGLU + tied embeddings · 32k BPE · context 1024
-- **Pre-training**: 3.0B tokens (English 60% FineWeb-Edu / Chinese 40% minimind) · 16h07m41s · validation loss **2.7709**
-- **SFT**: 250M tokens, assistant-only mask, six variants · deployed **ZhenLM-140M-SFT-v2e** (val 1.6065, repetition-4 **0.055**)
+- **Pre-training**: v1 3.0B tokens (FineWeb-Edu/minimind, 16 h, val 2.7709) · v2 **30B tokens** — FineWeb-Edu + Cosmopedia v2 (en 59.9%) / SkyPile-150B (zh 40.1%) — 6.83 d · val **2.7868**
+- **SFT**: 250M tokens, assistant-only mask · deployed **ZhenLM-140M-SFT-v2e-30b** (SFT val **1.4848**, holdout rep-4 **0.106**)
 - **Hardware**: one RTX 5070 Ti 16GB · single-GPU, local
-- **Deployment**: Q8_0 GGUF (174 MB) → Ollama (`zhenlm-140m-sft-v2e-q8`) → zero-dependency local chat page
+- **Deployment**: Q8_0 GGUF (166 MiB) → Ollama (`zhenlm-140m-sft-v2e-30b-q8`) → zero-dependency local chat page
 
 ## Quick start
 
-Weights and GGUF: [`lynxpurr/ZhenLM-140M-SFT-v2e`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e) ·
-[`...-GGUF`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-GGUF). To build
-from source, see [`docs/reproduction.md`](docs/reproduction.md).
+Weights and GGUF: [`lynxpurr/ZhenLM-140M-SFT-v2e-30b`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-30b) ·
+[`...-GGUF`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-30b-GGUF)
+(predecessor: [`ZhenLM-140M-SFT-v2e`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e)).
+To build from source, see [`docs/reproduction.md`](docs/reproduction.md).
 
 ### Ollama + GGUF (recommended)
 
 ```bash
 bash scripts/download_model.sh
-( cd models/ZhenLM-140M-SFT-v2e-GGUF && \
-  OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-q8 \
-  -f Modelfile-ZhenLM-140M-SFT-v2e-q8 )
+( cd models/ZhenLM-140M-SFT-v2e-30b-GGUF && \
+  OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-30b-q8 \
+  -f Modelfile-ZhenLM-140M-SFT-v2e-30b-q8 )
 bash scripts/run_demo.sh                # http://127.0.0.1:7860
 ```
 
@@ -43,7 +46,7 @@ uv pip install --python .venv-pre/bin/python -r requirements-hf.txt
 .venv-pre/bin/python - <<'PY'
 from transformers import AutoModelForCausalLM, AutoTokenizer
 import torch
-repo = "lynxpurr/ZhenLM-140M-SFT-v2e"
+repo = "lynxpurr/ZhenLM-140M-SFT-v2e-30b"
 tok = AutoTokenizer.from_pretrained(repo)
 model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.float16)
 messages = [{"role": "user", "content": "请用一句话介绍杭州。"}]
@@ -53,8 +56,8 @@ print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True
 PY
 ```
 
-Build from source: [`docs/reproduction.md`](docs/reproduction.md) (~38 GB data,
-~16 h pre-training).
+Build from source: [`docs/reproduction.md`](docs/reproduction.md) (v2 30B:
+~166 GB data, ~6.8 d pre-training; v1 3B: ~38 GB, ~16 h).
 
 ## Results
 
@@ -88,11 +91,27 @@ repetition rate (lower is better).
 The capability blocks are the acceptance unit; single-question fixes do not
 generalize.
 
+### 30B re-train (2026-12-18) — controlled comparison
+
+The v2e SFT recipe re-trained on a 30B-token base (only the pre-training
+corpus differs; same data, SHA-verified). What is robust (identical data and
+protocol, no scoring noise): SFT val loss 1.6065 → **1.4848** (PPL 4.847 →
+4.320), holdout rep-4 0.138 → **0.106**. Block-level: translation 4/14 →
+**7/14**; **calibration 6/6 → 4/6** — the 30B model fabricates future-event
+specifics (e.g. Olympics host cities) where v2e refused; math 1/14 flat.
+The holdout-90 difference (59 → 60) is noise (McNemar p≈1.0). Two
+calibration-fix rounds failed and are kept as negative results (zero-sum at
+140M). See [`docs/evaluation.md`](docs/evaluation.md) §10 and
+`reports/2026-12-18-sft-v2e-30b.md`.
+
 ## Limits
 
 - **Math**: memorized a few dev answers, not arithmetic.
 - **Translation**: learned a handful of instruction patterns; `Knowledge is power` often comes back in English.
-- **Knowledge**: 140M / 3B tokens ≈ GPT-2-level; it will hallucinate names, dates, and details.
+- **Knowledge**: 140M parameters (3B and 30B tokens both) ≈ GPT-2-level; it
+  will hallucinate names, dates, and details. The 30B model is more fluent
+  but states wrong specifics more confidently (e.g. "Toronto" as Canada's
+  capital, invented future Olympics hosts).
 - **Identity**: the SFT corpus comes from minimind; it often identifies as "minimind" even with greedy decoding.
 - **Context / safety**: 1024 tokens; no safety tuning, no RLHF, no bias evaluation.
 
@@ -116,7 +135,10 @@ generalize.
 bash scripts/setup.sh
 bash scripts/download_data.sh
 .venv-pre/bin/python -I tools/train_tokenizer.py   # 32k BPE
-.venv-pre/bin/python -I tools/build_shards.py      # 3B-token memmap
+.venv-pre/bin/python -I tools/build_shards.py      # 3B-token memmap (legacy mode)
+.venv-pre/bin/python -I tools/build_shards.py --manifest data/manifests/zhenlm-140m-30b.json \
+  --out-dir data/shards-zhenlm-140m-30b-v2 --report-csv reports/<date>-build30b.csv
+# ^ 30B v2 build (manifest mode; sources/weights/targets live in the manifest)
 # pre-training / SFT commands: docs/reproduction.md
 bash scripts/reproduce_eval.sh                     # dev + 90-question holdout
 ```
@@ -147,7 +169,8 @@ McNemar).
 
 - **Code and model weights**: Apache License 2.0 — see [`LICENSE`](LICENSE).
 - **Documentation and evaluation sets**: CC BY 4.0 — see [`docs/LICENSE-CC-BY-4.0.txt`](docs/LICENSE-CC-BY-4.0.txt) and [`data/LICENSE`](data/LICENSE).
-- **Upstream data**: FineWeb-Edu (ODC-BY 1.0, Common Crawl ToU) and
+- **Upstream data**: FineWeb-Edu (ODC-BY 1.0, Common Crawl ToU), Cosmopedia
+  v2 (ODC-BY), SkyPile-150B (**Skywork Community License**), and
   minimind_dataset (Apache-2.0). See [`NOTICE`](NOTICE).
 - If you use this project, cite it via [`CITATION.cff`](CITATION.cff).
 
@@ -156,8 +179,9 @@ McNemar).
 Architecture and data-format ideas from
 [minimind](https://github.com/jingyaogong/minimind) (Apache-2.0) and
 [nanoGPT](https://github.com/karpathy/nanoGPT) (MIT); GGUF layout conventions
-from [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT); data from
-[FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) and
+from [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT); the v2 30B
+mixture follows the SmolLM-corpus recipe (FineWeb-Edu + Cosmopedia) extended
+with SkyPile-150B for Chinese; SFT seed data from
 [minimind_dataset](https://huggingface.co/datasets/jingyaogong/minimind_dataset).
 
 *This is a learning/research artifact. It is not affiliated with, endorsed by,

@@ -1,5 +1,7 @@
 # Model Card — ZhenLM 140M（SFT v2e，部署 Q8_0）
 
+> **⚠️ 本卡为 3B 时代（v2e）的历史卡。现行部署/发布变体是 v2e-30b（2026-12-18 起）：30B token 底座重训同配方，Ollama `zhenlm-140m-sft-v2e-30b-q8`，HF 卡见 [`lynxpurr/ZhenLM-140M-SFT-v2e-30b`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-30b)。30B 受控对比结论：loss/PPL/rep-4 稳健改善，翻译 +3、校准 −2（详见仓库 README「30B 重训」节）。**
+
 > 一个**从零训练**（自包含实现）的中英双语 ~140M 小模型：3B token 预训练 + 250M token SFT。定位 = 学习/本地 demo，**不是**生产模型，也不对标开源大模型。**部署模型 = `zhenlm-140m-sft-v2e-q8`**（2026-11-20 起；v2 全 tag 保留可回滚）。
 >
 > **命名**：**ZhenLM**（真，true/honest）是模型家族；"140M" 是家族标签，精确参数 137,847,552；部署变体为 **SFT v2e**。本仓库是 `pretrain-lab` 项目。

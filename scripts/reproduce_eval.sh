@@ -3,18 +3,19 @@
 #
 #   bash scripts/reproduce_eval.sh [checkpoint.pt]
 #
-# Default checkpoint: out/sft-v2e/last.pt; if absent, the downloaded copy at
-# models/ZhenLM-140M-SFT-v2e/last.pt is used.
+# Default checkpoint: out/sft-v2e-30b/last.pt (the deployed v1.1 model); if
+# absent, the downloaded copy at models/ZhenLM-140M-SFT-v2e-30b/last.pt is
+# used. Pass out/sft-v2e/last.pt to reproduce the previous 3B-base release.
 # The released .pt checkpoint is published on Hugging Face together with the
 # HF/safetensors format (the GGUF path is for inference only).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-CKPT="${1:-out/sft-v2e/last.pt}"
+CKPT="${1:-out/sft-v2e-30b/last.pt}"
 DATE="${DATE:-$(date +%Y-%m-%d)}"
 
 if [ ! -f "$CKPT" ] && [ $# -eq 0 ]; then
-  DOWNLOADED="models/ZhenLM-140M-SFT-v2e/last.pt"
+  DOWNLOADED="models/ZhenLM-140M-SFT-v2e-30b/last.pt"
   if [ -f "$DOWNLOADED" ]; then
     CKPT="$DOWNLOADED"
   fi
@@ -30,14 +31,14 @@ mkdir -p reports
 
 echo "[eval] dev set (18 questions + PPL)"
 .venv-pre/bin/python -I tools/eval.py \
-  --ckpt "v2e=$CKPT" --out "reports/${DATE}-eval-dev.md"
+  --ckpt "v2e-30b=$CKPT" --out "reports/${DATE}-eval-dev.md"
 .venv-pre/bin/python -I tools/eval_format.py \
   --csv "reports/${DATE}-eval-dev.csv" \
   --out "reports/${DATE}-eval-dev-rubric.md"
 
 echo "[eval] holdout v3 (90 questions, skip PPL)"
 .venv-pre/bin/python -I tools/eval.py \
-  --ckpt "v2e=$CKPT" \
+  --ckpt "v2e-30b=$CKPT" \
   --tests data/eval/tests-holdout-v3.json \
   --skip-ppl \
   --out "reports/${DATE}-holdout-v3.md"

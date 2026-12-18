@@ -294,3 +294,46 @@ violation is useless. `build_sft_v2.py` has a built-in self-test for this.
 - The model may reproduce facts from the pre-training/SFT sources; the
   evaluation cannot fully separate "learned ability" from "source knowledge".
 - Single-turn, 1024-token context; no safety or bias evaluation.
+
+## 10. 30B-base controlled comparison (2026-12-18)
+
+After the v1.0.0 release the pre-training corpus was rebuilt 10× (30B
+tokens: FineWeb-Edu `sample-100BT` + Cosmopedia v2 + SkyPile-150B, en:zh
+59.88:40.12) and the **same v2e SFT recipe** was re-run on the new base.
+The comparison is controlled: identical SFT data (SHA-verified), identical
+hyperparameters and steps; only `--init-from` differs. Evaluation ran in
+one session with the same `tools/eval.py`, greedy decoding, and the same
+chat template (`reports/2026-12-18-sft-v2e-30b.md`,
+`reports/2026-12-18-sft30b-vs-v2e-eval-*.md`).
+
+| Metric | v2e (3B base) | v2e-30b | Reading |
+|---|---|---|---|
+| SFT val loss / PPL | 1.6065 / 4.847 | **1.4848 / 4.320** | robust |
+| Pre-train val PPL (3B-era distribution) | 16.192 | **15.807** | robust |
+| holdout rep-4 ↓ | 0.138 | **0.106** | robust |
+| dev rep-4 ↓ | 0.055 | 0.105 | worse (more verbose) |
+| holdout-90 (rule-based) | 59/90 | 60/90 | **noise** (McNemar p≈1.0) |
+| dev-18 (rule-based) | 17/18 | 16/18 | noise |
+| translate block | 4/14 | **7/14** | real block-level gain |
+| calibration block | 6/6 | **4/6** | real regression |
+| math block | 1/14 | 1/14 | flat |
+
+Reading discipline, same as §6.1: loss/PPL/rep-4 on identical data are the
+robust metrics; the +1/90 holdout difference is not evidence of a
+capability jump. The block-level shifts partially cancel (translate +3,
+calibration −2).
+
+**Calibration regression.** The 3B-base v2e refused to invent future-event
+facts; the 30B model confidently fabricates them (2034 Winter Olympics →
+"北京", 2044 Summer Olympics → "东京"). Two targeted fix rounds failed and
+are kept as negative results: `v2h` exposure upweighting (over-refusal
+spillover, holdout 56/90) and `v2i` targeted contrast pairs (calibration
+5/6 but net −5 elsewhere). Conclusion: at 140M parameters, calibration
+fixes are zero-sum; no third round was attempted
+(`reports/2026-12-18-sft-v2h-30b.md`, `...-sft-v2i-30b.md`).
+
+Deployment acceptance was a 28-question blind side-by-side packet plus
+hands-on use, followed by the Q8_0 deploy switch
+(`reports/2026-12-18-deploy-review-side-by-side.md`,
+`reports/2026-12-18-deploy-v2e30b.md`). Quantization fidelity on the new
+model: F16 6/6 verbatim vs PyTorch greedy; Q8_0 5/6 + 1 tail variant.

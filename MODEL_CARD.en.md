@@ -18,10 +18,20 @@ tags:
   - zhenlm
 datasets:
   - HuggingFaceFW/fineweb-edu
+  - HuggingFaceTB/smollm-corpus
+  - Skywork/SkyPile-150B
   - jingyaogong/minimind_dataset
 ---
 
 # ZhenLM 140M — SFT v2e
+
+> **⚠️ This is the historical card of the 3B-era v2e model. The currently
+> deployed/published variant is v2e-30b (since 2026-12-18): the same SFT
+> recipe re-trained on a 30B-token base, Ollama
+> `zhenlm-140m-sft-v2e-30b-q8`, HF card at
+> [`lynxpurr/ZhenLM-140M-SFT-v2e-30b`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-30b).
+> Controlled-comparison summary: robust loss/PPL/rep-4 gains, translation +3,
+> calibration −2 (see the "30B re-train" section of the repo README).**
 
 A **from-scratch** Chinese–English decoder-only language model:
 137,847,552 parameters, 3B-token pre-training, 250M-token SFT, trained on a

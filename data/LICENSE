@@ -5,6 +5,10 @@ The following upstream datasets retain their original licenses:
 
 - **FineWeb-Edu** — ODC-BY 1.0, subject to the Common Crawl Terms of Use.
   https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu
+- **Cosmopedia v2** — ODC-BY per the smollm-corpus dataset card.
+  https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus
+- **SkyPile-150B** — **Skywork Community License**.
+  https://huggingface.co/datasets/Skywork/SkyPile-150B
 - **minimind_dataset** — Apache License 2.0.
   https://huggingface.co/datasets/jingyaogong/minimind_dataset
 
@@ -21,7 +25,8 @@ The following artifacts created by this project are licensed under
 Attribution: "pretrain-lab evaluation sets and synthetic samples,
 Copyright 2026 lynxpurr, CC BY 4.0."
 
-The built SFT mixtures (`data/sft-mix*/*.bin`) are derived from
-minimind_dataset (Apache-2.0) and the synthetic samples above; they are
-not committed to this repository. If you rebuild or redistribute them,
-keep the upstream attribution and license notices.
+The built training artifacts (`data/shards*` pre-training memmaps and
+`data/sft-mix*/*.bin` SFT mixtures) are derived from the upstream
+datasets above and the synthetic samples; they are not committed to this
+repository. If you rebuild or redistribute them, keep the upstream
+attribution and license notices.

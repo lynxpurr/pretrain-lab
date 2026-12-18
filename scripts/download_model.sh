@@ -3,14 +3,16 @@
 #
 #   bash scripts/download_model.sh
 #
-# The repositories below are the v1.0 release locations. Override them if you
-# host the model under different names.
+# Defaults are the v1.1 release (v2e-30b, 30B-token base, deployed since
+# 2026-12-18). For the previous 3B-base release set:
+#   HF_REPO=lynxpurr/ZhenLM-140M-SFT-v2e \
+#   HF_GGUF_REPO=lynxpurr/ZhenLM-140M-SFT-v2e-GGUF bash scripts/download_model.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 HF_CLI="${HF_CLI:-hf}"
-HF_REPO="${HF_REPO:-lynxpurr/ZhenLM-140M-SFT-v2e}"
-HF_GGUF_REPO="${HF_GGUF_REPO:-lynxpurr/ZhenLM-140M-SFT-v2e-GGUF}"
+HF_REPO="${HF_REPO:-lynxpurr/ZhenLM-140M-SFT-v2e-30b}"
+HF_GGUF_REPO="${HF_GGUF_REPO:-lynxpurr/ZhenLM-140M-SFT-v2e-30b-GGUF}"
 
 if ! command -v "$HF_CLI" >/dev/null 2>&1; then
   echo "[model] '$HF_CLI' CLI not found. Install it with:" >&2
@@ -36,5 +38,5 @@ echo "  GGUF files : models/$(basename "$HF_GGUF_REPO")"
 echo
 echo "Create an Ollama model from the Q8 GGUF (the Modelfile uses a relative FROM):"
 echo "  ( cd models/$(basename "$HF_GGUF_REPO") && \\"
-echo "    OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-q8 \\"
-echo "    -f Modelfile-ZhenLM-140M-SFT-v2e-q8 )"
+echo "    OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-30b-q8 \\"
+echo "    -f Modelfile-ZhenLM-140M-SFT-v2e-30b-q8 )"

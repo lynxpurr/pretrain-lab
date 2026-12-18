@@ -1,6 +1,18 @@
-# Release artifact fingerprints (2026-11-21)
+# Release artifact fingerprints (2026-11-21; v2e-30b appended 2026-12-18)
 # Verify with: sha256sum -c RELEASE_SHA256SUMS
 # These files are gitignored (out/); the manifest is tracked for release checks.
+#
+# --- v2e-30b (deployed/published since 2026-12-18) ---
+# staging dirs: out/hf-release-v2e-30b/ (main) and out/hf-gguf-release-v2e-30b/
+# HF: lynxpurr/ZhenLM-140M-SFT-v2e-30b commit 73ac2b55fc9c8dee1d1c03f603434b3dd5170b56
+#     lynxpurr/ZhenLM-140M-SFT-v2e-30b-GGUF commit f450ea0eaaa774622e9b499257a629a735ff7950
+# anonymous download verified: byte-exact, sha256 match (reports/2026-12-18-hf-release-v2e30b.md)
+be109a4183be08b251fdb703b2cb609991d22f4f6d1e5f2489690ac4f9bc3612  out/hf-release-v2e-30b/model.safetensors
+0177c3a1522fdd4894862f9225629a289fbad1f292299bc49f94b4fae808c649  out/hf-release-v2e-30b/last.pt
+ecc31bfc1e5ff22bc13fd623080e78b0c5a4c5ca088f1b777849bb54d6956f971  out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf
+dc2a5f5382684868ed0425fba8430685265472e7500de6f3bc9c6205d4b02db0  out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-f16.gguf
+#
+# --- v2e (3B base, previous release 2026-11-21; still published) ---
 7d1c2f0c4657c2a232d0db76a1d6e82af0dfb9c380631480a774ccff3c496de2  out/hf-sft-v2e/model.safetensors
 349dda627876cb2fa7af0ecbc63dcee14135db5343fa4c2f4198b3bc6d30cc1b  out/hf-sft-v2e/config.json
 8b64b66898eef9f5ed4815ad41cadacabc49799b950e9360863798ac5fd16fd5  out/gguf/ZhenLM-140M-SFT-v2e-Q8_0.gguf

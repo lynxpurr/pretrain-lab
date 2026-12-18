@@ -9,6 +9,59 @@ The project follows a "evidence first" convention: every run has a summary
 
 > Release notes: [v1.0.0](docs/release-notes-v1.0.0.md).
 
+## [1.1.0] — 30B re-train, deploy switch, HF publication (2026-12-18)
+
+### Added
+- Manifest-driven data pipeline: `data/manifests/zhenlm-140m-30b.json`
+  (98 files / 166.5 GB, per-file revision + LFS SHA-256, receipt 98/98 ok),
+  `tools/download_manifest.py` (resume + verification), and manifest mode in
+  `tools/build_shards.py` (weighted multi-source deficit scheduler, per-source
+  val split, cross-dump dedup).
+- v2 30B-token pre-training corpus build: FineWeb-Edu `sample-100BT` (35
+  files) + Cosmopedia v2 (18 files) + SkyPile-150B (45 files), en:zh
+  59.88:40.12; attempt 1 (ratio FAIL: SkyPile source exhausted, 13.40%
+  cross-dump dedup) rejected per frozen spec and deleted; attempt 2 PASS.
+- 30B pre-training run: 457,764 steps / 30,000,000,000 tokens / 6.83 days /
+  0 interruptions, val loss 2.7868 (`reports/2026-12-11-zhenlm-140m-30b.md`).
+- Controlled SFT comparison on the 30B base (only `--init-from` differs;
+  G1–G4 all PASS per frozen spec): SFT val 1.4848 vs 1.6065, holdout rep-4
+  0.106 vs 0.138, translation 7/14 vs 4/14, **calibration 4/6 vs 6/6**,
+  math 1/14 flat; holdout-90 60 vs 59 is noise (McNemar p≈1.0)
+  (`reports/2026-12-18-sft-v2e-30b.md`).
+- Two calibration-fix rounds, both FAIL and kept as negative results:
+  v2h exposure upweighting (over-refusal spillover, 56/90) and v2i targeted
+  contrast pairs (calibration 5/6 but net −5). Conclusion: at 140M,
+  calibration fixes are zero-sum; no third round.
+- `tools/chat_pt.py`: terminal chat with any `.pt` checkpoint (same template
+  as eval; `--temperature 0` for greedy reproduction).
+- Hugging Face publication of the deployed model:
+  [`lynxpurr/ZhenLM-140M-SFT-v2e-30b`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-30b)
+  (safetensors + `last.pt` for eval reproduction + model card + NOTICE with
+  SkyPile Skywork Community License / ODC-BY attributions) and
+  [`...-30b-GGUF`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-30b-GGUF)
+  (Q8_0 + F16 + Modelfiles). Anonymous download verified (byte-exact,
+  SHA256 match; `reports/2026-12-18-hf-release-v2e30b.md`).
+
+### Changed
+- **Deployment default switched** from `zhenlm-140m-sft-v2e-q8` (3B base) to
+  **`zhenlm-140m-sft-v2e-30b-q8`** (Q8_0, 166 MiB); F16 tag and all v2e tags
+  kept, rollback < 1 min. Fidelity: F16 6/6 verbatim vs PyTorch greedy, Q8
+  5/6 + 1 tail variant (`reports/2026-12-18-deploy-v2e30b.md`).
+- Root `NOTICE` and `data/LICENSE` now list all four upstream datasets,
+  including Cosmopedia v2 (ODC-BY) and SkyPile-150B (Skywork Community
+  License).
+- `README.md` / `README.zh.md`, `MODEL_CARD.md` / `MODEL_CARD.en.md`,
+  `RELEASE_SHA256SUMS`, `docs/evaluation.md` §10, `HISTORY.md` refreshed for
+  the 30B line; `scripts/download_model.sh` and `scripts/reproduce_eval.sh`
+  default to the v2e-30b artifacts (v2e remains available via env override /
+  argument).
+- `CITATION.cff` version 1.1.0.
+
+### Known issues
+- The 30B model fabricates future-event specifics (2034/2044 Olympics host
+  cities) where v2e refused — documented in the model card; capacity-level
+  trade-off, not fixed at this scale.
+
 ## [1.0.0] — public release (2026-11-22)
 
 ### Added

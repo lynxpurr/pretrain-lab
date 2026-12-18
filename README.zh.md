@@ -3,32 +3,35 @@
 **ZhenLM-140M——一张 16GB 显卡从零训出的 137.8M 参数中英小模型。**
 
 这不是一个要和开源大模型竞争的模型，而是一条完整、可复现的训练流程：
-tokenizer → 3B token 预训练 → 六版 SFT → LoRA 消融 → GGUF/Ollama 部署，
-每一步的证据都在 [`reports/`](reports/)。评测部分记录了训练集污染、去重检查器
-假阴性的修复、90 题 holdout、47 题第二复核，以及数学/翻译的失败模式。
+tokenizer → 3B token 预训练 → 六版 SFT → LoRA 消融 → manifest 驱动的 30B token
+重训 → GGUF/Ollama 部署，每一步的证据都在 [`reports/`](reports/)。评测部分记录了
+训练集污染、去重检查器假阴性的修复、90 题 holdout、47 题第二复核，以及数学/翻译
+的失败模式。
 
 **命名**：**ZhenLM**（真）是模型家族；"140M" 是家族标签（精确参数
-137,847,552）；部署变体为 **SFT v2e**。本仓库是 `pretrain-lab` 项目。
+137,847,552）；部署变体为 **SFT v2e-30b**（30B token 底座；3B 时代的 **v2e**
+仍在线）。本仓库是 `pretrain-lab` 项目。
 
 - **模型**：**ZhenLM-140M** · 137,847,552 参数 · d_model 768 · 16 层 · 12 头 · RoPE + RMSNorm + SwiGLU + tied embeddings · 32k BPE · 上下文 1024
-- **预训练**：3.0B token（英文 60% FineWeb-Edu / 中文 40% minimind）· 16h07m41s · val **2.7709**
-- **SFT**：250M token，assistant-only mask，六版 · 部署 **ZhenLM-140M-SFT-v2e**（val 1.6065，rep-4 **0.055**）
+- **预训练**：v1 3.0B token（FineWeb-Edu/minimind，16 h，val 2.7709）· v2 **30B token**——FineWeb-Edu + Cosmopedia v2（英 59.9%）/ SkyPile-150B（中 40.1%）——6.83 天 · val **2.7868**
+- **SFT**：250M token，assistant-only mask · 部署 **ZhenLM-140M-SFT-v2e-30b**（SFT val **1.4848**，holdout rep-4 **0.106**）
 - **硬件**：单卡 RTX 5070 Ti 16GB · 全本地
-- **部署**：Q8_0 GGUF（174 MB）→ Ollama（`zhenlm-140m-sft-v2e-q8`）→ 零依赖本地聊天页
+- **部署**：Q8_0 GGUF（166 MiB）→ Ollama（`zhenlm-140m-sft-v2e-30b-q8`）→ 零依赖本地聊天页
 
 ## 快速开始
 
-权重与 GGUF：[`lynxpurr/ZhenLM-140M-SFT-v2e`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e) ·
-[`...-GGUF`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-GGUF)。从源码构建见
-[`docs/reproduction.md`](docs/reproduction.md)。
+权重与 GGUF：[`lynxpurr/ZhenLM-140M-SFT-v2e-30b`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-30b) ·
+[`...-GGUF`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-30b-GGUF)
+（前身：[`ZhenLM-140M-SFT-v2e`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e)）。
+从源码构建见 [`docs/reproduction.md`](docs/reproduction.md)。
 
 ### Ollama + GGUF（推荐）
 
 ```bash
 bash scripts/download_model.sh
-( cd models/ZhenLM-140M-SFT-v2e-GGUF && \
-  OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-q8 \
-  -f Modelfile-ZhenLM-140M-SFT-v2e-q8 )
+( cd models/ZhenLM-140M-SFT-v2e-30b-GGUF && \
+  OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-30b-q8 \
+  -f Modelfile-ZhenLM-140M-SFT-v2e-30b-q8 )
 bash scripts/run_demo.sh                # http://127.0.0.1:7860
 ```
 
@@ -40,7 +43,7 @@ uv pip install --python .venv-pre/bin/python -r requirements-hf.txt
 .venv-pre/bin/python - <<'PY'
 from transformers import AutoModelForCausalLM, AutoTokenizer
 import torch
-repo = "lynxpurr/ZhenLM-140M-SFT-v2e"
+repo = "lynxpurr/ZhenLM-140M-SFT-v2e-30b"
 tok = AutoTokenizer.from_pretrained(repo)
 model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.float16)
 messages = [{"role": "user", "content": "请用一句话介绍杭州。"}]
@@ -50,8 +53,8 @@ print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True
 PY
 ```
 
-从源码构建：[`docs/reproduction.md`](docs/reproduction.md)（约 38GB 数据，
-~16 小时预训练）。
+从源码构建：[`docs/reproduction.md`](docs/reproduction.md)（v2 30B：约 166GB
+数据、~6.8 天预训练；v1 3B：约 38GB、~16 小时）。
 
 ## 结果
 
@@ -82,11 +85,24 @@ PY
 
 能力块是验收单位；单题修复不代表能力。
 
+### 30B 重训（2026-12-18）——受控对比
+
+v2e 配方在 30B token 底座上重训（唯一变量 = 预训练语料，SFT 数据 SHA 校验
+一致）。**稳健项**（同数据同协议、无评分噪声）：SFT val loss 1.6065 →
+**1.4848**（PPL 4.847 → 4.320）、holdout rep-4 0.138 → **0.106**。能力块：
+翻译 4/14 → **7/14**；**校准 6/6 → 4/6**——30B 模型会编造未公开的未来事件
+细节（如奥运举办城市），v2e 反而会拒答；数学 1/14 持平。holdout-90 差异
+（59 → 60）在噪声内（McNemar p≈1.0）。两轮校准修复均失败，作为负结果留档
+（140M 下零和）。见 [`docs/evaluation.md`](docs/evaluation.md) §10 与
+`reports/2026-12-18-sft-v2e-30b.md`。
+
 ## 限制
 
 - **数学**：记住了几个 dev 答案，不是算术。
 - **翻译**：只学会了少量指令句式；`Knowledge is power` 常被原样回英文。
-- **知识**：140M / 3B token ≈ GPT-2 级；会编造人名、年份、细节。
+- **知识**：140M 参数（3B 和 30B token 都是）≈ GPT-2 级；会编造人名、年份、
+  细节。30B 模型更流畅，但也会更自信地说错具体细节（如加拿大首都答
+  "Toronto"、编造未来奥运举办城市）。
 - **身份**：SFT 语料来自 minimind，模型常自称 "minimind"（greedy 下也是）。
 - **上下文 / 安全**：1024 token；没有安全对齐、RLHF 或偏差评测。
 
@@ -107,7 +123,10 @@ PY
 bash scripts/setup.sh
 bash scripts/download_data.sh
 .venv-pre/bin/python -I tools/train_tokenizer.py   # 32k BPE
-.venv-pre/bin/python -I tools/build_shards.py      # 3B token memmap
+.venv-pre/bin/python -I tools/build_shards.py      # 3B token memmap（旧模式）
+.venv-pre/bin/python -I tools/build_shards.py --manifest data/manifests/zhenlm-140m-30b.json \
+  --out-dir data/shards-zhenlm-140m-30b-v2 --report-csv reports/<date>-build30b.csv
+# ^ 30B v2 构建（manifest 模式；来源/权重/目标都在 manifest 里）
 # 预训练 / SFT 命令：docs/reproduction.md
 bash scripts/reproduce_eval.sh                     # dev + 90 题 holdout
 ```
@@ -136,15 +155,15 @@ AI 辅助代码与文档；范围、实验、评测与发布由人主导。关�
 
 - **代码与模型权重**：Apache License 2.0 — 见 [`LICENSE`](LICENSE)。
 - **文档与评测集**：CC BY 4.0 — 见 [`docs/LICENSE-CC-BY-4.0.txt`](docs/LICENSE-CC-BY-4.0.txt) 与 [`data/LICENSE`](data/LICENSE)。
-- **上游数据**：FineWeb-Edu（ODC-BY 1.0 + Common Crawl ToU）、minimind_dataset（Apache-2.0）。见 [`NOTICE`](NOTICE)。
+- **上游数据**：FineWeb-Edu（ODC-BY 1.0 + Common Crawl ToU）、Cosmopedia v2（ODC-BY）、SkyPile-150B（**Skywork Community License**）、minimind_dataset（Apache-2.0）。见 [`NOTICE`](NOTICE)。
 - 引用格式见 [`CITATION.cff`](CITATION.cff)。
 
 ## 致谢
 
 架构与数据格式参考 [minimind](https://github.com/jingyaogong/minimind)（Apache-2.0）、
 [nanoGPT](https://github.com/karpathy/nanoGPT)（MIT）；GGUF 布局参考
-[llama.cpp](https://github.com/ggml-org/llama.cpp)（MIT）；数据来自
-[FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) 与
+[llama.cpp](https://github.com/ggml-org/llama.cpp)（MIT）；v2 30B 混合沿 SmolLM-corpus
+配方（FineWeb-Edu + Cosmopedia）并加 SkyPile-150B 中文源；SFT 种子数据来自
 [minimind_dataset](https://huggingface.co/datasets/jingyaogong/minimind_dataset)。
 
 *本项目是学习/研究产物，与上述项目无隶属或背书关系，也不替代它们。*

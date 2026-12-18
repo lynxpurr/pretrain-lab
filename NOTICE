@@ -8,31 +8,50 @@ CC BY 4.0 (see docs/LICENSE-CC-BY-4.0.txt).
 
 1. FineWeb-Edu (English pre-training corpus)
    Source: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu
+   Files: `sample-10BT` (v1 3B-token corpus) and a `sample-100BT` subset
+   (35 of 140 parquet files, v2 30B-token corpus), pinned by revision and
+   SHA-256 in the project's data manifests.
    License: Open Data Commons Attribution License (ODC-BY) 1.0
    Additional terms: Common Crawl Terms of Use
    https://commoncrawl.org/terms-of-use
-   Used as the English portion (60%) of the 3B-token pre-training corpus.
    The raw corpus is NOT redistributed in this repository.
 
-2. minimind_dataset (Chinese pre-training and SFT data)
+2. Cosmopedia v2 (English synthetic pre-training corpus, v2 30B corpus)
+   Source: https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus
+   Files: cosmopedia-v2 subset (18 of 104 files), pinned by revision and
+   SHA-256 in the project's data manifest.
+   License: ODC-BY (per the smollm-corpus dataset card; Cosmopedia v0.1
+   was separately Apache-2.0)
+   The raw corpus is NOT redistributed.
+
+3. SkyPile-150B (Chinese pre-training corpus, v2 30B corpus)
+   Source: https://huggingface.co/datasets/Skywork/SkyPile-150B
+   Files: 45 of 437 jsonl dumps, pinned by revision and SHA-256 in the
+   project's data manifest; cross-dump near-duplicate removal applied.
+   License: Skywork Community License
+   https://huggingface.co/datasets/Skywork/SkyPile-150B/blob/main/LICENSE
+   The raw corpus is NOT redistributed.
+
+4. minimind_dataset (Chinese/English SFT data, and the Chinese portion of
+   the v1 3B-token pre-training corpus)
    Source: https://huggingface.co/datasets/jingyaogong/minimind_dataset
    License: Apache License, Version 2.0
-   Used as the Chinese portion of the pre-training corpus and as the
-   instruction-tuning seed data. The raw dataset is NOT redistributed.
+   Used as the instruction-tuning seed data (`sft_t2t_mini`). The raw
+   dataset is NOT redistributed.
 
-3. minimind (reference implementation)
+5. minimind (reference implementation)
    Source: https://github.com/jingyaogong/minimind
    License: Apache License, Version 2.0
    Referenced for component selection (RoPE/RMSNorm/SwiGLU/tied embeddings).
    No source code is copied verbatim.
 
-4. nanoGPT (reference implementation)
+6. nanoGPT (reference implementation)
    Source: https://github.com/karpathy/nanoGPT
    License: MIT License, Copyright (c) 2022 Andrej Karpathy
    Referenced for the transformer block skeleton and memmap data loading
    pattern. No source code is copied verbatim.
 
-5. llama.cpp (GGUF format and q/k permutation reference)
+7. llama.cpp (GGUF format and q/k permutation reference)
    Source: https://github.com/ggml-org/llama.cpp
    License: MIT License
    The GGUF export script follows llama.cpp's LlamaModel.permute layout
@@ -43,7 +62,8 @@ transformers/tokenizers (Apache-2.0), safetensors (Apache-2.0), gguf
 (MIT), Ollama (MIT), NumPy (BSD-3-Clause), Matplotlib (PSF-based).
 
 The model weights are derived from the above training data. Users are
-responsible for complying with the upstream licenses, the Common Crawl
-Terms of Use, and applicable laws when using or redistributing the model
-or its outputs. Model outputs may reproduce or paraphrase training data.
-This is a learning/research artifact, not a production system.
+responsible for complying with the upstream licenses — notably the
+Skywork Community License and the Common Crawl Terms of Use — and
+applicable laws when using or redistributing the model or its outputs.
+Model outputs may reproduce or paraphrase training data. This is a
+learning/research artifact, not a production system.

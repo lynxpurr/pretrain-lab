@@ -4,19 +4,21 @@ title: "ZhenLM: a 140M bilingual language model trained from scratch on one 16GB
 abstract: >-
   ZhenLM-140M is a Chinese-English 137.8M-parameter decoder-only language model
   trained from random initialization (3B-token pre-training, 250M-token SFT,
-  LoRA ablations, GGUF/Ollama demo), on a single RTX 5070 Ti 16GB GPU. The
-  repository includes the full data pipeline, training/evaluation
-  scripts, evidence, and a detailed evaluation report covering contamination
-  discovery, a 90-question holdout, a second review that did not reproduce
-  the claimed improvement, quantization fidelity, and capability limits.
+  LoRA ablations, GGUF/Ollama demo), on a single RTX 5070 Ti 16GB GPU; the
+  deployed variant was re-trained from a manifest-driven 30B-token corpus
+  (FineWeb-Edu + Cosmopedia v2 + SkyPile-150B). The repository includes the
+  full data pipeline, training/evaluation scripts, evidence, and a detailed
+  evaluation report covering contamination discovery, a 90-question holdout,
+  a second review that did not reproduce the claimed improvement,
+  quantization fidelity, and capability limits.
 authors:
   - alias: lynxpurr
     website: "https://github.com/lynxpurr"
 repository-code: "https://github.com/lynxpurr/pretrain-lab"
 url: "https://github.com/lynxpurr/pretrain-lab"
 license: Apache-2.0
-version: 1.0.0
-date-released: "2026-11-22"
+version: 1.1.0
+date-released: "2026-12-18"
 keywords:
   - language-model
   - from-scratch
