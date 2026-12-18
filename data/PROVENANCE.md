@@ -88,6 +88,16 @@
 
 > `RELEASE_SHA256SUMS` 为发布校验清单。HF 导出用 `--tie-embeddings` 省略重复 `lm_head`，参数量 = 137,847,552；PyTorch vs HF greedy 30/30 逐 token 一致。
 
+## v2e-30b HF 公开发布（2026-12-18，Phase 2）
+
+| 件 | 格式 | 规模 | 指纹（sha256 前 16） | 落位 |
+|---|---|---|---|---|
+| v2e-30b HF fp16（tied） | `LlamaForCausalLM` safetensors | 262.9 MiB / 137,847,552 参数 | `be109a4183be08b2` | `out/hf-release-v2e-30b/` → [HF `lynxpurr/ZhenLM-140M-SFT-v2e-30b`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-30b)（含 `last.pt` `0177c3a1522fdd48` 供 eval 复现） |
+| v2e-30b Q8_0 GGUF | GGUF Q8_0（部署默认档） | 166 MiB | `ecc31bfc1e5ff22b` | [HF `…-30b-GGUF`](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-30b-GGUF)（与本地 `out/gguf/` 及 Ollama tag 同字节） |
+| v2e-30b F16 GGUF | GGUF F16 | 311 MiB | `dc2a5f5382684868` | 同上仓 |
+
+> 发布记录 = `reports/2026-12-18-hf-release-v2e30b.md`（模型卡诚实口径：稳健项 loss/PPL/rep-4，噪声项 holdout +1；calibration −2 与两轮修复负结果如实入卡；SkyPile Skywork Community License / ODC-BY 出处在 NOTICE+DATA_LICENSE）。v2e（3B 底座）双仓不动，继续在线。
+
 ## Tokenizer（Day 2 产出）
 
 | 件 | 训练语料 | 词表 | 指纹 | 落位 |
