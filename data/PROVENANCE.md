@@ -12,6 +12,18 @@
 
 > 原始下载层全量指纹 = `data/raw/SHA256SUMS`（17 条，Day 0 记账）；Day 1 字符级切片 = `data/day1-char20m/SHA256SUMS`（3 条）；Day 2 tokenizer = `data/tokenizer-32k/SHA256SUMS`（3 条）；Day 2 memmap 分片 = `data/shards/SHA256SUMS`（7 条）——各层均入库（PLAN §6-6）。
 
+### v2 预训练语料（2026-12-10 下载，manifest 驱动；30B 目标）
+
+> 目标 mixture：30B token，en:zh ≈ 60:40。manifest = `data/manifests/zhenlm-140m-30b.json`（pin revision + 98 文件清单 + LFS sha256 + 权重）；下载收据 = `data/manifests/zhenlm-140m-30b.receipt.json`（逐文件 size/sha256 校验）。本次只取各库切片，不整库下载。
+
+| 数据集 | 来源与版本 | 许可证 | 规模（切片） | 指纹（sha256 前缀，manifest 期望值） | 落位 |
+|---|---|---|---|---|---|
+| FineWeb-Edu sample-100BT（英文，35/140 文件） | HF `HuggingFaceFW/fineweb-edu` @ `87f09149ef47…`（2026-12-10 经 HF 直连） | ODC-BY 1.0 + Common Crawl ToU | 75.3GB；32k BPE 实测 4.268 bytes/token → ~17.69B token | 首文件 `955ff462f3db09a5`（全量见 receipt） | `data/raw/fineweb-edu-100bt/sample/100BT/` |
+| Cosmopedia v2（英文合成，18/104 文件） | HF `HuggingFaceTB/smollm-corpus` @ `3ba9d6057741…` | ODC-BY（smollm-corpus 卡；Cosmopedia v0.1 单独 Apache-2.0） | 21.2GB；实测 4.673 bytes/token → ~4.53B token | 首文件 `5a25721146377d6e` | `data/raw/cosmopedia-v2/cosmopedia-v2/` |
+| SkyPile-150B（中文，45/437 文件，保留 35 + 最大间隙补 10） | HF `Skywork/SkyPile-150B` @ `d6395caa3005…` | Skywork Community License（允许商用，需遵守条款） | 70.0GB；实测 3.980 bytes/token → ~17.58B 毛 token（首轮 30B 构建实测跨 dump 重复 13.40% → 有效约 15.2B） | 首文件 `e4fbc97c5697c66b` | `data/raw/skypile-150b/data/` |
+
+> 合计 98 文件 / 166.5GB / ~39.8B 毛 token（30B 目标留过滤/重复余量：en 有效 ~20.8B vs 18B，zh 有效 ~15.2B vs 12B）。配比权重：FineWeb-Edu 0.4735 / Cosmopedia 0.1253 / SkyPile 0.4012。构建与判据见 `specs/2026-12-10-data-v2-30b.md`；分片产物 `data/shards-zhenlm-140m-30b-v2/`（构建后回填指纹）。**下载校验：2026-12-11 03:36 receipt `status=ok`，98/98 文件 size + LFS sha256 全通过**（SkyPile 末 2 文件首轮 Xet 通道卡死，切 `HF_HUB_DISABLE_XET=1` 重下后通过）。**第 1 次 30B 构建（84 文件版）因 SkyPile 跨 dump 重复 13.40% 耗尽、en:zh 漂到 60.62:39.38，按冻结判据判 FAIL，分片留档 `data/shards-zhenlm-140m-30b/` 不用于训练；扩切片后重建 v2。**
+
 ## Memmap 分片（Day 2 产出，训练集）
 
 | 件 | 构成 | 规模 | 指纹（sha256 前缀） |
@@ -21,6 +33,15 @@
 | `data/bpe-smoke/` | shard-000 头部切片（train 50M + val 2M），换轨冒烟专用 | 50M + 2M token | 可再生（`build_shards.py` 自动生成） |
 
 > 全量指纹与分片 token 数见 `data/shards/SHA256SUMS` + `meta.json`；构建证据 = `reports/2026-11-18-day2-shards.md`（实测去重率 en 0.68% / zh 0.00%，值域 max_id=31999）。**指纹一致性检查**：`cd data/shards && sha256sum -c SHA256SUMS`（2026-11-18 全 OK）。
+
+### v2 30B 分片（2026-12-11 构建，训练用）
+
+| 件 | 构成 | 规模 | 指纹（sha256 前缀） |
+|---|---|---|---|
+| train 分片 `shard-000…027.bin` | 32k BPE，三来源加权（FWE 35 / Cosmopedia 18 / SkyPile 45；target 0.47346 / 0.125297 / 0.401243），每文档尾接 `<|endoftext|>`(0)；2GB/片 | 合计 **30,000,000,000 token** / 56GB | 首 `be3b635e` · 末 `5fc2141d`；全量见 `data/shards-zhenlm-140m-30b-v2/SHA256SUMS` |
+| `val.bin` | 文档级 `hash % 500` 留出，en 2.40M / zh 1.60M（4,799 docs） | 4,000,000 token / 7.6MB | `7f7fd828` |
+
+> 构建证据 = `reports/2026-12-10-data-v2-build-30b.md`（attempt 1 因 SkyPile 耗尽配比漂移 FAIL，留档 `data/shards-zhenlm-140m-30b/` 不用于训练；attempt 2 PASS）。`max_id=31999 < 32000`；`cd data/shards-zhenlm-140m-30b-v2 && sha256sum -c SHA256SUMS` 全 OK（2026-12-11）。smoke 切片 = `data/bpe-smoke-zhenlm-140m-30b-v1/`（train 50M + val 2M，可再生）。
 
 ## 模型 checkpoint（本地产物，gitignore；指纹用于对账/续训）
 
@@ -40,6 +61,11 @@
 | **sft-lora-r12-5e4 last.pt** | **Day 10 LoRA r=12 容量对照（v2 数据，merged；1.79% 可训练 = 2,506,752；val 1.8054 / 题库 15-18 / rubric 5-8 / rep-4 0.249 / peak 9.76GB；1 epoch 仍欠拟合，不部署）** | 551MB（model-only）+ adapter 10MB | `4d57b10cb7bcf169`（adapter `c96a4d5a661d2c93`） | `out/sft-lora-r12-5e4/last.pt` / `adapter.pt`（`reports/2026-11-20-lora-r12-sft.{log,csv}` · `...-lora-r12-eval{,-rubric}.md`） |
 | **sft-lora-r12-5e4-2ep last.pt** | **Day 12 LoRA r=12 2 epochs（v2 数据，merged；唯一变量 = target-tokens 500e6；val 1.7921 / dev 15-18 / rep-4 0.176 / holdout v3 人工 48/90；"epochs 有贡献但未收敛过半"，不部署）** | 551MB（model-only）+ adapter 10MB | `6eb9a7e6018276a2` | `out/sft-lora-r12-5e4-2ep/last.pt` / `adapter.pt`（`reports/2026-11-21-lora-r12-2ep.md` · `...-lora-r12-2ep-sft.log` · `...-lora-r12-2ep-loss_curve.csv`） |
 
+| **zhenlm-140m-30b last.pt** | **数据 v2 30B 全量训练终版**（d768/L16/H12 = 137,847,552，与 main140m 同构；step 457,764 · 30,000,021,504 token · **val 2.7868（v2 新分布，不与旧 2.7709 比）** · 51,270 tok/s · 163h49m47s · 0 中断；含 optimizer + RNG 态） | 1.6GB | `3bad0e9c0cce5e45` | `out/zhenlm-140m-30b/last.pt` + 滚动 ckpt 450k/455k/457,764（证据 `reports/2026-12-11-zhenlm-140m-30b.md`） |
+| **sft-v2e-30b last.pt** | **30B 底座 + v2e 配方 SFT（2026-12-18，受控对比胜出，2026-12-18 起部署）**（`data/sft-mix-v2e` 原样；3,815 步 / 250M token / **SFT val 1.4848** vs v2e 1.6065 / 1h19m16s；同场评测 holdout 60/90 vs 59、rep-4 0.106 vs 0.138、dev 16/18 vs 17/18；translate +3 / calibration −2；含 optimizer 态） | 1.6GB | `0177c3a1522fdd48` | `out/sft-v2e-30b/last.pt`（证据 `reports/2026-12-18-sft-v2e-30b.md` · 部署 `reports/2026-12-18-deploy-v2e30b.md`） |
+| **sft-v2h-30b last.pt** | **校准修复变体（v2e + calib-repeat 9，2026-12-18，FAIL 不部署）**（`data/sft-mix-v2h`；3,815 步 / SFT val 1.4862；同场 holdout **56/90**、calibration **3/6**、fact-en 2/7——过度拒答外溢；含 optimizer 态） | 1.6GB | `8ff7c76f09a38e41` | `out/sft-v2h-30b/last.pt`（证据 `reports/2026-12-18-sft-v2h-30b.md`） |
+| **sft-v2i-30b last.pt** | **校准修复终轮变体（v2e + 66 条靶向对照，2026-12-18，FAIL 不部署）**（`data/sft-mix-v2i`；3,815 步 / SFT val 1.4866；同场 holdout **55/90**、**calibration 5/6（2044 修复、2034 仍编造）**、explain/fact/identity/reason/math 各 −1——零和；含 optimizer 态） | 1.6GB | `8bd0aa568002b215` | `out/sft-v2i-30b/last.pt`（证据 `reports/2026-12-18-sft-v2i-30b.md`；样本 `specs/2026-12-18-v2i-calibration-additions.jsonl` `5f72f88b…`） |
+
 ## 部署产物（GGUF，本地产物 gitignore；指纹用于对拍/回滚）
 
 > 2026-11-22：公开模型家族更名为 **ZhenLM-140M**；GGUF 文件名与 Ollama tag 同步更新，SHA256 不变。历史 `reports/` 保留旧名。
@@ -47,6 +73,8 @@
 | 件 | 来源 | 规模 | 指纹（sha256 前 16） | 落位 |
 |---|---|---|---|---|
 | `ZhenLM-140M-SFT-v2e-f16.gguf` | **v2e 部署导出**（q/k permute 同 Day 7；Ollama q8/q4 均由此量化） | 326MB / 147 tensors | `eee108223b9c0278` | `out/gguf/ZhenLM-140M-SFT-v2e-f16.gguf`（对拍表 = `reports/2026-11-20-deploy-v2e.md` §2） |
+| `ZhenLM-140M-SFT-v2e-30b-f16.gguf` | **v2e-30b 部署导出（2026-12-18 起现役）**（30B 底座；q/k permute 同先例） | 312MB / 147 tensors | `dc2a5f5382684868` | `out/gguf/ZhenLM-140M-SFT-v2e-30b-f16.gguf`（对拍 **F16 6/6 逐字** = `reports/2026-12-18-deploy-v2e30b.md` §2；HF safetensors `be109a4183be08b2`） |
+| `ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf` | **部署默认量化档**（`/usr/local/lib/ollama/llama-quantize` Q8_0） | 166MB | `ecc31bfc1e5ff22b` | `out/gguf/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf` · Ollama tag `zhenlm-140m-sft-v2e-30b-q8`（对拍 5/6 逐字 + 1 尾变体，新学能力保住；v2e 旧 tag 全保留可回滚） |
 
 > 量化档：`zhenlm-140m-sft-v2e`（F16）· **`zhenlm-140m-sft-v2e-q8`（Q8_0，部署默认）** · `zhenlm-140m-sft-v2e-q4`（Q4_K_M，**不推荐**——吃掉 math 42/translate 新学能力）。旧 v2 tag 全部保留（回滚 <1min）。
 

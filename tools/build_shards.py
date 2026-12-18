@@ -1,82 +1,144 @@
-"""build_shards.py — Day 2: 轻量清洗/去重 → tokenize → 6:4 混配 → uint16 memmap 分片
+"""build_shards.py — 语料清洗/去重 → tokenize → 配比混编 → uint16 memmap 分片
 
-输入（D-06，与 train_tokenizer.py 同源）：
-  zh = data/raw/minimind_dataset/pretrain_t2t.jsonl（中文主力）
-  en = data/raw/fineweb-edu/sample/10BT/*.parquet（英文主力，14 分片）
+两种模式（互斥）：
+  1) 旧默认（兼容 2026-11-18 的 3B 复现，输出 meta 形状不变）：
+       --zh-src data/raw/minimind_dataset/pretrain_t2t.jsonl
+       --en-dir data/raw/fineweb-edu/sample/10BT
+       en:zh = 6:4
+  2) manifest（新，多来源加权）：
+       --manifest data/manifests/zhenlm-140m-30b.json
+       manifest 里每个 source 带 lang / weight / format / files；
+       支持 parquet / jsonl，多文件或目录/glob；val 按 source 权重分配。
+
 输出：
-  data/shards/shard-000.bin …（默认 1GB/片 = 536,870,912 token，uint16，值域 < 32000）
-  data/shards/val.bin（默认 ~4M token，文档级哈希留出，与 train 不共享文档）
-  data/shards/meta.json · SHA256SUMS（指纹入库）· 可选 data/bpe-smoke/ 换轨冒烟切片
-流水线（HANDOFF §7 Day 2 清单 3~5）：
-  1. 清洗轻量版：CRLF→LF、strip、长度过滤（100 ≤ chars ≤ 50,000）——不做启发式强清洗
-  2. 精确哈希去重：blake2b-64(规范化全文)，两语言共享集合（MinHash 近似去重留 Day 9 缓冲）
-  3. val 划分：hash % 500 == 0 的文档进 val（文档级、随机、无泄漏），预算满后多余候选丢弃
-  4. 混配比：**token 级** 60% en / 40% zh——按累计缺口动态选语言（文档粒度近似，最终截断到预算）
+  <out-dir>/shard-000.bin …（--shard-gb 控制单片大小，uint16，值域 < vocab）
+  <out-dir>/val.bin（文档级哈希留出，与 train 不共享文档）
+  <out-dir>/meta.json · SHA256SUMS · 可选 smoke 切片
+
+流水线：
+  1. 清洗轻量版：CRLF→LF、strip、长度过滤（默认 100 ≤ chars ≤ 50,000）
+  2. 精确哈希去重：blake2b-64(规范化全文)，所有来源共享集合
+  3. val 划分：hash % val_mod == 0 的文档进 val，按 source 权重分配预算
+  4. 混配：按 source 权重做累计缺口调度（文档粒度近似，最终截断到预算）
   5. 每文档尾接 EOS（<|endoftext|>=0）；训练端按 1024 固定窗口切
-  6. 值域断言前置数据侧：每次 flush 检查 max id < vocab_size（Day 1 教训）
+  6. 值域断言前置数据侧：每次 flush 检查 max id < vocab_size
+
 用法（仓库根目录，建议 tmux）：
-  `.venv-pre/bin/python -I tools/build_shards.py 2>&1 | tee logs/day2-build-<stamp>.log`
+  .venv-pre/bin/python -I tools/build_shards.py --manifest data/manifests/zhenlm-140m-30b.json \
+      --out-dir data/shards-zhenlm-140m-30b \
+      --report-csv reports/2026-12-10-data-v2-build-30b.csv
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import glob
 import hashlib
 import json
 import time
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 from tokenizers import Tokenizer
 
 
-# ---------------------------------------------------------------- 语料读取
+# ---------------------------------------------------------------- 来源描述
 
-def iter_zh_raw(path: str):
-    with open(path, encoding="utf-8", errors="ignore") as f:
-        for line in f:
-            try:
-                doc = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            text = doc.get("text", "")
-            if text:
-                yield str(text)
+@dataclass
+class Source:
+    id: str
+    lang: str
+    weight: float
+    format: str
+    paths: list[str]
+    text_field: str = "text"
+    meta: dict = field(default_factory=dict)
 
 
-def iter_en_raw(parquet_dir: str):
+def resolve_files(pattern: str, fmt: str) -> list[Path]:
+    """目录 → 按格式取文件；glob → 展开；单文件 → 原样。"""
+    p = Path(pattern)
+    if p.is_dir():
+        ext = "parquet" if fmt == "parquet" else "jsonl"
+        files = sorted(p.glob(f"*.{ext}"))
+        if not files:
+            raise FileNotFoundError(f"{pattern} 下没有 *.{ext}")
+        return files
+    if any(ch in pattern for ch in "*?["):
+        files = sorted(Path(x) for x in glob.glob(pattern))
+        if not files:
+            raise FileNotFoundError(f"glob 无匹配：{pattern}")
+        return files
+    if not p.exists():
+        raise FileNotFoundError(pattern)
+    return [p]
+
+
+def iter_parquet(files: list[Path], text_field: str):
     import pyarrow.parquet as pq
 
-    for p in sorted(Path(parquet_dir).glob("*.parquet")):
+    for p in files:
         pf = pq.ParquetFile(p)
+        names = pf.schema_arrow.names
+        if text_field not in names:
+            raise KeyError(f"{p} 缺列 {text_field!r}（有 {names}）")
         for i in range(pf.metadata.num_row_groups):
-            col = pf.read_row_group(i, columns=["text"]).column(0)
+            col = pf.read_row_group(i, columns=[text_field]).column(0)
             for text in col.to_pylist():
                 if text:
-                    yield text
+                    yield str(text)
+
+
+def iter_jsonl(files: list[Path], text_field: str):
+    for p in files:
+        with p.open(encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    doc = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                text = doc.get(text_field, "") if isinstance(doc, dict) else ""
+                if text:
+                    yield str(text)
+
+
+def iter_source(src: Source):
+    files = [Path(x) for p in src.paths for x in resolve_files(p, src.format)]
+    if src.format == "parquet":
+        yield from iter_parquet(files, src.text_field)
+    elif src.format == "jsonl":
+        yield from iter_jsonl(files, src.text_field)
+    else:
+        raise ValueError(f"未知格式 {src.format!r}（支持 parquet / jsonl）")
 
 
 # ---------------------------------------------------------------- 清洗/去重/划分
 
 class DocFilter:
-    """规范化 + 长度过滤 + 精确去重 + 哈希 val 划分（两语言共享去重集合）。"""
+    """规范化 + 长度过滤 + 精确去重 + 哈希 val 划分（所有来源共享去重集合）。"""
 
-    def __init__(self, val_mod: int, val_targets: dict, min_chars: int, max_chars: int):
+    def __init__(self, val_mod: int, val_targets: dict[str, int],
+                 source_lang: dict[str, str], min_chars: int, max_chars: int):
         self.val_mod = val_mod
         self.val_targets = val_targets
+        self.source_lang = source_lang
         self.min_chars = min_chars
         self.max_chars = max_chars
         self.seen: set[int] = set()
-        self.val_counts = {"en": 0, "zh": 0}  # 由主循环同步更新（实际写入数）
+        self.val_counts = {sid: 0 for sid in source_lang}
         self.stats = {
-            lang: {"read": 0, "short": 0, "long": 0, "dup": 0,
-                   "val_kept": 0, "val_dropped": 0, "train_docs": 0}
-            for lang in ("en", "zh")
+            sid: {"read": 0, "short": 0, "long": 0, "dup": 0,
+                  "val_kept": 0, "val_dropped": 0, "train_docs": 0}
+            for sid in source_lang
         }
 
-    def feed(self, text: str, lang: str):
+    def feed(self, text: str, sid: str):
         """返回 (kind, text, nchars, nbytes)；丢弃返回 None。"""
-        st = self.stats[lang]
+        st = self.stats[sid]
         st["read"] += 1
         text = text.replace("\r\n", "\n").replace("\r", "\n").strip()
         nchars = len(text)
@@ -93,7 +155,7 @@ class DocFilter:
             return None
         self.seen.add(h)
         if h % self.val_mod == 0:
-            if self.val_counts[lang] >= self.val_targets[lang]:
+            if self.val_counts[sid] >= self.val_targets[sid]:
                 st["val_dropped"] += 1
                 return None
             st["val_kept"] += 1
@@ -104,7 +166,7 @@ class DocFilter:
 
 # ---------------------------------------------------------------- 编码流
 
-def encoded_stream(lang: str, raw_iter, flt: DocFilter, tok: Tokenizer,
+def encoded_stream(sid: str, raw_iter, flt: DocFilter, tok: Tokenizer,
                    eos_id: int, vocab_size: int, batch_bytes: int = 4_000_000):
     """批式编码（batch_bytes 聚合后一次 encode_batch，兼顾吞吐与文档级混配）。"""
     pending: list[tuple[str, str, int, int]] = []
@@ -120,7 +182,7 @@ def encoded_stream(lang: str, raw_iter, flt: DocFilter, tok: Tokenizer,
             yield kind, ids, nchars, nbytes
 
     for text in raw_iter:
-        got = flt.feed(text, lang)
+        got = flt.feed(text, sid)
         if got is None:
             continue
         pending.append(got)
@@ -203,57 +265,123 @@ class TokenSink:
 
 # ---------------------------------------------------------------- 主流程
 
+def load_manifest(path: str) -> tuple[dict, list[Source]]:
+    man = json.loads(Path(path).read_text(encoding="utf-8"))
+    sources: list[Source] = []
+    for s in man["sources"]:
+        out_paths = [str(Path(s["local_dir"]) / f["path"]) for f in s["files"]]
+        sources.append(Source(
+            id=s["id"], lang=s["lang"], weight=float(s["weight"]),
+            format=s["format"], paths=out_paths,
+            text_field=s.get("text_field", "text"),
+            meta={"repo": s.get("repo"), "revision": s.get("revision"),
+                  "est_tokens": s.get("est_tokens"), "size_bytes": s.get("size_bytes")},
+        ))
+    total_w = sum(s.weight for s in sources)
+    for s in sources:
+        s.weight /= total_w
+    return man, sources
+
+
+def resolve_setting(cli_value, manifest_value, fallback):
+    if cli_value is not None:
+        return cli_value
+    if manifest_value is not None:
+        return manifest_value
+    return fallback
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tokenizer", default="data/tokenizer-32k/tokenizer.json")
+    ap.add_argument("--manifest", default="", help="manifest JSON；设置后进入多来源模式")
+    # 旧模式（manifest 为空时生效）
     ap.add_argument("--zh-src", default="data/raw/minimind_dataset/pretrain_t2t.jsonl")
     ap.add_argument("--en-dir", default="data/raw/fineweb-edu/sample/10BT")
+    ap.add_argument("--en-ratio", type=float, default=0.6, help="旧模式 en 占比（6:4）")
+    # 公共/可覆盖
     ap.add_argument("--out-dir", default="data/shards")
-    ap.add_argument("--target-tokens", type=int, default=3_000_000_000)
-    ap.add_argument("--en-ratio", type=float, default=0.6, help="en 占比（D-06 补充拍板 6:4）")
-    ap.add_argument("--shard-gb", type=float, default=1.0, help="单片大小 GB（uint16 → 2 字节/token）")
-    ap.add_argument("--val-tokens", type=int, default=4_000_000)
-    ap.add_argument("--val-mod", type=int, default=500, help="hash %% val_mod == 0 的文档进 val")
-    ap.add_argument("--min-chars", type=int, default=100)
-    ap.add_argument("--max-chars", type=int, default=50_000)
-    ap.add_argument("--smoke-tokens", type=int, default=50_000_000, help="换轨冒烟 train 切片；0=不生成")
+    ap.add_argument("--target-tokens", type=int, default=None)
+    ap.add_argument("--shard-gb", type=float, default=None)
+    ap.add_argument("--val-tokens", type=int, default=None)
+    ap.add_argument("--val-mod", type=int, default=None)
+    ap.add_argument("--min-chars", type=int, default=None)
+    ap.add_argument("--max-chars", type=int, default=None)
+    ap.add_argument("--smoke-tokens", type=int, default=50_000_000,
+                    help="冒烟 train 切片；0=不生成")
     ap.add_argument("--smoke-val-tokens", type=int, default=2_000_000)
-    ap.add_argument("--smoke-dir", default="data/bpe-smoke")
+    ap.add_argument("--smoke-dir", default="")
     ap.add_argument("--report-csv", default="reports/2026-11-18-day2-shards.csv")
+    ap.add_argument("--overwrite", action="store_true", help="manifest 模式下允许覆盖已有分片")
     args = ap.parse_args()
 
-    assert 0.0 < args.en_ratio < 1.0
+    manifest = None
+    if args.manifest:
+        manifest, sources = load_manifest(args.manifest)
+    else:
+        assert 0.0 < args.en_ratio < 1.0
+        sources = [
+            Source("en", "en", args.en_ratio, "parquet", [args.en_dir]),
+            Source("zh", "zh", 1.0 - args.en_ratio, "jsonl", [args.zh_src]),
+        ]
+        total_w = sum(s.weight for s in sources)
+        for s in sources:
+            s.weight /= total_w
+
+    target_tokens = int(resolve_setting(args.target_tokens,
+                                        (manifest or {}).get("target_tokens"), 3_000_000_000))
+    shard_gb = float(resolve_setting(args.shard_gb, (manifest or {}).get("shard_gb"), 1.0))
+    val_tokens = int(resolve_setting(args.val_tokens, (manifest or {}).get("val_tokens"), 4_000_000))
+    val_mod = int(resolve_setting(args.val_mod, (manifest or {}).get("val_mod"), 500))
+    min_chars = int(resolve_setting(args.min_chars, (manifest or {}).get("min_chars"), 100))
+    max_chars = int(resolve_setting(args.max_chars, (manifest or {}).get("max_chars"), 50_000))
+
     out = Path(args.out_dir)
+    if args.manifest and out.exists() and not args.overwrite:
+        existing = list(out.glob("shard-*.bin")) + list(out.glob("val.bin"))
+        if existing:
+            raise SystemExit(f"[abort] {out} 已有 {len(existing)} 个分片；加 --overwrite 才覆盖")
     out.mkdir(parents=True, exist_ok=True)
     tok = Tokenizer.from_file(args.tokenizer)
     vocab_size = tok.get_vocab_size()
     assert vocab_size <= 65535, f"uint16 装不下 vocab {vocab_size}"
     eos_id = tok.token_to_id("<|endoftext|>")
     assert eos_id is not None and eos_id >= 0, "tokenizer 缺 <|endoftext|> 特殊 token"
-    shard_tokens = int(args.shard_gb * (1024 ** 3) / 2)
+    shard_tokens = int(shard_gb * (1024 ** 3) / 2)
 
-    val_targets = {"en": round(args.val_tokens * args.en_ratio),
-                   "zh": args.val_tokens - round(args.val_tokens * args.en_ratio)}
-    flt = DocFilter(args.val_mod, val_targets, args.min_chars, args.max_chars)
+    source_lang = {s.id: s.lang for s in sources}
+    val_targets: dict[str, int] = {}
+    allocated = 0
+    for s in sources[:-1]:
+        n = round(val_tokens * s.weight)
+        val_targets[s.id] = n
+        allocated += n
+    val_targets[sources[-1].id] = val_tokens - allocated
 
-    print(f"[cfg] vocab={vocab_size} eos={eos_id} target={args.target_tokens:,} tokens "
-          f"en:zh={args.en_ratio:.1f}:{1 - args.en_ratio:.1f} shard={args.shard_gb}GB "
-          f"val={args.val_tokens:,}", flush=True)
+    flt = DocFilter(val_mod, val_targets, source_lang, min_chars, max_chars)
+
+    langs = sorted({s.lang for s in sources})
+    lang_ratio_target = {lang: sum(s.weight for s in sources if s.lang == lang) for lang in langs}
+    print(f"[cfg] vocab={vocab_size} eos={eos_id} target={target_tokens:,} tokens "
+          f"shard={shard_gb}GB val={val_tokens:,} sources={len(sources)} "
+          f"langs={{{', '.join(f'{l}:{r:.3f}' for l, r in lang_ratio_target.items())}}}", flush=True)
+    for s in sources:
+        print(f"[src] {s.id}: lang={s.lang} weight={s.weight:.4f} format={s.format} "
+              f"paths={len(s.paths)} route={s.paths[0]}{' …' if len(s.paths) > 1 else ''}", flush=True)
 
     train_sink = TokenSink(out, "shard", vocab_size, shard_tokens)
     val_sink = TokenSink(out, "val", vocab_size, None)
 
     streams = {
-        "en": encoded_stream("en", iter_en_raw(args.en_dir), flt, tok, eos_id, vocab_size),
-        "zh": encoded_stream("zh", iter_zh_raw(args.zh_src), flt, tok, eos_id, vocab_size),
+        s.id: iter(encoded_stream(s.id, iter_source(s), flt, tok, eos_id, vocab_size))
+        for s in sources
     }
-    iters = {lang: iter(stream) for lang, stream in streams.items()}
-    exhausted = {"en": False, "zh": False}
-    targets = {"en": args.en_ratio, "zh": 1.0 - args.en_ratio}
-    counts = {"en": 0, "zh": 0}
-    char_counts = {"en": 0, "zh": 0}
-    val_counts = {"en": 0, "zh": 0}
-    val_docs = {"en": 0, "zh": 0}
+    exhausted = {s.id: False for s in sources}
+    weights = {s.id: s.weight for s in sources}
+    counts = {s.id: 0 for s in sources}
+    char_counts = {s.id: 0 for s in sources}
+    val_counts = {s.id: 0 for s in sources}
+    val_docs = {s.id: 0 for s in sources}
     total = 0
     t0 = time.time()
     last_log = t0
@@ -265,53 +393,52 @@ def main() -> None:
             return
         elapsed = now - t0
         rate = total / elapsed if elapsed > 0 else 0
-        eta = (args.target_tokens - total) / rate / 60 if rate > 0 else 0
-        dup_rate = {lang: flt.stats[lang]["dup"] / max(1, flt.stats[lang]["read"])
-                    for lang in ("en", "zh")}
-        print(f"[build] {total/1e9:.3f}B/{args.target_tokens/1e9:.2f}B ({100*total/args.target_tokens:.1f}%) "
-              f"| en {counts['en']/1e9:.3f}B zh {counts['zh']/1e9:.3f}B "
-              f"| val {(val_counts['en']+val_counts['zh'])/1e6:.2f}M "
-              f"| dup en {dup_rate['en']:.2%} zh {dup_rate['zh']:.2%} "
+        eta = (target_tokens - total) / rate / 60 if rate > 0 else 0
+        parts = " ".join(f"{sid} {counts[sid]/1e9:.3f}B" for sid in counts)
+        dup_rate = {sid: flt.stats[sid]["dup"] / max(1, flt.stats[sid]["read"]) for sid in counts}
+        print(f"[build] {total/1e9:.3f}B/{target_tokens/1e9:.2f}B ({100*total/target_tokens:.1f}%) "
+              f"| {parts} "
+              f"| val {(sum(val_counts.values()))/1e6:.2f}M "
+              f"| dup {' '.join(f'{sid} {r:.2%}' for sid, r in dup_rate.items())} "
               f"| {rate/1e3:.0f}k tok/s | ETA {eta:.1f} min", flush=True)
         last_log = now
 
-    def pick_language():
+    def pick_source():
         best, best_deficit = None, None
-        for lang in ("en", "zh"):
-            if exhausted[lang]:
+        for s in sources:
+            if exhausted[s.id]:
                 continue
-            deficit = targets[lang] * (total + 1) - counts[lang]
+            deficit = weights[s.id] * (total + 1) - counts[s.id]
             if best is None or deficit > best_deficit:
-                best, best_deficit = lang, deficit
+                best, best_deficit = s.id, deficit
         return best
 
-    while total < args.target_tokens:
-        lang = pick_language()
-        if lang is None:
-            print("[warn] 两语言流均耗尽，提前结束（未达 target）", flush=True)
+    while total < target_tokens:
+        sid = pick_source()
+        if sid is None:
+            print("[warn] 所有来源耗尽，提前结束（未达 target）", flush=True)
             break
         try:
-            # 跳过 val 文档（写入 val.bin），直到取到一条 train 文档
             while True:
-                kind, ids, nchars, nbytes = next(iters[lang])
+                kind, ids, nchars, nbytes = next(streams[sid])
                 if kind == "train":
                     break
-                room = val_targets[lang] - val_counts[lang]
+                room = val_targets[sid] - val_counts[sid]
                 if room > 0:
                     take = min(len(ids), room)
                     val_sink.add(ids[:take])
-                    val_counts[lang] += take
-                    val_docs[lang] += 1
+                    val_counts[sid] += take
+                    val_docs[sid] += 1
                 log_progress()
         except StopIteration:
-            exhausted[lang] = True
-            print(f"[warn] {lang} 语料流耗尽 @ {counts[lang]:,} train tokens", flush=True)
+            exhausted[sid] = True
+            print(f"[warn] 来源 {sid} 耗尽 @ {counts[sid]:,} train tokens", flush=True)
             continue
 
-        take = min(len(ids), args.target_tokens - total)
+        take = min(len(ids), target_tokens - total)
         train_sink.add(ids[:take])
-        counts[lang] += take
-        char_counts[lang] += nchars
+        counts[sid] += take
+        char_counts[sid] += nchars
         total += take
         log_progress()
 
@@ -320,18 +447,19 @@ def main() -> None:
     elapsed = time.time() - t0
     log_progress(force=True)
 
-    # ---- 换轨冒烟切片（只取第 0 片头部；train_char20m 只换 --data-dir） ----
+    # ---- 冒烟切片（默认只取第 0 片头部；manifest 模式换独立目录） ----
     smoke = None
+    smoke_dir = args.smoke_dir or (f"data/bpe-smoke-{manifest['name']}" if manifest else "data/bpe-smoke")
     if args.smoke_tokens > 0 and train_sink.files:
-        smoke_dir = Path(args.smoke_dir)
-        smoke_dir.mkdir(parents=True, exist_ok=True)
+        smoke_path = Path(smoke_dir)
+        smoke_path.mkdir(parents=True, exist_ok=True)
         n_train = min(args.smoke_tokens, train_sink.files[0]["tokens"])
         n_val = min(args.smoke_val_tokens, val_sink.total)
         shard0 = np.memmap(out / train_sink.files[0]["name"], dtype=np.uint16, mode="r")
         val_all = np.memmap(out / "val.bin", dtype=np.uint16, mode="r")
-        (smoke_dir / "train.bin").write_bytes(np.ascontiguousarray(shard0[:n_train]).tobytes())
-        (smoke_dir / "val.bin").write_bytes(np.ascontiguousarray(val_all[:n_val]).tobytes())
-        (smoke_dir / "meta.json").write_text(json.dumps({
+        (smoke_path / "train.bin").write_bytes(np.ascontiguousarray(shard0[:n_train]).tobytes())
+        (smoke_path / "val.bin").write_bytes(np.ascontiguousarray(val_all[:n_val]).tobytes())
+        (smoke_path / "meta.json").write_text(json.dumps({
             "vocab_size": vocab_size,
             "tokenizer": args.tokenizer,
             "note": "BPE 冒烟切片；stats.train_chars/val_chars 实为 token 数（兼容 train_char20m 日志）",
@@ -341,43 +469,77 @@ def main() -> None:
                 "val_bin_mb": round(n_val * 2 / 2**20, 1),
             },
         }, ensure_ascii=False, indent=2), encoding="utf-8")
-        smoke = {"dir": str(smoke_dir), "train_tokens": int(n_train), "val_tokens": int(n_val)}
-        print(f"[smoke] 切片 {smoke_dir}: train {n_train:,} tok / val {n_val:,} tok", flush=True)
+        smoke = {"dir": str(smoke_path), "train_tokens": int(n_train), "val_tokens": int(n_val)}
+        print(f"[smoke] 切片 {smoke_path}: train {n_train:,} tok / val {n_val:,} tok", flush=True)
 
-    # ---- meta + 指纹 ----
+    # ---- 聚合统计 ----
     tokenizer_sha = hashlib.sha256(Path(args.tokenizer).read_bytes()).hexdigest()
+    lang_counts = {lang: sum(counts[sid] for sid in counts if source_lang[sid] == lang) for lang in langs}
+    lang_chars = {lang: sum(char_counts[sid] for sid in char_counts if source_lang[sid] == lang) for lang in langs}
     lang_stats = {}
-    for lang in ("en", "zh"):
-        st = flt.stats[lang]
+    for lang in langs:
+        read = sum(flt.stats[sid]["read"] for sid in flt.stats if source_lang[sid] == lang)
+        dup = sum(flt.stats[sid]["dup"] for sid in flt.stats if source_lang[sid] == lang)
+        trains = sum(flt.stats[sid]["train_docs"] for sid in flt.stats if source_lang[sid] == lang)
         lang_stats[lang] = {
-            **st,
-            "train_tokens": counts[lang],
-            "train_chars": char_counts[lang],
-            "chars_per_token": round(char_counts[lang] / counts[lang], 3) if counts[lang] else None,
-            "dup_rate": round(st["dup"] / max(1, st["read"]), 5),
+            "read": read, "dup": dup, "train_docs": trains,
+            "train_tokens": lang_counts[lang], "train_chars": lang_chars[lang],
+            "chars_per_token": round(lang_chars[lang] / lang_counts[lang], 3) if lang_counts[lang] else None,
+            "dup_rate": round(dup / max(1, read), 5),
         }
+    by_source = {}
+    for s in sources:
+        st = flt.stats[s.id]
+        by_source[s.id] = {
+            "lang": s.lang, "weight_target": round(weights[s.id], 6),
+            "weight_actual": round(counts[s.id] / total, 6) if total else None,
+            "read": st["read"], "short": st["short"], "long": st["long"], "dup": st["dup"],
+            "train_docs": st["train_docs"], "train_tokens": counts[s.id],
+            "train_chars": char_counts[s.id],
+            "chars_per_token": round(char_counts[s.id] / counts[s.id], 3) if counts[s.id] else None,
+            "val_tokens": val_counts[s.id], "val_docs": val_docs[s.id],
+            **(dict(s.meta) if manifest else {}),
+        }
+
+    en_tokens = lang_counts.get("en", 0)
+    zh_tokens = lang_counts.get("zh", 0)
     meta = {
         "vocab_size": vocab_size,
         "eos_id": eos_id,
         "tokenizer": {"path": args.tokenizer, "sha256": tokenizer_sha},
-        "mix": {"en_ratio_target": args.en_ratio,
-                "en_tokens": counts["en"], "zh_tokens": counts["zh"],
+        "mix": {"en_ratio_target": round(lang_ratio_target.get("en", 1.0), 6),
+                "en_tokens": en_tokens, "zh_tokens": zh_tokens,
                 "total_tokens": total,
-                "en_ratio_actual": round(counts["en"] / total, 4) if total else None},
-        "sources": {"zh": args.zh_src, "en": args.en_dir},
-        "filters": {"min_chars": args.min_chars, "max_chars": args.max_chars,
-                    "dedup": "blake2b-64 exact（跨语言共享集合）",
-                    "val_split": f"hash % {args.val_mod} == 0，文档级"},
+                "en_ratio_actual": round(en_tokens / total, 6) if total else None,
+                "by_source": {sid: counts[sid] for sid in counts}},
+        "sources": ({sid: {"format": next(s.format for s in sources if s.id == sid),
+                           "lang": source_lang[sid],
+                           "paths": next(s.paths for s in sources if s.id == sid), **s.meta}
+                     for sid in source_lang} if manifest
+                    else {s.id: s.paths[0] for s in sources}),
+        "filters": {"min_chars": min_chars, "max_chars": max_chars,
+                    "dedup": "blake2b-64 exact（跨来源共享集合）",
+                    "val_split": f"hash % {val_mod} == 0，文档级"},
         "stats": lang_stats,
+        "by_source": by_source,
         "val": {"name": "val.bin", "tokens": val_sink.total,
-                "en_tokens": val_counts["en"], "zh_tokens": val_counts["zh"],
-                "docs": val_docs, "sha256": val_sink.files[0]["sha256"]},
+                "en_tokens": sum(val_counts[sid] for sid in val_counts if source_lang[sid] == "en"),
+                "zh_tokens": sum(val_counts[sid] for sid in val_counts if source_lang[sid] == "zh"),
+                "docs": {lang: sum(val_docs[sid] for sid in val_docs if source_lang[sid] == lang)
+                         for lang in langs},
+                "by_source": {sid: {"tokens": val_counts[sid], "docs": val_docs[sid]}
+                              for sid in val_counts},
+                "sha256": val_sink.files[0]["sha256"]},
         "shards": train_sink.files,
         "smoke": smoke,
         "created": time.strftime("%Y-%m-%d %H:%M:%S"),
         "elapsed_s": round(elapsed, 1),
         "throughput_tokens_per_s": round(total / elapsed) if elapsed else None,
     }
+    if manifest:
+        meta["manifest"] = {"path": args.manifest, "name": manifest["name"],
+                            "created": manifest.get("created"),
+                            "revisions": {s.id: s.meta.get("revision") for s in sources}}
     (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
     lines = [f"{f['sha256']}  {f['name']}" for f in train_sink.files]
@@ -401,14 +563,15 @@ def main() -> None:
     for f in train_sink.files + val_sink.files:
         print(f"  {f['name']:<16} {f['tokens']:>14,} {f['tokens']*2/2**20:>8.1f}  {f['sha256'][:16]}…",
               flush=True)
-    print(f"[result] 总计 {total:,} train tokens（en {counts['en']/total:.1%} / zh {counts['zh']/total:.1%}）"
-          f" + val {val_sink.total:,}（{(val_counts['en']+val_counts['zh'])/val_sink.total:.1%}）", flush=True)
-    for lang in ("en", "zh"):
-        st = flt.stats[lang]
-        print(f"[result] {lang}: read {st['read']:,} docs → short {st['short']:,} / long {st['long']:,} / "
+    print(f"[result] 总计 {total:,} train tokens"
+          f"（{' / '.join(f'{l} {lang_counts[l]/total:.1%}' for l in langs)}）"
+          f" + val {val_sink.total:,}", flush=True)
+    for sid in counts:
+        st = flt.stats[sid]
+        print(f"[result] {sid}: read {st['read']:,} docs → short {st['short']:,} / long {st['long']:,} / "
               f"dup {st['dup']:,}（{st['dup']/max(1,st['read']):.2%}）/ val_drop {st['val_dropped']:,} "
-              f"→ train {st['train_docs']:,} docs · {counts[lang]:,} tokens · "
-              f"{char_counts[lang]/counts[lang]:.2f} chars/token", flush=True)
+              f"→ train {st['train_docs']:,} docs · {counts[sid]:,} tokens · "
+              f"{char_counts[sid]/counts[sid]:.2f} chars/token", flush=True)
     print(f"[done] {out}/meta.json · SHA256SUMS · 用时 {elapsed/60:.1f} min · "
           f"{total/elapsed:,.0f} tok/s", flush=True)
 

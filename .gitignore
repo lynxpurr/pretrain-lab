@@ -15,6 +15,8 @@ data/raw/*
 !data/raw/SHA256SUMS
 data/shards/*
 !data/shards/SHA256SUMS
+data/shards-*/
+data/bpe-smoke-*/
 data/day1-char20m/*
 !data/day1-char20m/SHA256SUMS
 data/tokenizer-32k/*
@@ -23,6 +25,10 @@ data/sft-mix/*
 !data/sft-mix/SHA256SUMS
 data/sft-mix-v2/*
 !data/sft-mix-v2/SHA256SUMS
+data/sft-mix-v2h/*
+!data/sft-mix-v2h/SHA256SUMS
+data/sft-mix-v2i/*
+!data/sft-mix-v2i/SHA256SUMS
 data/sft-mix-v2b/*
 !data/sft-mix-v2b/SHA256SUMS
 data/sft-extra-v2/*

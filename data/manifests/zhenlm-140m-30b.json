@@ -1,0 +1,560 @@
+{
+  "name": "zhenlm-140m-30b-v1",
+  "created": "2026-12-10",
+  "purpose": "ZhenLM-140M 30B-token pretraining mixture (en:zh = 60:40)",
+  "target_tokens": 30000000000,
+  "val_tokens": 4000000,
+  "val_mod": 500,
+  "shard_gb": 2.0,
+  "min_chars": 100,
+  "max_chars": 50000,
+  "sources": [
+    {
+      "id": "fineweb-edu-100bt",
+      "repo": "HuggingFaceFW/fineweb-edu",
+      "repo_type": "dataset",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "format": "parquet",
+      "lang": "en",
+      "text_field": "text",
+      "local_dir": "data/raw/fineweb-edu-100bt",
+      "subdir": "sample/100BT",
+      "files": [
+        {
+          "path": "sample/100BT/000_00000.parquet",
+          "size": 2153444469,
+          "sha256": "955ff462f3db09a52a4750e7a69901f89d64e48dfc936de0847c9f234f32b695"
+        },
+        {
+          "path": "sample/100BT/000_00001.parquet",
+          "size": 2152716615,
+          "sha256": "776654388fdb2e5a1518b8d9d32543f418f1705d8bbaf408d221f08d76293680"
+        },
+        {
+          "path": "sample/100BT/000_00002.parquet",
+          "size": 2152829440,
+          "sha256": "85b0bc930150d24b44041745b47ecb1433d961cb6974a31227430644008eec49"
+        },
+        {
+          "path": "sample/100BT/000_00003.parquet",
+          "size": 2151532316,
+          "sha256": "34e77fe4ecc6075a2521d7716efb993636cd83ccefc2afc3fda3dbf35854c78b"
+        },
+        {
+          "path": "sample/100BT/000_00004.parquet",
+          "size": 2151238351,
+          "sha256": "2f3f66cd93f0cf4919725e6dbcd1c240314a2866c9527870231e6148061ca73f"
+        },
+        {
+          "path": "sample/100BT/000_00005.parquet",
+          "size": 2152630983,
+          "sha256": "9f089373c48cdeea728da9790bc369cc4d88243b3b18c13f5ec4e06e8446b6df"
+        },
+        {
+          "path": "sample/100BT/000_00006.parquet",
+          "size": 2150872058,
+          "sha256": "20e2491fc8dd6211998a550cdeb8a0e28b6d93b4b8495e463c248871c332acf1"
+        },
+        {
+          "path": "sample/100BT/000_00007.parquet",
+          "size": 2150919214,
+          "sha256": "98e15e6976fe0e9cafe4e695d37ca836cae9ffa3c4c3937f8f1325dc6bf899e8"
+        },
+        {
+          "path": "sample/100BT/000_00008.parquet",
+          "size": 2151989277,
+          "sha256": "0641091de585eea70376e19c25ca34ca913af321c715e5a40805219424bebdf4"
+        },
+        {
+          "path": "sample/100BT/000_00009.parquet",
+          "size": 2150824077,
+          "sha256": "6221c50fb09301b6d3653a18e384de1fe134c90e917926e987a502bcef91faf7"
+        },
+        {
+          "path": "sample/100BT/001_00000.parquet",
+          "size": 2153082292,
+          "sha256": "e2882e48990027b0a8866cf5a305ca7411c92c09ac465b7ec73ad5ccbed70cab"
+        },
+        {
+          "path": "sample/100BT/001_00001.parquet",
+          "size": 2152454612,
+          "sha256": "678e992f7b98482c5ded16da0b14d463550abeb5747340d5c5a8b6b7e410b526"
+        },
+        {
+          "path": "sample/100BT/001_00002.parquet",
+          "size": 2153433162,
+          "sha256": "8c1bb7f92e3199aa3a0a48ecf62946a3349af47772bde984cc83cca5bef267e6"
+        },
+        {
+          "path": "sample/100BT/001_00003.parquet",
+          "size": 2153035941,
+          "sha256": "f20dd1586eb6a9aab2eb8e97020d6c1e2b061fb88b9cee4103a0a98858023de5"
+        },
+        {
+          "path": "sample/100BT/001_00004.parquet",
+          "size": 2151634678,
+          "sha256": "cb3b26b79288c4a965ae8c99cfc93eba5e14c5ec98472120b7e1dedb0015c6f8"
+        },
+        {
+          "path": "sample/100BT/001_00005.parquet",
+          "size": 2151681049,
+          "sha256": "deae87e78f9811e23b835f59482734ba1d542f9bde91b93acf3bdd3902ede1c8"
+        },
+        {
+          "path": "sample/100BT/001_00006.parquet",
+          "size": 2152289650,
+          "sha256": "7f9ac4b60f7cfa292cba83a676ce3afedfae44d343363671acb215447d4af172"
+        },
+        {
+          "path": "sample/100BT/001_00007.parquet",
+          "size": 2152010940,
+          "sha256": "767f6546c88d78d630bd5ae6b091c82bec1026736c2d135fd331bfa161bd889f"
+        },
+        {
+          "path": "sample/100BT/001_00008.parquet",
+          "size": 2152393119,
+          "sha256": "4b58ba114b677c498d8ecece6798958d0eced3bb283f3f000feb278749f88cfb"
+        },
+        {
+          "path": "sample/100BT/001_00009.parquet",
+          "size": 2152891815,
+          "sha256": "5f3e20773432a85e89e4d7992b0b23e7f3ba107419fc17123436857bb1069fed"
+        },
+        {
+          "path": "sample/100BT/002_00000.parquet",
+          "size": 2151897391,
+          "sha256": "4f662867f4b7baefb017e25615fb53a91d521be914d330db6e96c19e3d8c1497"
+        },
+        {
+          "path": "sample/100BT/002_00001.parquet",
+          "size": 2151671407,
+          "sha256": "97c2b65c93604305f2ed862a448eddd2eb299402c75fbe7583852c2c1b3cac3b"
+        },
+        {
+          "path": "sample/100BT/002_00002.parquet",
+          "size": 2151150989,
+          "sha256": "65b07ff5f637f3ad2ac7f3cedc00c4e146e403f777f04d9854c8b981d15400f7"
+        },
+        {
+          "path": "sample/100BT/002_00003.parquet",
+          "size": 2151434381,
+          "sha256": "0c7ddaa8810808048c33ebfd2ef60e2be1598e73c1425dec36fc287cf7f72224"
+        },
+        {
+          "path": "sample/100BT/002_00004.parquet",
+          "size": 2150751835,
+          "sha256": "697a748496ba4fbfb4e94c01c8eb99a3ed8256b24a92307d87c9028c404c4822"
+        },
+        {
+          "path": "sample/100BT/002_00005.parquet",
+          "size": 2152811934,
+          "sha256": "3dee9accd7e7284eaa31b8a69aef426296d4231f94c0b56ba2f58178261d57e4"
+        },
+        {
+          "path": "sample/100BT/002_00006.parquet",
+          "size": 2152081882,
+          "sha256": "7726945362c39720377929d50afe53ca82c792f6c62545e1d2aedf86f09648ad"
+        },
+        {
+          "path": "sample/100BT/002_00007.parquet",
+          "size": 2152237659,
+          "sha256": "f93e5000c60bda7f5002003371ee6efe030cbf03a3c7c3bce1bcee19b4ce7a67"
+        },
+        {
+          "path": "sample/100BT/002_00008.parquet",
+          "size": 2152594227,
+          "sha256": "39eeed04750507860ea3c3f0713d39bc55aba1a70db02d22d24a414162d19e2b"
+        },
+        {
+          "path": "sample/100BT/002_00009.parquet",
+          "size": 2151898537,
+          "sha256": "16a04a934956c04595a54e45b47d93558e7f36ac619b5dc1ddb4909153d46ab8"
+        },
+        {
+          "path": "sample/100BT/003_00000.parquet",
+          "size": 2151621817,
+          "sha256": "3d510f630e04c7be663a5cf20db7a0ed86a75ffa4b0f455bae1cba42d351f1db"
+        },
+        {
+          "path": "sample/100BT/003_00001.parquet",
+          "size": 2152532221,
+          "sha256": "b60cf16e720a328deb6893a2065c76d0bc94413ac7d3aa81a0cd96f99821a0ae"
+        },
+        {
+          "path": "sample/100BT/003_00002.parquet",
+          "size": 2152469007,
+          "sha256": "bb40e3de81a83e212f75c8e29bee8158cce1f3188107b2c31a4b4d690bf01761"
+        },
+        {
+          "path": "sample/100BT/003_00003.parquet",
+          "size": 2151776296,
+          "sha256": "6608a6e81959b774e15e57e8c49c5155fa307052c45986e6a091824501860258"
+        },
+        {
+          "path": "sample/100BT/003_00004.parquet",
+          "size": 2151543898,
+          "sha256": "a82c8f5921078c75ad91fdde1939258440c5362c13ac98daeeb0280d1de2e243"
+        }
+      ],
+      "size_bytes": 75322377539,
+      "bytes_per_token": 4.259,
+      "est_tokens": 17685460798,
+      "weight": 0.47346
+    },
+    {
+      "id": "cosmopedia-v2",
+      "repo": "HuggingFaceTB/smollm-corpus",
+      "repo_type": "dataset",
+      "revision": "3ba9d605774198c5868892d7a8deda78031a781f",
+      "format": "parquet",
+      "lang": "en",
+      "text_field": "text",
+      "local_dir": "data/raw/cosmopedia-v2",
+      "subdir": "cosmopedia-v2",
+      "files": [
+        {
+          "path": "cosmopedia-v2/train-00000-of-00104.parquet",
+          "size": 1174424341,
+          "sha256": "5a25721146377d6e7f288c244e991df93e672b8cc3e535fd4aac5da4cdb1491d"
+        },
+        {
+          "path": "cosmopedia-v2/train-00001-of-00104.parquet",
+          "size": 1175620980,
+          "sha256": "6d7662f05a7652ce0075e5986bd69161943baf640c15b6ef720cfaef11c4ae60"
+        },
+        {
+          "path": "cosmopedia-v2/train-00002-of-00104.parquet",
+          "size": 1177666049,
+          "sha256": "2c3ec2f6507548a1cea06b5d9da049ba885ff2610a39c5e63b9d3eda091eb5de"
+        },
+        {
+          "path": "cosmopedia-v2/train-00003-of-00104.parquet",
+          "size": 1174956442,
+          "sha256": "60cae193f3c0ca186d162ef237eb57dccbe5d8da26e8f7c8b93f374910963599"
+        },
+        {
+          "path": "cosmopedia-v2/train-00004-of-00104.parquet",
+          "size": 1176725376,
+          "sha256": "f9c962f2182049bdc28b4616527a4683f3d54d58404d37a5e240c30240da8efd"
+        },
+        {
+          "path": "cosmopedia-v2/train-00005-of-00104.parquet",
+          "size": 1177410933,
+          "sha256": "d080dcf75e284e56f0a2c3275998030fbbcca1786e1b8f19bf4169c23294dae7"
+        },
+        {
+          "path": "cosmopedia-v2/train-00006-of-00104.parquet",
+          "size": 1174894520,
+          "sha256": "9c75c4142c0cae4ee8da9dbfddbc5b73fe213a55530dcfac012e91ef6bd9560e"
+        },
+        {
+          "path": "cosmopedia-v2/train-00007-of-00104.parquet",
+          "size": 1177633443,
+          "sha256": "9d7683d3a60852f143c7b7b37ddd76929756edcc7ad30286e9159a90efdca1c1"
+        },
+        {
+          "path": "cosmopedia-v2/train-00008-of-00104.parquet",
+          "size": 1175707518,
+          "sha256": "76beaad7c585ac2445c00a0cb011e158421a77e01b0a03ee771f0a3a76d63d74"
+        },
+        {
+          "path": "cosmopedia-v2/train-00009-of-00104.parquet",
+          "size": 1176050550,
+          "sha256": "335e72c1ae49e5ba255ceb70393498b85e523c85d2a46cced9d58155e6da13b6"
+        },
+        {
+          "path": "cosmopedia-v2/train-00010-of-00104.parquet",
+          "size": 1177441226,
+          "sha256": "a2121a7260a914ea6ba6b79f1c0c315ee00263e0b67aa8ed1183e758d8a5ad50"
+        },
+        {
+          "path": "cosmopedia-v2/train-00011-of-00104.parquet",
+          "size": 1175694672,
+          "sha256": "685c2d5da4ddbb8ce671afe0be211042dbd3cd478d8e545c96e654790643baeb"
+        },
+        {
+          "path": "cosmopedia-v2/train-00012-of-00104.parquet",
+          "size": 1176233384,
+          "sha256": "54e801580cd75fa77567a26ec7a72227361f3f40efcee59b33df6875de5ec605"
+        },
+        {
+          "path": "cosmopedia-v2/train-00013-of-00104.parquet",
+          "size": 1177328908,
+          "sha256": "d03d136bb851de8ce3ee08ebf8822d84e24370d4ed5c81a18b32fbd4b002f41b"
+        },
+        {
+          "path": "cosmopedia-v2/train-00014-of-00104.parquet",
+          "size": 1176822899,
+          "sha256": "8b6864512af1c26510dd360191b8531d354b49cccd06100d4ecda99cc80d081c"
+        },
+        {
+          "path": "cosmopedia-v2/train-00015-of-00104.parquet",
+          "size": 1177227322,
+          "sha256": "97c216426287121c37164756cfc93562d229ade65f984f70b5cdcdafe83e8355"
+        },
+        {
+          "path": "cosmopedia-v2/train-00016-of-00104.parquet",
+          "size": 1174685394,
+          "sha256": "2b0c17d994e432673d811cf00fc28a8cda43733533286150309e5faba7c44276"
+        },
+        {
+          "path": "cosmopedia-v2/train-00017-of-00104.parquet",
+          "size": 1177445389,
+          "sha256": "4a1ce3e706011a4c900f829154b4049839d683cef89c8d7dc39a9e41f029f65c"
+        }
+      ],
+      "size_bytes": 21173969346,
+      "bytes_per_token": 4.673,
+      "est_tokens": 4531129755,
+      "weight": 0.125297
+    },
+    {
+      "id": "skypile-150b",
+      "repo": "Skywork/SkyPile-150B",
+      "repo_type": "dataset",
+      "revision": "d6395caa3005bcbf21dd80585c15f60004f77ccb",
+      "format": "jsonl",
+      "lang": "zh",
+      "text_field": "text",
+      "local_dir": "data/raw/skypile-150b",
+      "subdir": "data",
+      "files": [
+        {
+          "path": "data/2020-40_zh_head_0000.jsonl",
+          "size": 1334498606,
+          "sha256": "e4fbc97c5697c66b6f50732cf2c05a5e31d7247c6890ef310b83215bfcc4b8a7"
+        },
+        {
+          "path": "data/2020-40_zh_head_0006.jsonl",
+          "size": 1180809594,
+          "sha256": "f17df38598f183a0ad34baa7f4bbea4483dfafccd76a4c41f391eab9e3b492b0"
+        },
+        {
+          "path": "data/2020-40_zh_head_0013.jsonl",
+          "size": 1068679336,
+          "sha256": "755323f9eb0989281ff3cf138f93b4200dbda11a123732d89f3b077b40acdd93"
+        },
+        {
+          "path": "data/2020-40_zh_middle_0008.jsonl",
+          "size": 1116788122,
+          "sha256": "845c35a9964c61189cc252d5149259bf6069ddc61ca6012d4d509238709efbb4"
+        },
+        {
+          "path": "data/2020-40_zh_middle_0020.jsonl",
+          "size": 1035965524,
+          "sha256": "f682da21c6a733fabb2ee24f93d4cdb13fe89e03cd906b2c2252f0ca70843f6c"
+        },
+        {
+          "path": "data/2020-45_zh_middle_0000.jsonl",
+          "size": 1303787631,
+          "sha256": "0be0f25aff642867979f8c39c8cd8c3bff08327f2a333707b2c3eb88e3875ff7"
+        },
+        {
+          "path": "data/2020-45_zh_middle_0006.jsonl",
+          "size": 1277143842,
+          "sha256": "8c76c82b7dd3b26d1cc6cb59795cbe90f4880c9dff77a870cdf5c59f07f514ab"
+        },
+        {
+          "path": "data/2020-45_zh_middle_0013.jsonl",
+          "size": 943405890,
+          "sha256": "cbd18fe1510799c64625c6305049ec43803b2e0eac178be01db52d226dff71ae"
+        },
+        {
+          "path": "data/2020-50_zh_middle_0002.jsonl",
+          "size": 1399029193,
+          "sha256": "ded54893c8c4255641c8bbbc720507364f27a59702c15fc8c3ab77b68825a3e9"
+        },
+        {
+          "path": "data/2021-04_zh_head_0003.jsonl",
+          "size": 1571247027,
+          "sha256": "c9720ed2f8a2aa72e14f18a9eb767a8176a05f9abdc72908996215f863f55b4a"
+        },
+        {
+          "path": "data/2021-04_zh_head_0009.jsonl",
+          "size": 1532928573,
+          "sha256": "057d51a78a4ee5af414058449f8481c01dd38b1a8f8975a0a5f7d48fb76aefb4"
+        },
+        {
+          "path": "data/2021-04_zh_middle_0004.jsonl",
+          "size": 1379649012,
+          "sha256": "78105f96c453d461da884757c3025e36c4c4bc2d3e2af7849e850c96d6da3fa7"
+        },
+        {
+          "path": "data/2021-10_zh_head_0000.jsonl",
+          "size": 1557045922,
+          "sha256": "2036db5a409be739e8842da8a7b3aca690fbcbea0713f4075fb7abbad288508c"
+        },
+        {
+          "path": "data/2021-10_zh_middle_0003.jsonl",
+          "size": 1413127136,
+          "sha256": "829436fe141c47f0c3ba338e38a9d69afae0eb7f84f505d1d9d0d4d29ec4f650"
+        },
+        {
+          "path": "data/2021-17_zh_head_0003.jsonl",
+          "size": 1881037859,
+          "sha256": "b2df82b3796876e0dde5c533f1262257b412c78a411deb2e9f7d7e7de190ba4b"
+        },
+        {
+          "path": "data/2021-17_zh_head_0009.jsonl",
+          "size": 394395557,
+          "sha256": "27f7338dda5ccdbccd828724fa5d1caa4290096e4e9a4c8f0ac794fec18e6757"
+        },
+        {
+          "path": "data/2021-17_zh_middle_0006.jsonl",
+          "size": 1657285710,
+          "sha256": "cdad178a6f2e36503307f0a94accbd120805773beb9f5e397255ae4cf965e2ee"
+        },
+        {
+          "path": "data/2021-21_zh_head_0006.jsonl",
+          "size": 1653144842,
+          "sha256": "be0aaa05d20f774478014f7f878bb1702a8502c8ca5b64b86cb518c7f28a484a"
+        },
+        {
+          "path": "data/2021-25_zh_head_0001.jsonl",
+          "size": 1943952010,
+          "sha256": "c7c95c3b71f29e5d07f3d634cf62b24f21a13549033b8a3f21eed57bfe9d8e7b"
+        },
+        {
+          "path": "data/2021-25_zh_middle_0005.jsonl",
+          "size": 1671254215,
+          "sha256": "6296dc1e2ca0c4cfdde28e60f08c6364e32b3b22f2261278ee720cda2b491747"
+        },
+        {
+          "path": "data/2021-31_zh_head_0001.jsonl",
+          "size": 1992971026,
+          "sha256": "8d49120cabd040a8d98164e8a8974a61e99caa4ad538ee83506dc5cc0649259b"
+        },
+        {
+          "path": "data/2021-31_zh_middle_0000.jsonl",
+          "size": 1799075723,
+          "sha256": "56f548d450789f8ce29d86412c738a6499bc4c1f709b83ce16df44ad2e576f9f"
+        },
+        {
+          "path": "data/2021-39_zh_head_0002.jsonl",
+          "size": 1972034493,
+          "sha256": "bff1b1ffd6f1b23665b2db14711d80757e8afcc0331030e8066c478cee3fc429"
+        },
+        {
+          "path": "data/2021-39_zh_middle_0006.jsonl",
+          "size": 1735295150,
+          "sha256": "af700216c580bed2b4ec100a8451d42c730db6de724544d3bbea6760f49f84f6"
+        },
+        {
+          "path": "data/2021-43_zh_head_0001.jsonl",
+          "size": 2007455707,
+          "sha256": "7076f885b1a1cbf7c8c3aae690cb87f94d69c1383c35ebc96fe7c0396630b593"
+        },
+        {
+          "path": "data/2021-43_zh_head_0008.jsonl",
+          "size": 1910764586,
+          "sha256": "d7381d9113375db16958ddd7f5cf90f5545b7ec2fe0e29214010e106cb2371e0"
+        },
+        {
+          "path": "data/2021-43_zh_middle_0010.jsonl",
+          "size": 1710743481,
+          "sha256": "93c3aa124051e6ef10aa18bad96565f714d320d41b36c9f3667987d94456479a"
+        },
+        {
+          "path": "data/2021-49_zh_middle_0003.jsonl",
+          "size": 1703641501,
+          "sha256": "28d19b11ad6bec70d142cb6689a76edaf49a8c8a40d17a64fe31e9169ed82368"
+        },
+        {
+          "path": "data/2022-05_zh_head_0006.jsonl",
+          "size": 2015096274,
+          "sha256": "c03713b9dd5ac58fdfeec42929f00dc92c9b2f4be0d5ff8a56ade04a20be49a0"
+        },
+        {
+          "path": "data/2022-05_zh_middle_0004.jsonl",
+          "size": 1834439136,
+          "sha256": "8c7a64084c9a7f10d3a05e0696677af79a9b6a0cc49b48313b3b699f6831b7c1"
+        },
+        {
+          "path": "data/2022-21_zh_head_0000.jsonl",
+          "size": 2005016040,
+          "sha256": "878dbe5b019e385f17b8c68d3b6d01c876b6dd8a35d6cad96ffb76bffb0b77b7"
+        },
+        {
+          "path": "data/2022-21_zh_middle_0004.jsonl",
+          "size": 1865447895,
+          "sha256": "7f35372dc5a0afeead974e6ca072afcdf0d010dd4db17aadd791b044b3db523d"
+        },
+        {
+          "path": "data/2022-27_zh_head_0005.jsonl",
+          "size": 1959669697,
+          "sha256": "9b332eb4ce19a213408a6163b678d486bb9e5efde9b0b8b06a0dcb49732fa2bf"
+        },
+        {
+          "path": "data/2022-27_zh_middle_0009.jsonl",
+          "size": 1700458932,
+          "sha256": "397e068c48655cd649c6dabed224ba49cfca264bb0d8a15a21780787cff64b48"
+        },
+        {
+          "path": "data/2022-33_zh_head_0004.jsonl",
+          "size": 1908967951,
+          "sha256": "fb77a77a7692473faf8b7f9e5dfcdb922e95c4da368c270ed5576f9a162be1ff"
+        },
+        {
+          "path": "data/2022-33_zh_middle_0003.jsonl",
+          "size": 1738468610,
+          "sha256": "d0c02b2c5b7a75ffcc374c78a8cb174e95d3d1b969db11cbd2c4a28c39d2f830"
+        },
+        {
+          "path": "data/2022-40_zh_head_0006.jsonl",
+          "size": 1792448324,
+          "sha256": "7270f492809d6a7af5f76cb1eb344d7acf3005920a59278ff13088780f3dc4d9"
+        },
+        {
+          "path": "data/2022-40_zh_middle_0010.jsonl",
+          "size": 1535260250,
+          "sha256": "7fbbe4e4d389cbff87c1a648a42066a12f3279fb85e41d9cf1c68a2646eddeeb"
+        },
+        {
+          "path": "data/2022-49_zh_head_0004.jsonl",
+          "size": 1824726687,
+          "sha256": "11a69d0fb4324ee0a6eb649f04502d373e94f023f92f396f5fdd3d0647db5d7e"
+        },
+        {
+          "path": "data/2022-49_zh_middle_0001.jsonl",
+          "size": 1619807512,
+          "sha256": "5515450949ddf09d4da851ab9f058f9fc36c5f87940ff95ccd6f87a9a1bebd42"
+        },
+        {
+          "path": "data/2023-06_zh_head_0002.jsonl",
+          "size": 1525972597,
+          "sha256": "c62b3bfb148edd5d5daf574bd4eb4a0db8e30dac650004412b10973bfee9bf24"
+        },
+        {
+          "path": "data/2023-06_zh_middle_0004.jsonl",
+          "size": 1344377468,
+          "sha256": "0f0687c26985562add55923fb8d8e146e7f16f8ce458b8326500058e6e097208"
+        },
+        {
+          "path": "data/2023-14_zh_head_0005.jsonl",
+          "size": 1581240273,
+          "sha256": "bb178a8df2b6518857969ee2fcc0f3402a0ff43d46caee3c95f082cf630864c4"
+        },
+        {
+          "path": "data/2023-14_zh_middle_0003.jsonl",
+          "size": 1488314285,
+          "sha256": "33e563aa2ec9dd821df453b2845a6cb5411b0bc3efc19c903cf6c431ba43c876"
+        },
+        {
+          "path": "data/2023-14_zh_middle_0010.jsonl",
+          "size": 94357278,
+          "sha256": "6bdd8265aa2d0393a393dd524606d4e1792c3c306fcb89760c3fa11de11ac210"
+        }
+      ],
+      "size_bytes": 69981226477,
+      "bytes_per_token": 3.98,
+      "est_tokens": 17583222733,
+      "weight": 0.401243
+    }
+  ],
+  "expected": {
+    "files": 98,
+    "size_gb": 166.5,
+    "est_tokens_b": 39.8
+  },
+  "note": "2026-12-11: slices extended (+FWE 3, +Cosmopedia 1, +SkyPile 10) after the first 30B build produced en 60.62% / zh 39.38% because SkyPile cross-dump dedup reached 13.40% and the source exhausted at 11.814B zh tokens. Target weights unchanged."
+}
