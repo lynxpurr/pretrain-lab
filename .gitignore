@@ -76,3 +76,7 @@ data/sft-source-v2j/*
 !data/sft-source-v2j/SHA256SUMS
 data/sft-mix-v2j/*
 !data/sft-mix-v2j/SHA256SUMS
+data/sft-mix-v2k/*
+!data/sft-mix-v2k/SHA256SUMS
+data/sft-source-v2k/*
+!data/sft-source-v2k/SHA256SUMS

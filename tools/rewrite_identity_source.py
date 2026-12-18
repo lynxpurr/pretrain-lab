@@ -23,8 +23,19 @@ import sys
 from pathlib import Path
 
 SRC = Path("data/raw/minimind_dataset/sft_t2t_mini.jsonl")
-OUT_DIR = Path("data/sft-source-v2j")
+OUT_DIR = Path("data/sft-source-v2k")
 OUT = OUT_DIR / "sft_t2t_mini.zhenlm.jsonl"
+
+# v2k 追加（规则补全轮，owner 'b'，specs/2026-12-18-sft-v2k-30b-identity2.md）：
+# Qwen/阿里云自称对话整条丢弃——名字来历/云公司长篇做字符串手术会产生垃圾句，
+# 这些问题由增补重盖。GPT 自称实测 0 条。丢弃计数进 counts["qwen_self_dropped"]。
+QWEN_SELF = re.compile(
+    r"(?i)(i('m| am)?\s+qwen|qwen is (my|the|both)|my name is qwen|我是qwen|我是通义"
+    r"|由阿里云(研发|推出|开发|训练)|是阿里云推出|(created|developed|made|built|trained)\s+by\s+alibaba"
+    r"|based on[^.]{0,60}(alibaba|qwen)|模型基于[^。]{0,30}(qwen|阿里云|通义)"
+    r"|阿里云[^。]{0,12}(实验室|团队|主导)|(in my name,? qwen|qwen[^.]{0,40}(derived|comes from|stands for|通义)"
+    r"|my name,?\s*qwen|the name .qwen. is a blend))"
+)
 
 TRIGGER = re.compile(
     r"你是谁|自我介绍|介绍你自己|介绍自己|介绍一下自己|你的名字|你叫什么|叫什么名字|"
@@ -80,6 +91,9 @@ def main() -> None:
             )
             if not is_trigger:
                 fo.write(line)
+                continue
+            if any(m.get("role") == "assistant" and QWEN_SELF.search(m.get("content", "")) for m in conv):
+                counts["qwen_self_dropped"] = counts.get("qwen_self_dropped", 0) + 1
                 continue
             trigger_rows += 1
             asked = False
