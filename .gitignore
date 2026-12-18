@@ -70,3 +70,9 @@ reports/**/*.tmp
 
 # 第二复核工作区（盲化标签；完成后只发布 report/labels）
 /review/
+
+# v2j 身份改写源（改写自 sft_t2t_mini，可由 tools/rewrite_identity_source.py 再生）
+data/sft-source-v2j/*
+!data/sft-source-v2j/SHA256SUMS
+data/sft-mix-v2j/*
+!data/sft-mix-v2j/SHA256SUMS
