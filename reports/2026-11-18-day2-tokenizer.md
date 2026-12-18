@@ -38,7 +38,7 @@
 ## 4. 复现命令
 
 ```bash
-cd /home/zenz/projects/pretrain-lab
+cd ~/projects/pretrain-lab
 .venv-pre/bin/python -I tools/train_tokenizer.py 2>&1 | tee logs/day2-tokenizer-$(date +%Y%m%d-%H%M%S).log
 # → data/tokenizer-32k/ + reports/2026-11-18-day2-tokenizer.csv（~4.5 min）
 ```

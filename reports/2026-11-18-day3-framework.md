@@ -70,7 +70,7 @@
 ## 6. 复现命令
 
 ```bash
-cd /home/zenz/projects/pretrain-lab
+cd ~/projects/pretrain-lab
 # 冒烟（100 步，~1 min）
 .venv-pre/bin/python -I tools/train.py --run-name x --n-embd 576 --n-layer 8 --n-head 9 \
   --block-size 1024 --batch-size 16 --grad-accum 4 --target-tokens 6553600 --max-steps 100 \

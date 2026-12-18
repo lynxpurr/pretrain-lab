@@ -45,7 +45,7 @@
 ## 3. 复现命令
 
 ```bash
-cd /home/zenz/projects/pretrain-lab
+cd ~/projects/pretrain-lab
 # 构建（4 min，CPU）
 .venv-pre/bin/python -I tools/build_sft.py --max-tokens 250e6 --val-tokens 2e6 --pretrain-ratio 0.25 \
   2>&1 | tee logs/day4-sft-build.log
