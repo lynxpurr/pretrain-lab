@@ -32,6 +32,14 @@ The project follows a "evidence first" convention: every run has a summary
   v2h exposure upweighting (over-refusal spillover, 56/90) and v2i targeted
   contrast pairs (calibration 5/6 but net −5). Conclusion: at 140M,
   calibration fixes are zero-sum; no third round.
+- Two identity-rewrite rounds (v2j source-surgery + 45 additions; v2k with
+  98 Qwen/Alibaba self-claim dialogs dropped and 53 additions), both FAIL
+  per frozen gates and kept as negative results. Behavioral outcome of v2k:
+  false self-identity claims (minimind/Qwen/Alibaba) eliminated across all
+  118 measured questions and translate 8/14 (best ever), but G1 5/10 (2
+  residual false claims) and identity 2/5 under stale minimind-era eval
+  keywords (diagnostic re-score 4/5). Identity line closed at two rounds
+  (`reports/2026-12-18-sft-v2j-30b.md`, `...-sft-v2k-30b.md`).
 - `tools/chat_pt.py`: terminal chat with any `.pt` checkpoint (same template
   as eval; `--temperature 0` for greedy reproduction).
 - Hugging Face publication of the deployed model:
@@ -61,6 +69,10 @@ The project follows a "evidence first" convention: every run has a summary
 - The 30B model fabricates future-event specifics (2034/2044 Olympics host
   cities) where v2e refused — documented in the model card; capacity-level
   trade-off, not fixed at this scale.
+- Self-identification is unreliable: Chinese → "minimind", English → false
+  "Qwen / Alibaba Cloud" claims (measured 2026-12-18; disclosed on the HF
+  model card). Two identity-rewrite rounds failed their gates; the root
+  causes need capacity or preference training.
 
 ## [1.0.0] — public release (2026-11-22)
 

@@ -52,4 +52,12 @@ A second training cycle after the v1.0.0 release (evidence:
 - Deployment default switched to `zhenlm-140m-sft-v2e-30b-q8`; all v2e
   Ollama tags kept for rollback.
 - HF publication: `lynxpurr/ZhenLM-140M-SFT-v2e-30b` and `...-30b-GGUF`,
-  anonymously verified (byte-exact download).
+  anonymously verified (byte-exact download). Repo façade refreshed to
+  1.1.0 (NOTICE/data/LICENSE upstream attributions incl. SkyPile Skywork
+  Community License; README/MODEL_CARD/RELEASE_SHA256SUMS/scripts).
+- Identity-rewrite line (same day): v2j + v2k rounds, both FAIL per frozen
+  gates, closed at two rounds. Notable findings: false Qwen/Alibaba
+  self-claims in English on the deployed model (disclosed on the HF card);
+  v2k eliminated all false identity claims across 118 measured questions
+  with zero capability regressions but missed the positive-identification
+  keyword gates.
