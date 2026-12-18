@@ -1,0 +1,406 @@
+{
+  "vocab_size": 32000,
+  "eos_id": 0,
+  "tokenizer": {
+    "path": "data/tokenizer-32k/tokenizer.json",
+    "sha256": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6"
+  },
+  "mix": {
+    "en_ratio_target": 0.598757,
+    "en_tokens": 18186176503,
+    "zh_tokens": 11813823497,
+    "total_tokens": 30000000000,
+    "en_ratio_actual": 0.606206,
+    "by_source": {
+      "fineweb-edu-100bt": 14315533165,
+      "cosmopedia-v2": 3870643338,
+      "skypile-150b": 11813823497
+    }
+  },
+  "sources": {
+    "fineweb-edu-100bt": {
+      "format": "parquet",
+      "lang": "en",
+      "paths": [
+        "data/raw/fineweb-edu-100bt/sample/100BT/000_00000.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/000_00001.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/000_00002.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/000_00003.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/000_00004.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/000_00005.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/000_00006.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/000_00007.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/000_00008.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/000_00009.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/001_00000.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/001_00001.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/001_00002.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/001_00003.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/001_00004.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/001_00005.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/001_00006.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/001_00007.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/001_00008.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/001_00009.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/002_00000.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/002_00001.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/002_00002.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/002_00003.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/002_00004.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/002_00005.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/002_00006.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/002_00007.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/002_00008.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/002_00009.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/003_00000.parquet",
+        "data/raw/fineweb-edu-100bt/sample/100BT/003_00001.parquet"
+      ],
+      "repo": "Skywork/SkyPile-150B",
+      "revision": "d6395caa3005bcbf21dd80585c15f60004f77ccb",
+      "est_tokens": 13703284955,
+      "size_bytes": 54539074119
+    },
+    "cosmopedia-v2": {
+      "format": "parquet",
+      "lang": "en",
+      "paths": [
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00000-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00001-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00002-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00003-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00004-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00005-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00006-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00007-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00008-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00009-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00010-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00011-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00012-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00013-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00014-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00015-of-00104.parquet",
+        "data/raw/cosmopedia-v2/cosmopedia-v2/train-00016-of-00104.parquet"
+      ],
+      "repo": "Skywork/SkyPile-150B",
+      "revision": "d6395caa3005bcbf21dd80585c15f60004f77ccb",
+      "est_tokens": 13703284955,
+      "size_bytes": 54539074119
+    },
+    "skypile-150b": {
+      "format": "jsonl",
+      "lang": "zh",
+      "paths": [
+        "data/raw/skypile-150b/data/2020-40_zh_head_0000.jsonl",
+        "data/raw/skypile-150b/data/2020-40_zh_head_0013.jsonl",
+        "data/raw/skypile-150b/data/2020-40_zh_middle_0008.jsonl",
+        "data/raw/skypile-150b/data/2020-40_zh_middle_0020.jsonl",
+        "data/raw/skypile-150b/data/2020-45_zh_middle_0000.jsonl",
+        "data/raw/skypile-150b/data/2020-45_zh_middle_0013.jsonl",
+        "data/raw/skypile-150b/data/2020-50_zh_middle_0002.jsonl",
+        "data/raw/skypile-150b/data/2021-04_zh_head_0003.jsonl",
+        "data/raw/skypile-150b/data/2021-04_zh_middle_0004.jsonl",
+        "data/raw/skypile-150b/data/2021-10_zh_head_0000.jsonl",
+        "data/raw/skypile-150b/data/2021-10_zh_middle_0003.jsonl",
+        "data/raw/skypile-150b/data/2021-17_zh_head_0003.jsonl",
+        "data/raw/skypile-150b/data/2021-17_zh_middle_0006.jsonl",
+        "data/raw/skypile-150b/data/2021-21_zh_head_0006.jsonl",
+        "data/raw/skypile-150b/data/2021-25_zh_head_0001.jsonl",
+        "data/raw/skypile-150b/data/2021-25_zh_middle_0005.jsonl",
+        "data/raw/skypile-150b/data/2021-31_zh_middle_0000.jsonl",
+        "data/raw/skypile-150b/data/2021-39_zh_head_0002.jsonl",
+        "data/raw/skypile-150b/data/2021-39_zh_middle_0006.jsonl",
+        "data/raw/skypile-150b/data/2021-43_zh_head_0008.jsonl",
+        "data/raw/skypile-150b/data/2021-43_zh_middle_0010.jsonl",
+        "data/raw/skypile-150b/data/2021-49_zh_middle_0003.jsonl",
+        "data/raw/skypile-150b/data/2022-05_zh_head_0006.jsonl",
+        "data/raw/skypile-150b/data/2022-21_zh_head_0000.jsonl",
+        "data/raw/skypile-150b/data/2022-21_zh_middle_0004.jsonl",
+        "data/raw/skypile-150b/data/2022-27_zh_head_0005.jsonl",
+        "data/raw/skypile-150b/data/2022-27_zh_middle_0009.jsonl",
+        "data/raw/skypile-150b/data/2022-33_zh_middle_0003.jsonl",
+        "data/raw/skypile-150b/data/2022-40_zh_head_0006.jsonl",
+        "data/raw/skypile-150b/data/2022-40_zh_middle_0010.jsonl",
+        "data/raw/skypile-150b/data/2022-49_zh_middle_0001.jsonl",
+        "data/raw/skypile-150b/data/2023-06_zh_head_0002.jsonl",
+        "data/raw/skypile-150b/data/2023-06_zh_middle_0004.jsonl",
+        "data/raw/skypile-150b/data/2023-14_zh_head_0005.jsonl",
+        "data/raw/skypile-150b/data/2023-14_zh_middle_0010.jsonl"
+      ],
+      "repo": "Skywork/SkyPile-150B",
+      "revision": "d6395caa3005bcbf21dd80585c15f60004f77ccb",
+      "est_tokens": 13703284955,
+      "size_bytes": 54539074119
+    }
+  },
+  "filters": {
+    "min_chars": 100,
+    "max_chars": 50000,
+    "dedup": "blake2b-64 exact（跨来源共享集合）",
+    "val_split": "hash % 500 == 0，文档级"
+  },
+  "stats": {
+    "en": {
+      "read": 19878803,
+      "dup": 888373,
+      "train_docs": 18876744,
+      "train_tokens": 18186176503,
+      "train_chars": 79403924963,
+      "chars_per_token": 4.366,
+      "dup_rate": 0.04469
+    },
+    "zh": {
+      "read": 19213680,
+      "dup": 2573957,
+      "train_docs": 16606463,
+      "train_tokens": 11813823497,
+      "train_chars": 16654556056,
+      "chars_per_token": 1.41,
+      "dup_rate": 0.13396
+    }
+  },
+  "by_source": {
+    "fineweb-edu-100bt": {
+      "lang": "en",
+      "weight_target": 0.47346,
+      "weight_actual": 0.477184,
+      "read": 14967527,
+      "short": 0,
+      "long": 73610,
+      "dup": 807052,
+      "train_docs": 14058642,
+      "train_tokens": 14315533165,
+      "train_chars": 61407492241,
+      "chars_per_token": 4.29,
+      "val_tokens": 1893840,
+      "val_docs": 1926,
+      "repo": "HuggingFaceFW/fineweb-edu",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "est_tokens": 16169661502,
+      "size_bytes": 68866588338
+    },
+    "cosmopedia-v2": {
+      "lang": "en",
+      "weight_target": 0.125297,
+      "weight_actual": 0.129021,
+      "read": 4911276,
+      "short": 2169,
+      "long": 0,
+      "dup": 81321,
+      "train_docs": 4818102,
+      "train_tokens": 3870643338,
+      "train_chars": 17996432722,
+      "chars_per_token": 4.649,
+      "val_tokens": 501188,
+      "val_docs": 635,
+      "repo": "HuggingFaceTB/smollm-corpus",
+      "revision": "3ba9d605774198c5868892d7a8deda78031a781f",
+      "est_tokens": 4279161985,
+      "size_bytes": 19996523957
+    },
+    "skypile-150b": {
+      "lang": "zh",
+      "weight_target": 0.401243,
+      "weight_actual": 0.393794,
+      "read": 19213680,
+      "short": 39,
+      "long": 29,
+      "dup": 2573957,
+      "train_docs": 16606463,
+      "train_tokens": 11813823497,
+      "train_chars": 16654556056,
+      "chars_per_token": 1.41,
+      "val_tokens": 1604972,
+      "val_docs": 2302,
+      "repo": "Skywork/SkyPile-150B",
+      "revision": "d6395caa3005bcbf21dd80585c15f60004f77ccb",
+      "est_tokens": 13703284955,
+      "size_bytes": 54539074119
+    }
+  },
+  "val": {
+    "name": "val.bin",
+    "tokens": 4000000,
+    "en_tokens": 2395028,
+    "zh_tokens": 1604972,
+    "docs": {
+      "en": 2561,
+      "zh": 2302
+    },
+    "by_source": {
+      "fineweb-edu-100bt": {
+        "tokens": 1893840,
+        "docs": 1926
+      },
+      "cosmopedia-v2": {
+        "tokens": 501188,
+        "docs": 635
+      },
+      "skypile-150b": {
+        "tokens": 1604972,
+        "docs": 2302
+      }
+    },
+    "sha256": "dd5588d914961662468b70ba8d3c77c3f845bdad34d8106b4961ed39d1ded8ae"
+  },
+  "shards": [
+    {
+      "name": "shard-000.bin",
+      "tokens": 1073741824,
+      "sha256": "f8f88ce6d7550c2f4572cbe2fe4202ed645fc5f71e68cf3133c1effaf101edfc"
+    },
+    {
+      "name": "shard-001.bin",
+      "tokens": 1073741824,
+      "sha256": "d204e9cf4bd8b9098c431a006971de124c2553583adf46fabd324b2dbbbebb5a"
+    },
+    {
+      "name": "shard-002.bin",
+      "tokens": 1073741824,
+      "sha256": "0933461ad28fe96db3f1935153d3a9d3ae2b846dc8b294ba646b9662a34cb7c0"
+    },
+    {
+      "name": "shard-003.bin",
+      "tokens": 1073741824,
+      "sha256": "a6589037d77455bd83a0bbc3cf57550fff4f3cd4d13d27a36f568ab72682b7db"
+    },
+    {
+      "name": "shard-004.bin",
+      "tokens": 1073741824,
+      "sha256": "4065b82577b64e172834a4038fb7456d9acd2820c2a8547b488b1db6e7b147ae"
+    },
+    {
+      "name": "shard-005.bin",
+      "tokens": 1073741824,
+      "sha256": "9dfc75b0fddd5c09bae312c9f627d89a31d308dd4160aeee7007b61bdaf7ca2e"
+    },
+    {
+      "name": "shard-006.bin",
+      "tokens": 1073741824,
+      "sha256": "360592074aecd9cd58680fedcccbb1a4b8d9634fd6fbfd0904ee82988c844f7f"
+    },
+    {
+      "name": "shard-007.bin",
+      "tokens": 1073741824,
+      "sha256": "9eef4365a9243fbf30d2dbb22094cb4a0fb686829ddaf5316b6b056809c660fe"
+    },
+    {
+      "name": "shard-008.bin",
+      "tokens": 1073741824,
+      "sha256": "a501c6faa732405318f6005dec58aa23fcc9713355891fee8009b9d772c0307c"
+    },
+    {
+      "name": "shard-009.bin",
+      "tokens": 1073741824,
+      "sha256": "7ede7ee739558434e2c120e914bb77e4f111be11d3d4ded4a235b3dfddae319d"
+    },
+    {
+      "name": "shard-010.bin",
+      "tokens": 1073741824,
+      "sha256": "f49bf8ffb97c1dad164ad52391ba77bd87517801649518c4f7aa94d8730ffef3"
+    },
+    {
+      "name": "shard-011.bin",
+      "tokens": 1073741824,
+      "sha256": "0e16b6971bf47337d1891d143c7ebd2cbd6de1957e798f423349c550ea8d9df0"
+    },
+    {
+      "name": "shard-012.bin",
+      "tokens": 1073741824,
+      "sha256": "1b5c2adc143c74ad1e8a058c094021dc0d4bbf48581ea9c56ac2e1dde128a835"
+    },
+    {
+      "name": "shard-013.bin",
+      "tokens": 1073741824,
+      "sha256": "4facae98e97ec53a75afe2ea74e22227c9921a22e0e8bdd71b5bdc49569f7111"
+    },
+    {
+      "name": "shard-014.bin",
+      "tokens": 1073741824,
+      "sha256": "c4f937f0a4b2b0bfeb6d5a594688b75d44a9733a8a4ead7019784b025314a62e"
+    },
+    {
+      "name": "shard-015.bin",
+      "tokens": 1073741824,
+      "sha256": "9621df97e257ba85f690c952c7108ee409268e3ffc52b77bc176510cd39aee1a"
+    },
+    {
+      "name": "shard-016.bin",
+      "tokens": 1073741824,
+      "sha256": "3bd0a1df97bd11b552eaafa51d6e33046ffb433cdb2979031bccf9c3816c49d8"
+    },
+    {
+      "name": "shard-017.bin",
+      "tokens": 1073741824,
+      "sha256": "517ff4cc696fed54aa73932faf1b381493f55b807bc8068ad0cd4b25f8bc2e87"
+    },
+    {
+      "name": "shard-018.bin",
+      "tokens": 1073741824,
+      "sha256": "c0df17caff0da5284a640f93f80c56f751728426ec14a72311ff36600e2b8478"
+    },
+    {
+      "name": "shard-019.bin",
+      "tokens": 1073741824,
+      "sha256": "8347aab58e457be0be1f866623c656796182549a8085711fd5d91d7ff6a996f2"
+    },
+    {
+      "name": "shard-020.bin",
+      "tokens": 1073741824,
+      "sha256": "a77c1602cfaef16d68e72b04fbe8b024ab155dde2ccc9028c52f8a068eca65c0"
+    },
+    {
+      "name": "shard-021.bin",
+      "tokens": 1073741824,
+      "sha256": "aecabc1b2081e0f76c2dddad2580a44ffb4f32d13b772690f33dab5831aa5b87"
+    },
+    {
+      "name": "shard-022.bin",
+      "tokens": 1073741824,
+      "sha256": "212665fb4e302971632d3662e822809d643f5f00d891d892fd7c509538c01fec"
+    },
+    {
+      "name": "shard-023.bin",
+      "tokens": 1073741824,
+      "sha256": "a85475c15800e3147b23d5f592456a4d17cddc7f461679153b56c6288e2ee5bf"
+    },
+    {
+      "name": "shard-024.bin",
+      "tokens": 1073741824,
+      "sha256": "b24aaf95a55f6bde9d1ab04fd8fe7ba05493e420e2b52c24ea67ff3ac282df34"
+    },
+    {
+      "name": "shard-025.bin",
+      "tokens": 1073741824,
+      "sha256": "3baee8b575dabfff257d6044823351f026e397d837c556d6841e7e0f8486da64"
+    },
+    {
+      "name": "shard-026.bin",
+      "tokens": 1073741824,
+      "sha256": "c0fb1a74e026fc1464cf29191e57eb051c187b006ed765cfabe7d7361ba59f31"
+    },
+    {
+      "name": "shard-027.bin",
+      "tokens": 1008970752,
+      "sha256": "82683d5de8273dbca9c1977c21a3e1e08466a493e7e6179ab32812a5f4fd3b73"
+    }
+  ],
+  "smoke": {
+    "dir": "data/bpe-smoke-zhenlm-140m-30b-v1",
+    "train_tokens": 50000000,
+    "val_tokens": 2000000
+  },
+  "created": "2026-12-11 03:28:51",
+  "elapsed_s": 10247.8,
+  "throughput_tokens_per_s": 2927465,
+  "manifest": {
+    "path": "data/manifests/zhenlm-140m-30b.json",
+    "name": "zhenlm-140m-30b-v1",
+    "created": "2026-12-10",
+    "revisions": {
+      "fineweb-edu-100bt": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "cosmopedia-v2": "3ba9d605774198c5868892d7a8deda78031a781f",
+      "skypile-150b": "d6395caa3005bcbf21dd80585c15f60004f77ccb"
+    }
+  }
+}
