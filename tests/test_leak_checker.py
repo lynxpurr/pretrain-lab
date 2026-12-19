@@ -11,8 +11,10 @@ Run from the repository root:
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +63,26 @@ def main() -> int:
     )
     assert "total hits = 0" in clean_fixture.stdout, f"unexpected output:\n{clean_fixture.stdout}"
     print("OK negative control: holdout v3 vs clean fixture = 0 hits (EXIT 0)")
+
+    # A training prompt can be shorter than the evaluation prompt. Exercise
+    # both sources and both directions, including empty normalized text.
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "short.jsonl"
+        turns = [{"role": "user", "content": s}
+                 for s in ("一年有几个月！", "一年有", "简答：一年有几个月？", " ？！")]
+        turns.append({"role": "assistant", "content": "一年有几个月"})
+        path.write_text(json.dumps({"conversations": turns}), encoding="utf-8")
+        for args in (("--extra-dir", tmp, "--skip-sft-source"),
+                     ("--extra-dir", str(FIXTURE_CLEAN), "--sft-source", str(path))):
+            result = run("--eval", str(FIXTURE_EVAL), *args)
+            assert result.returncode == 1, result.stderr
+            assert "total hits = 3" in result.stdout, result.stdout
+            for direction in ("exact", "eval-in-train", "train-in-eval"):
+                assert f"'{direction}': 1" in result.stdout, result.stdout
+        path.write_text(json.dumps({"conversations": turns[-2:]}), encoding="utf-8")
+        result = run("--eval", str(FIXTURE_EVAL), "--extra-dir", tmp, "--sft-source", str(path))
+        assert result.returncode == 0 and "total hits = 0" in result.stdout, result
+    print("OK source and extras: both directions, short prompts, empty text, role filtering")
 
     # Full local negative control: the real extras directory is gitignored, so
     # this only runs where the data is present.

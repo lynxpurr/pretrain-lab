@@ -26,6 +26,7 @@ DOCS = [
     "docs/architecture.md",
     "docs/faq.md",
     "docs/release-notes-v1.0.0.md",
+    "docs/release-notes-v1.1.0.md",
 ]
 
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)

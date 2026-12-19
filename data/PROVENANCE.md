@@ -22,7 +22,7 @@
 | Cosmopedia v2（英文合成，18/104 文件） | HF `HuggingFaceTB/smollm-corpus` @ `3ba9d6057741…` | ODC-BY（smollm-corpus 卡；Cosmopedia v0.1 单独 Apache-2.0） | 21.2GB；实测 4.673 bytes/token → ~4.53B token | 首文件 `5a25721146377d6e` | `data/raw/cosmopedia-v2/cosmopedia-v2/` |
 | SkyPile-150B（中文，45/437 文件，保留 35 + 最大间隙补 10） | HF `Skywork/SkyPile-150B` @ `d6395caa3005…` | Skywork Community License（允许商用，需遵守条款） | 70.0GB；实测 3.980 bytes/token → ~17.58B 毛 token（首轮 30B 构建实测跨 dump 重复 13.40% → 有效约 15.2B） | 首文件 `e4fbc97c5697c66b` | `data/raw/skypile-150b/data/` |
 
-> 合计 98 文件 / 166.5GB / ~39.8B 毛 token（30B 目标留过滤/重复余量：en 有效 ~20.8B vs 18B，zh 有效 ~15.2B vs 12B）。配比权重：FineWeb-Edu 0.4735 / Cosmopedia 0.1253 / SkyPile 0.4012。构建与判据见 `specs/2026-12-10-data-v2-30b.md`；分片产物 `data/shards-zhenlm-140m-30b-v2/`（构建后回填指纹）。**下载校验：2026-12-11 03:36 receipt `status=ok`，98/98 文件 size + LFS sha256 全通过**（SkyPile 末 2 文件首轮 Xet 通道卡死，切 `HF_HUB_DISABLE_XET=1` 重下后通过）。**第 1 次 30B 构建（84 文件版）因 SkyPile 跨 dump 重复 13.40% 耗尽、en:zh 漂到 60.62:39.38，按冻结判据判 FAIL，分片留档 `data/shards-zhenlm-140m-30b/` 不用于训练；扩切片后重建 v2。**
+> 合计 98 文件 / 166.5GB / ~39.8B 毛 token（30B 目标留过滤/重复余量：en 有效 ~20.8B vs 18B，zh 有效 ~15.2B vs 12B）。配比权重：FineWeb-Edu 0.4735 / Cosmopedia 0.1253 / SkyPile 0.4012。构建与判据见 `specs/2026-12-10-data-v2-30b.md`；分片产物 `data/shards-zhenlm-140m-30b-v2/`（构建后回填指纹）。**下载校验：2026-12-11 03:36 receipt `status=ok`，98/98 文件 size + LFS sha256 全通过**（SkyPile 末 2 文件首轮 Xet 通道卡死，切 `HF_HUB_DISABLE_XET=1` 重下后通过）。**第 1 次 30B 构建（84 文件版）因 SkyPile 跨 dump 重复 13.40% 耗尽、en:zh 漂到 60.62:39.38，按冻结判据判 FAIL，已归档首轮元数据并删除失败分片，扩切片后重建 v2。**
 
 ## Memmap 分片（Day 2 产出，训练集）
 
@@ -38,10 +38,10 @@
 
 | 件 | 构成 | 规模 | 指纹（sha256 前缀） |
 |---|---|---|---|
-| train 分片 `shard-000…027.bin` | 32k BPE，三来源加权（FWE 35 / Cosmopedia 18 / SkyPile 45；target 0.47346 / 0.125297 / 0.401243），每文档尾接 `<|endoftext|>`(0)；2GB/片 | 合计 **30,000,000,000 token** / 56GB | 首 `be3b635e` · 末 `5fc2141d`；全量见 `data/shards-zhenlm-140m-30b-v2/SHA256SUMS` |
+| train 分片 `shard-000…027.bin` | 32k BPE，三来源加权（FWE 35 / Cosmopedia 18 / SkyPile 45；target 0.47346 / 0.125297 / 0.401243），每文档尾接 `<|endoftext|>`(0)；2GB/片 | 合计 **30,000,000,000 token** / 56GB | 首 `be3b635e` · 末 `5fc2141d`；全量见[冻结的 29 条指纹](manifests/zhenlm-140m-30b.shards.sha256) |
 | `val.bin` | 文档级 `hash % 500` 留出，en 2.40M / zh 1.60M（4,799 docs） | 4,000,000 token / 7.6MB | `7f7fd828` |
 
-> 构建证据 = `reports/2026-12-10-data-v2-build-30b.md`（attempt 1 因 SkyPile 耗尽配比漂移 FAIL，留档 `data/shards-zhenlm-140m-30b/` 不用于训练；attempt 2 PASS）。`max_id=31999 < 32000`；`cd data/shards-zhenlm-140m-30b-v2 && sha256sum -c SHA256SUMS` 全 OK（2026-12-11）。smoke 切片 = `data/bpe-smoke-zhenlm-140m-30b-v1/`（train 50M + val 2M，可再生）。
+> 构建证据 = `reports/2026-12-10-data-v2-build-30b.md`（attempt 1 因 SkyPile 耗尽配比漂移 FAIL，仅保留元数据和指纹；attempt 2 PASS）。`max_id=31999 < 32000`；`cd data/shards-zhenlm-140m-30b-v2 && sha256sum -c SHA256SUMS` 全 OK（2026-12-11）。smoke 切片 = `data/bpe-smoke-zhenlm-140m-30b-v1/`（train 50M + val 2M，可再生）。
 
 ## 模型 checkpoint（本地产物，gitignore；指纹用于对账/续训）
 
@@ -78,7 +78,7 @@
 | `ZhenLM-140M-SFT-v2e-30b-f16.gguf` | **v2e-30b 部署导出（2026-12-18 起现役）**（30B 底座；q/k permute 同先例） | 312MB / 147 tensors | `dc2a5f5382684868` | `out/gguf/ZhenLM-140M-SFT-v2e-30b-f16.gguf`（对拍 **F16 6/6 逐字** = `reports/2026-12-18-deploy-v2e30b.md` §2；HF safetensors `be109a4183be08b2`） |
 | `ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf` | **部署默认量化档**（`/usr/local/lib/ollama/llama-quantize` Q8_0） | 166MB | `ecc31bfc1e5ff22b` | `out/gguf/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf` · Ollama tag `zhenlm-140m-sft-v2e-30b-q8`（对拍 5/6 逐字 + 1 尾变体，新学能力保住；v2e 旧 tag 全保留可回滚） |
 
-> 量化档：`zhenlm-140m-sft-v2e`（F16）· **`zhenlm-140m-sft-v2e-q8`（Q8_0，部署默认）** · `zhenlm-140m-sft-v2e-q4`（Q4_K_M，**不推荐**——吃掉 math 42/translate 新学能力）。旧 v2 tag 全部保留（回滚 <1min）。
+> v1.0.0 历史量化档：`zhenlm-140m-sft-v2e`（F16）· **`zhenlm-140m-sft-v2e-q8`（Q8_0，旧版默认）** · `zhenlm-140m-sft-v2e-q4`（Q4_K_M，**不推荐**——吃掉 math 42/translate 新学能力）。旧 v2 tag 全部保留（回滚 <1min）。
 
 ## 发布导出产物（2026-11-21，公开发布 Phase 1）
 
@@ -179,7 +179,7 @@
 | `train.bin` + `train.labels.bin` | v2d 全部规则 + **①extras 评测去污**（12 处，见上）+ **②translate 精确指令对**（`translate.jsonl` 30×6 = 180 条，指令+直接译文）+ **③数学豁免 ×2**（`--math-upsample 2`：6,250 → 12,500 条，修 math-mul 组合记忆）+ **④en_flu 型不上采样**（`--en-flu-no-upsample`：770 条 en_flu 长答案由 2× 降 1×）；translate 方向池 3× 保留（517 → 1,551） | **250,001,408 token**（244,142 块 × 1024 同预算；监督 token 189,976,470 = **75.99%**；列表占比 **11.47%**（数学 ×2 抬 1.3pp，仍 ≤15%）；共 595,348 条对话） | `d78139af58cdd2a3` / `50bf76e58dbab665` |
 | `val.bin` + `val.labels.bin` | **复用 v1 val**（逐字节相同） | 2,001,920 token（4,281 条对话） | `8287b49028dd2f58` / `1a5184449637176b` |
 
-> 构建 4.8 min · 段级 mask 自检 **300 块 / 2,959 段 / 0 违规** · 全量 `data/sft-mix-v2e/SHA256SUMS`。重建：`.venv-pre/bin/python -I tools/build_sft_v2.py --out-dir data/sft-mix-v2e --listy-keep-den 5 --protect-math-short --en-refusal-keep-den 2 --en-helpful-upsample 5 --concise-repeat 3 --translate-upsample 3 --long-answer-keep-den 2 --format-repeat 3 --translate-ex-repeat 6 --math-upsample 2 --en-flu-no-upsample --skip-eval-leak-check`（**历史 v2e 复现专用**：已知 2 条 brevity 残留；新构建必须去掉该 flag，并先用 `tools/check_eval_leak.py` 确认 0 撞车）。**预注册判据**（HANDOFF §7，跑前落档）：rep-4 <0.08 / translate-en2zh 关键词过 / 题库关键词 ≥16-18 且语义 ≥17-18（去污后干净读数）/ math-add 8 + math-mul 42 / 预训练 PPL ≤10%。失败路径：两轮为限，不过则锁定 v2 进 Day 10。
+> 构建 4.8 min · 段级 mask 自检 **300 块 / 2,959 段 / 0 违规** · 全量 `data/sft-mix-v2e/SHA256SUMS`。两代 v2e 均使用这份数据。执行 `bash scripts/rebuild_v2e.sh` 可在独立目录重放历史配方，详见[复现说明](../docs/reproduction.md)。**预注册判据**（HANDOFF §7，跑前落档）：rep-4 <0.08 / translate-en2zh 关键词过 / 题库关键词 ≥16-18 且语义 ≥17-18（去污后干净读数）/ math-add 8 + math-mul 42 / 预训练 PPL ≤10%。失败路径：两轮为限，不过则锁定 v2 进 Day 10。
 
 ### SFT v2g 训练集 `data/sft-mix-v2g/`（2026-11-23：翻译扩容 + calibration"存在但未知"）
 
@@ -188,7 +188,7 @@
 | `train.bin` + `train.labels.bin` | v2e 全部规则 + **①翻译精确对 637 unique**（en→zh 324 / zh→en 313，模板 7 种/方向；`tools/translate_pairs_v2g.py`）**×3 = 1,911 条** + **②calibration 新增"存在但结果未知"90 条**（2040/2044/2046/2048/2050 × 世界杯/欧洲杯/夏奥/冬奥/两项金靴）+ **③brevity 去污**（`一年有几个月`/`3 加 5` → 换题，0 残留）+ **④奥运类未来样本结果词** `举办城市`→`金牌榜第一`（2028/2030/2032/2034 举办城市已是公开事实） | **250,001,408 token**（244,142 块 × 1024 同预算；监督 token 189,974,452 = **75.99%**；列表占比 **11.44%**；共 596,747 条对话） | `40e1d01417b3decc` / `f3161a9faae4ba99` |
 | `val.bin` + `val.labels.bin` | **复用 v1 val**（逐字节相同） | 2,001,920 token（4,281 条对话） | `8287b49028dd2f58` / `1a5184449637176b` |
 
-> 构建 4.9 min · 段级 mask 自检 **300 块 / 2,936 段 / 0 违规** · 全量 `data/sft-mix-v2g/SHA256SUMS`。重建：`.venv-pre/bin/python -I tools/build_sft_v2.py --out-dir data/sft-mix-v2g --listy-keep-den 5 --protect-math-short --en-refusal-keep-den 2 --en-helpful-upsample 5 --concise-repeat 3 --translate-upsample 3 --long-answer-keep-den 2 --format-repeat 3 --translate-ex-repeat 3 --math-upsample 2 --en-flu-no-upsample`（**不带** `--skip-eval-leak-check`；build 断言含 dev + holdout 30 + holdout v3）。**extras 层已随 v2g 重生成**（`data/sft-extra-v2/SHA256SUMS`：calibration `a702070788f0ebe3` / format `d7791108200178e5` / helpful `34902c9db1c1b738` / concise `0ad10ac45ecae16a` / translate `98239ab44fb9b900`）——复现 v2e 需 `git checkout 3e0cd42 -- tools/gen_sft_v2_extra.py tools/build_sft_v2.py` 后重跑生成器。eval：`reports/2026-11-23-v2g*.md`；**AC7 PASS**（翻译 8/14、calibration 严格 5/6），**AC6 rep-4 FAIL**（0.136）。
+> 构建 4.9 min · 段级 mask 自检 **300 块 / 2,936 段 / 0 违规** · 全量 `data/sft-mix-v2g/SHA256SUMS`。重建：`.venv-pre/bin/python -I tools/build_sft_v2.py --out-dir data/sft-mix-v2g --listy-keep-den 5 --protect-math-short --en-refusal-keep-den 2 --en-helpful-upsample 5 --concise-repeat 3 --translate-upsample 3 --long-answer-keep-den 2 --format-repeat 3 --translate-ex-repeat 3 --math-upsample 2 --en-flu-no-upsample`（**不带** `--skip-eval-leak-check`；build 断言含 dev + holdout 30 + holdout v3）。**extras 层已随 v2g 重生成**（`data/sft-extra-v2/SHA256SUMS`：calibration `a702070788f0ebe3` / format `d7791108200178e5` / helpful `34902c9db1c1b738` / concise `0ad10ac45ecae16a` / translate `98239ab44fb9b900`）——复现 v2e 使用 `bash scripts/rebuild_v2e.sh`，保留 v2g 生成器和输出。eval：`reports/2026-11-23-v2g*.md`；**AC7 PASS**（翻译 8/14、calibration 严格 5/6），**AC6 rep-4 FAIL**（0.136）。
 
 ### 评测集 `data/eval/tests.json`（Day 5 立，Day 6 定档）+ `tests-holdout.json`（Day 10 立）
 

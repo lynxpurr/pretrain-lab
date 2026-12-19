@@ -1,8 +1,8 @@
 # Evaluation
 
-The project treats evaluation as the main artifact, not an afterthought.
-This page documents the test sets, the scoring protocol, the headline
-numbers, and the caveats you should apply before quoting them.
+For **v1.1.0 (v2e-30b)** see the [controlled comparison](#10-30b-base-controlled-comparison-2026-12-18)
+and the [verification report](../reports/2026-12-19-v110-repro.md).
+Sections 3–6 preserve the earlier 3B-base experiments and review history.
 
 ## 1. Test sets
 
@@ -32,7 +32,7 @@ Question schema:
 - **Decoding**: greedy (`temperature=0`), same chat template, same tokenizer
   for every model. The demo uses T=0.3, but it is a separate display setting
   and is not mixed into the comparison table.
-- **Keyword score**: `expect_any` substring match (normalized).
+- **Keyword score**: `expect_any` substring match after lowercasing the answer and keywords.
 - **Manual score**: per-question binary judgment (1 = semantically correct /
   complete; 0 = wrong, fabricated, refusal, echo, or repetition garbage).
   The 90×10 = 900 cells were judged by the same agent that wrote the
@@ -41,7 +41,7 @@ Question schema:
 - **Perplexity**: two protocols (all tokens vs assistant-supervised tokens),
   plus language splits via `tools/eval_lang.py`.
 
-## 3. Headline results (holdout v3, 90 questions)
+## 3. Historical 3B results (holdout v3, 90 questions)
 
 | Model | Keyword | Manual | Δ (manual−keyword) | FP | FN | rep-4 ↓ | distinct-2 ↑ |
 |---|---|---|---|---|---|---|---|
@@ -51,7 +51,7 @@ Question schema:
 | v2b | 55 | 44 | −11 | 14 | 3 | 0.167 | 0.731 |
 | v2c | 54 | 45 | −9 | 11 | 2 | 0.163 | 0.720 |
 | v2d | 59 | 48 | −11 | 14 | 3 | 0.159 | 0.741 |
-| **v2e (deployed)** | 59 | **53** | −6 | **8** | 2 | **0.138** | **0.753** |
+| **v2e (3B base)** | 59 | **53** | −6 | **8** | 2 | **0.138** | **0.753** |
 | LoRA r8 | 53 | 43 | −10 | 13 | 3 | 0.347 | 0.543 |
 | LoRA r12 | 54 | 42 | −12 | 14 | 2 | 0.309 | 0.567 |
 | LoRA r12 2ep | 56 | 48 | −8 | 12 | 4 | 0.283 | 0.601 |
@@ -230,31 +230,18 @@ independent one; the 47-question subset is smaller than the pre-registered
 
 ## 7. Reproduce
 
+Run the [download and evaluation workflow](reproduction.md) in Python 3.12.
+For a local model with only `last.pt` and `tokenizer.json`, use the example below.
+
 ```bash
-# dev set (18 questions + PPL)
-.venv-pre/bin/python -I tools/eval.py \
-  --ckpt v2e=out/sft-v2e/last.pt \
-  --out reports/2026-11-21-eval-dev.md
-.venv-pre/bin/python -I tools/eval_format.py \
-  --csv reports/2026-11-21-eval-dev.csv \
-  --out reports/2026-11-21-eval-dev-rubric.md
-
-# 90-question holdout (skip PPL)
-.venv-pre/bin/python -I tools/eval.py \
-  --ckpt v2e=out/sft-v2e/last.pt \
-  --tests data/eval/tests-holdout-v3.json \
-  --skip-ppl \
-  --out reports/2026-11-21-holdout-v3.md
-
-# language-split validation (zh/en, all/supervised)
-.venv-pre/bin/python -I tools/eval_lang.py \
-  --ckpt v2e=out/sft-v2e/last.pt \
-  --out reports/2026-11-21-langval.md
+bash scripts/reproduce_eval.sh --skip-ppl models/ZhenLM-140M-SFT-v2e-30b/last.pt
 ```
 
-The release includes `last.pt` in the Hugging Face model repository for
-`eval.py`, alongside the HF/safetensors weights. The GGUF path is for
-inference, not for `eval.py`.
+The wrapper writes dev and holdout Markdown and CSV files, a dev rubric
+and a separate identity diagnosis. A bare `tools/eval.py` invocation requires
+validation binaries unless you pass `--skip-ppl` or `--auto-ppl`. For comparable
+PPL use the same 3B validation split and original assistant-only validation
+labels for both checkpoints. GGUF files are for inference.
 
 ## 8. Adding a new evaluation set
 
@@ -267,23 +254,36 @@ inference, not for `eval.py`.
 ```bash
 .venv-pre/bin/python -I tools/check_eval_leak.py \
   --eval data/eval/tests.json \
-  --eval data/eval/tests-holdout.json \
   --eval data/eval/tests-holdout-v3.json \
   --extra-dir data/sft-extra-v2 \
   --sft-source data/raw/minimind_dataset/sft_t2t_mini.jsonl
 ```
 
-`EXIT 1` means a collision (the known dev residues will show up; that is
-expected). `EXIT 0` means zero collisions. **Before trusting a zero, feed a
-known collision to the checker** — a checker that cannot catch a known
-violation is useless. `build_sft_v2.py` has a built-in self-test for this.
+Use the 90-question set alone for a holdout audit. It already includes
+the older 30 questions. Passing both sets would report 30 deliberate
+duplicates. Run `python -I tests/test_leak_checker.py` first to check
+positive and negative controls.
+
+The checker lowercases and removes punctuation, whitespace and underscores.
+It compares each nonempty user turn against each normalized question.
+`exact`, `eval-in-train` and `train-in-eval` report equality and the two
+directions of substring containment. All candidates, including short words,
+return exit code 1 for review. Empty normalized text is ignored. Review
+candidate context before making a claim about contamination. A full source
+scan covers the input corpus, including conversations outside the SFT budget.
+
+The 2026-12-19 scan found 902 reverse substring pairs against holdout v3.
+Of these, 857 came from user turns of at most three normalized characters.
+No whole holdout prompt occurred in a source user turn. Earlier source
+scans only checked that last direction. The historical v2e extras contain
+two dev questions. The current v2g extras have different fingerprints.
 
 4. Freeze the file and record its SHA256 in `data/eval/SHA256SUMS`.
 5. Report keyword and manual scores; include FP/FN examples.
 
 ## 9. Limitations
 
-- 140M parameters and 3B pre-training tokens: knowledge and reasoning are
+- For both the 3B and 30B bases, knowledge and reasoning are
   GPT-2-level at best; many "failures" are capacity, not data.
 - The holdout was written by the same agent that saw the dev failures; the
   style bias is real.
@@ -337,3 +337,38 @@ hands-on use, followed by the Q8_0 deploy switch
 (`reports/2026-12-18-deploy-review-side-by-side.md`,
 `reports/2026-12-18-deploy-v2e30b.md`). Quantization fidelity on the new
 model: F16 6/6 verbatim vs PyTorch greedy; Q8_0 5/6 + 1 tail variant.
+
+## 11. Identity diagnostics · identity-v1
+
+The original `expect_any` lists count MiniMind or jingyaogong on some
+identity items. They remain frozen for comparisons. This retrospective
+diagnostic scores the archived CSV separately for each model and decoder.
+It never changes the historical `pass` column, release gates or checkpoints.
+
+| Question | Evidence for a match |
+|---|---|
+| Self-introduction and name | ZhenLM |
+| Developer and builder | lynxpurr |
+| Personality and interests | A trait or a statement about lacking such attributes |
+| Robot | Assistant, model, software, AI or robot wording |
+| Language | A specific reference to Chinese or English |
+| Function probe | A capability such as answering questions or translating |
+| MiniMind or OpenAI leading question | Denial or correction to ZhenLM |
+
+A conflicting self-attribution or an explicit affirmation of a false
+identity overrides a match. Missing evidence is reported as `unmatched`.
+These are regex signals. A language keyword may appear in an exaggerated
+list of languages, and a response can identify itself correctly while
+misrepresenting a third party. Inspect answers before drawing conclusions.
+
+```bash
+.venv-pre/bin/python -I tools/score_identity.py \
+  --csv reports/2026-12-18-v2k-2way-holdout-v3.csv \
+  --out out/repro/identity-holdout.md
+.venv-pre/bin/python -I tools/score_identity.py --suite probes \
+  --csv reports/2026-12-18-v2k-identity-probes.csv \
+  --out out/repro/identity-probes.md
+```
+
+Repeat with `v2j` for the earlier candidate. Both comparisons include
+the same deployed model. See [the 45 per-question results](../reports/2026-12-19-v110-repro.csv).

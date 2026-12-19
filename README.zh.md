@@ -1,5 +1,7 @@
 # pretrain-lab
 
+[v1.1.0 版本说明](docs/release-notes-v1.1.0.md) · [快速开始](docs/quickstart.md)
+
 **ZhenLM-140M——一张 16GB 显卡从零训出的 137.8M 参数中英小模型。**
 
 这不是一个要和开源大模型竞争的模型，而是一条完整、可复现的训练流程：
@@ -27,10 +29,12 @@ tokenizer → 3B token 预训练 → 六版 SFT → LoRA 消融 → manifest 驱
 
 ### Ollama + GGUF（推荐）
 
+需要 Python 3.12、`hf` 命令和运行中的 Ollama（默认 `127.0.0.1:11434`）。
+
 ```bash
 bash scripts/download_model.sh
 ( cd models/ZhenLM-140M-SFT-v2e-30b-GGUF && \
-  OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-30b-q8 \
+  ollama create zhenlm-140m-sft-v2e-30b-q8 \
   -f Modelfile-ZhenLM-140M-SFT-v2e-30b-q8 )
 bash scripts/run_demo.sh                # http://127.0.0.1:7860
 ```
@@ -53,10 +57,11 @@ print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True
 PY
 ```
 
-从源码构建：[`docs/reproduction.md`](docs/reproduction.md)（v2 30B：约 166GB
-数据、~6.8 天预训练；v1 3B：约 38GB、~16 小时）。
+从源码构建：[`docs/reproduction.md`](docs/reproduction.md)（v2 30B：在旧版数据之外需 166.5GB，约 6.8 天预训练；v1 3B：约 38GB、~16 小时）。
 
 ## 结果
+
+### 3B 底座历史对比
 
 全部 greedy 解码、同一 chat 模板、同一 tokenizer。dev 用于迭代，90 题 holdout
 用于验收。`rep-4` = 4-gram 复读率（越低越好）。
@@ -66,7 +71,7 @@ PY
 | base（预训练） | 6/18 | 12/90 | 0.738 | 无指令能力 |
 | SFT v1 | 16/18 | 47/90 | 0.248 | 完全干净基线 |
 | SFT v2 | 15/18 | 47/90 | 0.168 | 校准/翻译修好，数学回归 |
-| SFT v2e（部署） | **17/18**\* | **53/90** | **0.138** | \*2 题已知残留；干净子集 **15/16** |
+| SFT v2e（3B 底座） | **17/18**\* | **53/90** | **0.138** | \*2 题已知残留；干净子集 **15/16** |
 | LoRA r=12 2ep | 15/18 | 48/90 | 0.283 | 不部署 |
 
 > 表内人工分是原始 audit。2026-11-21 逐题重判为 v2e **52** vs v2 **45**（+7），
@@ -99,11 +104,11 @@ v2e 配方在 30B token 底座上重训（唯一变量 = 预训练语料，SFT �
 ## 限制
 
 - **数学**：记住了几个 dev 答案，不是算术。
-- **翻译**：只学会了少量指令句式；`Knowledge is power` 常被原样回英文。
+- **翻译**：新版可翻译部分简单句，留出集仍有 7/14 未通过。
 - **知识**：140M 参数（3B 和 30B token 都是）≈ GPT-2 级；会编造人名、年份、
   细节。30B 模型更流畅，但也会更自信地说错具体细节（如加拿大首都答
   "Toronto"、编造未来奥运举办城市）。
-- **身份**：SFT 语料来自 minimind，模型常自称 "minimind"（greedy 下也是）。
+- **身份**：中文中可能自称 MiniMind，英文中可能自称 Qwen 或声称由 Alibaba Cloud 开发。
 - **上下文 / 安全**：1024 token；没有安全对齐、RLHF 或偏差评测。
 
 ## 评测记录
@@ -115,24 +120,21 @@ v2e 配方在 30B token 底座上重训（唯一变量 = 预训练语料，SFT �
   （[`tools/check_eval_leak.py`](tools/check_eval_leak.py)）。
 - **holdout + 第二复核**：dev 排名只部分复现；90 题 holdout 是验收集，
   47 题第二复核未复现 +7（11 vs 11）。见 [`docs/evaluation.md`](docs/evaluation.md) §6.1。
-- **量化**：Q4_K_M 在 v2e 上不保真；Q8_0 是默认；F16 在 5/5 抽检中逐字一致。
+- **量化**：v2e-30b 的 F16 在 6/6 抽检中逐字一致，默认 Q8_0 为 5/6。旧版 v2e 的 Q4_K_M 有退化。
 
-## 复现
+## 复现评测
+
+使用发布的 checkpoint 和同目录的 tokenizer 可直接跑开发集 18 题与留出集 90 题。
 
 ```bash
 bash scripts/setup.sh
-bash scripts/download_data.sh
-.venv-pre/bin/python -I tools/train_tokenizer.py   # 32k BPE
-.venv-pre/bin/python -I tools/build_shards.py      # 3B token memmap（旧模式）
-.venv-pre/bin/python -I tools/build_shards.py --manifest data/manifests/zhenlm-140m-30b.json \
-  --out-dir data/shards-zhenlm-140m-30b-v2 --report-csv reports/<date>-build30b.csv
-# ^ 30B v2 构建（manifest 模式；来源/权重/目标都在 manifest 里）
-# 预训练 / SFT 命令：docs/reproduction.md
-bash scripts/reproduce_eval.sh                     # dev + 90 题 holdout
+bash scripts/download_model.sh
+bash scripts/reproduce_eval.sh models/ZhenLM-140M-SFT-v2e-30b/last.pt
 ```
 
-可复现性证据：v2e 数据重建 4/4 SHA256、评测 18/18 行逐字节一致、F16 5/5。
-见 `reports/2026-11-20-day10-repro-check.md`。
+缺少验证数据时，脚本会标注已跳过 PPL。需要困惑度时，按[完整复现说明](docs/reproduction.md)重建验证集后加 `--require-ppl`。
+[本次复核](reports/2026-12-19-v110-repro.md)中，两种运行方式的 108 题输出均与归档一致。
+新版身份诊断单独列出，原关键词评分保持不变。
 
 ## 仓库地图
 

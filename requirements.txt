@@ -3,6 +3,7 @@
 # installs from https://download.pytorch.org/whl/cu128 as the primary index.
 torch==2.11.0
 numpy==2.5.5
+pyarrow==26.0.1
 tokenizers==0.23.3
 safetensors==0.8.0
 gguf==0.19.0

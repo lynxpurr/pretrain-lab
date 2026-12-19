@@ -7,9 +7,25 @@ All notable changes and results of `pretrain-lab` are recorded here.
 The project follows a "evidence first" convention: every run has a summary
 (`.md`), a curve (`.csv`), and a raw log (`.log`) under `reports/`.
 
-> Release notes: [v1.0.0](docs/release-notes-v1.0.0.md).
+> [v1.1.0 release notes](docs/release-notes-v1.1.0.md) · [v1.0.0 archive](docs/release-notes-v1.0.0.md)
 
 ## [1.1.0] — 30B re-train, deploy switch, HF publication (2026-12-18)
+
+### Reproduction and verification (2026-12-19)
+
+- Corrected the Q8_0 digest in `RELEASE_SHA256SUMS`. The verifier now
+  checks the inventory and the v2e-30b staging directories, with separate
+  modes for downloads and the five archived v1.0.0 files.
+- The evaluation launcher uses the tokenizer beside the checkpoint and
+  reports skipped PPL when the validation splits are absent. Both paths
+  reproduced all 108 archived answers. A separate identity-v1 report
+  preserves the original keyword scores.
+- The source checker now reports reverse substring matches per user turn.
+  [Verification and review](reports/2026-12-19-v110-repro.md) includes
+  the overlap counts and retrospective identity results.
+- Aligned the local demo with port 11434 and the 30B-base Q8_0 model.
+  Added an isolated replay of the historical v2e data, pinned 30B shard
+  hashes, the PyArrow dependency and CPU regression tests.
 
 ### Added
 - Manifest-driven data pipeline: `data/manifests/zhenlm-140m-30b.json`

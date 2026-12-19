@@ -1,5 +1,7 @@
 # pretrain-lab
 
+[v1.1.0 release notes](docs/release-notes-v1.1.0.md) · [Quick start](docs/quickstart.md)
+
 **ZhenLM-140M — a 137.8M-parameter Chinese–English language model trained from random initialization on one 16GB GPU.**
 
 This is not a competitive open model. It is a complete, reproducible pipeline:
@@ -30,10 +32,12 @@ To build from source, see [`docs/reproduction.md`](docs/reproduction.md).
 
 ### Ollama + GGUF (recommended)
 
+Start Ollama on `127.0.0.1:11434` and install the `hf` CLI and Python 3.12.
+
 ```bash
 bash scripts/download_model.sh
 ( cd models/ZhenLM-140M-SFT-v2e-30b-GGUF && \
-  OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-30b-q8 \
+  ollama create zhenlm-140m-sft-v2e-30b-q8 \
   -f Modelfile-ZhenLM-140M-SFT-v2e-30b-q8 )
 bash scripts/run_demo.sh                # http://127.0.0.1:7860
 ```
@@ -57,9 +61,11 @@ PY
 ```
 
 Build from source: [`docs/reproduction.md`](docs/reproduction.md) (v2 30B:
-~166 GB data, ~6.8 d pre-training; v1 3B: ~38 GB, ~16 h).
+166.5 GB plus the original inputs, ~6.8 d pre-training; v1 3B: ~38 GB, ~16 h).
 
 ## Results
+
+### Historical 3B-base comparison
 
 All numbers are greedy decoding, same chat template and tokenizer. Dev is for
 iteration; the 90-question holdout is for acceptance. `rep-4` = 4-gram
@@ -70,7 +76,7 @@ repetition rate (lower is better).
 | base (pre-training) | 6/18 | 12/90 | 0.738 | no instruction following |
 | SFT v1 | 16/18 | 47/90 | 0.248 | clean baseline |
 | SFT v2 | 15/18 | 47/90 | 0.168 | calibration/translation fixed, math regressed |
-| SFT v2e (deployed) | **17/18**\* | **53/90** | **0.138** | \*2 known residues; clean subset **15/16** |
+| SFT v2e (3B base) | **17/18**\* | **53/90** | **0.138** | \*2 known residues; clean subset **15/16** |
 | LoRA r=12, 2 epochs | 15/18 | 48/90 | 0.283 | not deployed |
 
 > Manual scores are the original audit. The 2026-11-21 re-judgment gives
@@ -107,12 +113,12 @@ calibration-fix rounds failed and are kept as negative results (zero-sum at
 ## Limits
 
 - **Math**: memorized a few dev answers, not arithmetic.
-- **Translation**: learned a handful of instruction patterns; `Knowledge is power` often comes back in English.
+- **Translation**: Simple prompts work better on the new base. Seven of 14 translation questions still fail.
 - **Knowledge**: 140M parameters (3B and 30B tokens both) ≈ GPT-2-level; it
   will hallucinate names, dates, and details. The 30B model is more fluent
   but states wrong specifics more confidently (e.g. "Toronto" as Canada's
   capital, invented future Olympics hosts).
-- **Identity**: the SFT corpus comes from minimind; it often identifies as "minimind" even with greedy decoding.
+- **Identity**: The model may claim to be MiniMind in Chinese or Qwen from Alibaba Cloud in English.
 - **Context / safety**: 1024 tokens; no safety tuning, no RLHF, no bias evaluation.
 
 ## Evaluation notes
@@ -126,25 +132,22 @@ calibration-fix rounds failed and are kept as negative results (zero-sum at
 - **Holdout + second review**: dev rankings only partly reproduce; the
   90-question holdout is the acceptance set, and a 47-question second review
   did not reproduce the +7 (11 vs 11). See [`docs/evaluation.md`](docs/evaluation.md) §6.1.
-- **Quantization**: Q4_K_M is not faithful for v2e; Q8_0 is the default; F16
-  is bit-for-bit in the 5/5 spot check.
+- **Quantization**: On v2e-30b, F16 matched PyTorch on 6/6 prompts and the default Q8_0 matched 5/6. The older v2e degraded under Q4_K_M.
 
-## Reproduce
+## Reproduce evaluation
+
+The released checkpoint and its tokenizer are sufficient for all 108 questions.
 
 ```bash
 bash scripts/setup.sh
-bash scripts/download_data.sh
-.venv-pre/bin/python -I tools/train_tokenizer.py   # 32k BPE
-.venv-pre/bin/python -I tools/build_shards.py      # 3B-token memmap (legacy mode)
-.venv-pre/bin/python -I tools/build_shards.py --manifest data/manifests/zhenlm-140m-30b.json \
-  --out-dir data/shards-zhenlm-140m-30b-v2 --report-csv reports/<date>-build30b.csv
-# ^ 30B v2 build (manifest mode; sources/weights/targets live in the manifest)
-# pre-training / SFT commands: docs/reproduction.md
-bash scripts/reproduce_eval.sh                     # dev + 90-question holdout
+bash scripts/download_model.sh
+bash scripts/reproduce_eval.sh models/ZhenLM-140M-SFT-v2e-30b/last.pt
 ```
 
-Reproducibility evidence: v2e data rebuild 4/4 SHA256, evaluation rows 18/18
-byte-identical, F16 5/5. See `reports/2026-11-20-day10-repro-check.md`.
+The script reports skipped perplexity when validation files are missing.
+For PPL, [rebuild the validation files](docs/reproduction.md) and add `--require-ppl`.
+[Both evaluation paths](reports/2026-12-19-v110-repro.md) reproduced all 108 archived answers.
+Identity diagnostics appear alongside the original keyword scores.
 
 ## Repository map
 

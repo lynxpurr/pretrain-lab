@@ -14,10 +14,18 @@ jobs:
           python-version: "3.12"
 
       - name: Evaluation set schema
-        run: python -I tests/test_eval_schema.py
+        run: |
+          (cd data/eval && sha256sum --strict -c SHA256SUMS)
+          python -I tests/test_eval_schema.py
+          python -I tests/test_identity.py
 
       - name: Leak checker positive/negative controls
         run: python -I tests/test_leak_checker.py
+
+      - name: Release inventory, mock download and demo
+        run: |
+          python -I tests/test_release.py
+          python -I tests/test_demo.py
 
       - name: Local Markdown links
         run: python -I tests/check_links.py
@@ -27,3 +35,18 @@ jobs:
 
       - name: Python syntax (no imports)
         run: python -m compileall -q tools tests
+
+  eval-cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install the evaluation dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "$(grep '^torch==' requirements.txt)"
+          python -m pip install "$(grep '^numpy==' requirements.txt)" "$(grep '^tokenizers==' requirements.txt)"
+      - name: Evaluate a tiny CPU checkpoint without training data
+        run: python -I tests/test_reproduce_eval.py

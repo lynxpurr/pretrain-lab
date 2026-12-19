@@ -2,18 +2,48 @@
 
 用途：Gradio 安装受网络影响时的保底方案；功能等价于 tools/app.py（多轮对话 + 本地 URL）。
 启动：
-  .venv-pre/bin/python -I tools/app_stdlib.py --model zhenlm-140m-sft-v2e-q8 --port 7860
+  .venv-pre/bin/python -I tools/app_stdlib.py --model zhenlm-140m-sft-v2e-30b-q8 --port 7860
 然后浏览器打开 http://127.0.0.1:7860
 """
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
-import requests
+from urllib.request import Request, urlopen
+
+DEFAULT_MODEL = "zhenlm-140m-sft-v2e-30b-q8"
+
+
+def ollama_url(host: str | None = None) -> str:
+    value = host or os.getenv("OLLAMA_HOST") or os.getenv("OLLAMA_URL") or "127.0.0.1:11434"
+    value = value.rstrip("/")
+    return value if "://" in value else f"http://{value}"
+
+
+def check_model(host: str, model: str) -> None:
+    try:
+        with urlopen(f"{host}/api/tags", timeout=3) as response:
+            names = {item["name"] for item in json.load(response)["models"]}
+    except (OSError, ValueError, KeyError) as exc:
+        raise SystemExit(f"[demo] Ollama unavailable at {host}: {exc}. Check OLLAMA_HOST and ollama serve.") from exc
+    if model not in names and f"{model}:latest" not in names:
+        raise SystemExit(f"[demo] missing {model} at {host}. See docs/quickstart.md for ollama create.")
+
+
+def ollama_chat(host: str, model: str, messages: list[dict], options: dict) -> str:
+    body = {"model": model, "messages": messages, "stream": False, "options": options}
+    request = Request(f"{host}/api/chat", data=json.dumps(body).encode(),
+                      headers={"Content-Type": "application/json"})
+    with urlopen(request, timeout=180) as response:
+        result = json.load(response)
+    if result.get("error"):
+        raise RuntimeError(result["error"])
+    return result["message"]["content"].strip()
 
 HTML = r"""<!doctype html>
 <html lang="zh"><head><meta charset="utf-8">
@@ -39,7 +69,7 @@ HTML = r"""<!doctype html>
 </style></head><body>
 <div class="wrap">
   <header><h1>pretrain-lab · 140M 中英小模型</h1>
-  <div class="sub">从零预训练 3B token + SFT v2 · Ollama 本地量化推理 · 能力有限：事实知识贫乏、数学不可靠，长回答可能复读</div></header>
+  <div class="sub">__MODEL__ · Ollama 本地量化推理 · 能力有限：事实知识贫乏、数学不可靠，长回答可能复读</div></header>
   <div id="chat"></div>
   <div class="examples">
     <button onclick="ex('你是谁？')">你是谁？</button>
@@ -78,6 +108,8 @@ add('bot','你好，我是 pretrain-lab 训练的 140M 小模型。问我点什�
 
 def make_handler(host: str, model: str, temperature: float, top_p: float, max_new: int,
                  num_gpu: int = -1):
+    page = HTML.replace("__MODEL__", html.escape(model)).encode("utf-8")
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, fmt, *args):
             pass
@@ -91,7 +123,7 @@ def make_handler(host: str, model: str, temperature: float, top_p: float, max_ne
 
         def do_GET(self):
             if urlparse(self.path).path in ("/", "/index.html"):
-                self._send(200, HTML.encode("utf-8"), "text/html; charset=utf-8")
+                self._send(200, page, "text/html; charset=utf-8")
             elif urlparse(self.path).path == "/health":
                 self._send(200, b'{"ok":true}', "application/json")
             else:
@@ -110,17 +142,11 @@ def make_handler(host: str, model: str, temperature: float, top_p: float, max_ne
                         "num_ctx": 1024, "num_predict": max_new, "stop": ["<|im_end|>"]}
                 if num_gpu >= 0:
                     opts["num_gpu"] = num_gpu
-                r = requests.post(
-                    f"{host}/api/chat",
-                    json={"model": model, "messages": messages, "stream": False, "options": opts},
-                    timeout=180,
-                )
-                r.raise_for_status()
-                ans = (r.json().get("message") or {}).get("content", "").strip()
+                ans = ollama_chat(host, model, messages, opts)
                 self._send(200, json.dumps({"answer": ans}, ensure_ascii=False).encode("utf-8"),
                            "application/json; charset=utf-8")
             except Exception as e:
-                self._send(200, json.dumps({"answer": "", "error": f"{type(e).__name__}: {e}"},
+                self._send(502, json.dumps({"answer": "", "error": f"{type(e).__name__}: {e}"},
                                            ensure_ascii=False).encode("utf-8"),
                            "application/json; charset=utf-8")
     return Handler
@@ -128,19 +154,23 @@ def make_handler(host: str, model: str, temperature: float, top_p: float, max_ne
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--host", default=os.environ.get("OLLAMA_URL", "http://127.0.0.1:11435"))
-    ap.add_argument("--model", default="zhenlm-140m-sft-v2e-q8")
+    ap.add_argument("--host", help="Ollama host or URL, defaults to OLLAMA_HOST or OLLAMA_URL")
+    ap.add_argument("--check-model", action="store_true")
+    ap.add_argument("--model", default=os.getenv("MODEL") or DEFAULT_MODEL)
     ap.add_argument("--port", type=int, default=7860)
     ap.add_argument("--temperature", type=float, default=0.3)
     ap.add_argument("--top-p", type=float, default=0.9)
     ap.add_argument("--max-new", type=int, default=200)
     ap.add_argument("--num-gpu", type=int, default=-1, help="-1 = Ollama 默认；0 = 强制 CPU（训练期间验证用）")
-    ap.add_argument("--bind", default="0.0.0.0")
+    ap.add_argument("--bind", default="127.0.0.1")
     args = ap.parse_args()
+    args.host = ollama_url(args.host)
+    if args.check_model:
+        check_model(args.host, args.model)
     srv = ThreadingHTTPServer((args.bind, args.port),
                               make_handler(args.host, args.model, args.temperature, args.top_p,
                                            args.max_new, args.num_gpu))
-    print(f"[demo] http://127.0.0.1:{args.port}  →  Ollama {args.host} · model={args.model}", flush=True)
+    print(f"[demo] http://{args.bind}:{srv.server_port}  →  Ollama {args.host} · model={args.model}", flush=True)
     srv.serve_forever()
 
 
