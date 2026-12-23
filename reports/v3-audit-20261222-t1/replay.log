@@ -1,0 +1,34 @@
+d4 prefixes verified
+checked block 1
+checked block 30001
+checked block 60001
+checked block 90001
+checked block 120001
+checked block 150001
+checked block 180001
+checked block 210001
+checked block 240001
+{"blocks": {"blocks": 244142, "replay_blocks": 61036, "replay_labels": 62439828, "padding_before": 32726174, "inserted": 10804030, "unfinished_blocks": 911, "assistant_cut_tail": 904, "zero_chat_blocks": 2, "padding_after": 21922144, "altered": 74871, "historical_overcount": 61940}, "sources": {"base": {"headers": 879019, "min_answer_position": 10, "max_answer_position": 1021, "labels": 127474702, "body": 126617144, "end_labels": 857558, "supervised": 858462, "partial": 904, "short_turns": 74453, "prompt_checks": 838, "assistant_checks": 838, "body_checks": 838, "short": 854276, "empty": 20557}, "added": {"headers": 299484, "min_answer_position": 128, "max_answer_position": 1020, "labels": 1729826, "body": 1430342, "end_labels": 299484, "supervised": 299484, "partial": 0, "short_turns": 299484, "prompt_checks": 293, "assistant_checks": 293, "body_checks": 293, "short": 1729826}, "val": {"headers": 6309, "min_answer_position": 11, "max_answer_position": 998, "labels": 1422412, "body": 1416111, "end_labels": 6301, "supervised": 6309, "partial": 8, "short_turns": 183, "prompt_checks": 180, "assistant_checks": 180, "body_checks": 180, "short": 2470}}, "prefix_issues": []}
+A 42 read 127406167 first 856584 end 855901 prefix 18056937
+S0 42 read 127482674 first 858522 end 857618 prefix 0
+S0 43 read 127484456 first 858545 end 857641 prefix 0
+S0 44 read 127482736 first 858509 end 857605 prefix 0
+S2 42 read 129212612 first 1158034 end 1157130 prefix 0
+S2 43 read 129214418 first 1158057 end 1157153 prefix 0
+S2 44 read 129212739 first 1158017 end 1157113 prefix 0
+Value cue on short turns 2191 distinct prompts and answers 731 shape x arithmetic cue {('digits', True): 2190, ('other', False): 1} rare forms 3
+Edge blocks 915 distinct 837 matching raw lines 837 extra pre-shift labels 904
+verified block_edges.csv
+verified distribution.csv
+verified exposure.csv
+verified first_ids.csv
+verified neighbors.csv
+verified positions.csv
+verified prompts.csv
+verified sample_index.csv
+verified totals.json
+verified trace.csv
+verified turns.csv
+verified value_cues.csv
+verified value_sample_index.csv
+All training boundary and exposure tables match.

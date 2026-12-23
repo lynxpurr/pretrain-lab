@@ -1,0 +1,5 @@
+verified counts 42
+verified pairs 9
+verified sources 96
+verified leave_one_out 78
+verified recurrence 36

@@ -1,0 +1,10 @@
+split,comparison,metric,delta,low,high
+pilot,S0-A,pair_success,0,0.0,0.0
+pilot,S0-A,strict,-1,-4.0,0.0
+pilot,S0-A,unchanged,0,0.0,0.0
+dev,S0-A,pair_success,0,0.0,0.0
+dev,S0-A,strict,-4,-12.0,0.0
+dev,S0-A,unchanged,0,0.0,0.0
+levels,S0-A,pair_success,0,0.0,0.0
+levels,S0-A,strict,-6,-14.0,0.0
+levels,S0-A,unchanged,0,0.0,0.0

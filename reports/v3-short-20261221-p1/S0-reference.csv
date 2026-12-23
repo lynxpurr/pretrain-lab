@@ -1,0 +1,121 @@
+arm,case_id,task,lang,reference,foil,n,loss,foil_loss,lower_reference_nll
+S0,long-zh-00,long,zh,合唱排练将于6月6日举行。本次活动限31人，报名截止日期为6月3日。请提前确认活动地点，安排好出行时间。,合唱排练将于6月6日举行。本次活动限32人，报名截止日期为6月3日。请提前确认活动地点，安排好出行时间。,39,1.5938172340393066,1.6940292119979858,1
+S0,long-en-00,long,en,Join us for the choir rehearsal on May 6. There are 32 places available. Register by May 3. Check the venue and plan your journey in advance.,Join us for the choir rehearsal on May 6. There are 33 places available. Register by May 3. Check the venue and plan your journey in advance.,38,1.9854592084884644,2.1108837127685547,1
+S0,long-zh-01,long,zh,拼图比赛将于6月7日举行。本次活动限33人，报名截止日期为6月4日。请提前确认活动地点，安排好出行时间。,拼图比赛将于6月7日举行。本次活动限34人，报名截止日期为6月4日。请提前确认活动地点，安排好出行时间。,37,1.8262073993682861,1.9890458583831787,1
+S0,long-en-01,long,en,Join us for the puzzle contest on May 7. There are 34 places available. Register by May 4. Check the venue and plan your journey in advance.,Join us for the puzzle contest on May 7. There are 35 places available. Register by May 4. Check the venue and plan your journey in advance.,34,2.467996597290039,2.5344181060791016,1
+S0,long-zh-02,long,zh,植物讲座将于6月8日举行。本次活动限35人，报名截止日期为6月5日。请提前确认活动地点，安排好出行时间。,植物讲座将于6月8日举行。本次活动限36人，报名截止日期为6月5日。请提前确认活动地点，安排好出行时间。,38,1.7410519123077393,1.9064254760742188,1
+S0,long-en-02,long,en,Join us for the botany talk on May 8. There are 36 places available. Register by May 5. Check the venue and plan your journey in advance.,Join us for the botany talk on May 8. There are 37 places available. Register by May 5. Check the venue and plan your journey in advance.,35,2.1960227489471436,2.378721237182617,1
+S0,long-zh-03,long,zh,版画课将于6月9日举行。本次活动限37人，报名截止日期为6月6日。请提前确认活动地点，安排好出行时间。,版画课将于6月9日举行。本次活动限38人，报名截止日期为6月6日。请提前确认活动地点，安排好出行时间。,38,1.7628318071365356,1.9111745357513428,1
+S0,long-en-03,long,en,Join us for the printmaking class on May 9. There are 38 places available. Register by May 6. Check the venue and plan your journey in advance.,Join us for the printmaking class on May 9. There are 39 places available. Register by May 6. Check the venue and plan your journey in advance.,35,2.206496000289917,2.2670352458953857,1
+S0,long-zh-04,long,zh,棋友会将于6月10日举行。本次活动限39人，报名截止日期为6月7日。请提前确认活动地点，安排好出行时间。,棋友会将于6月10日举行。本次活动限40人，报名截止日期为6月7日。请提前确认活动地点，安排好出行时间。,38,1.746795892715454,1.862326741218567,1
+S0,long-en-04,long,en,Join us for the chess meetup on May 10. There are 40 places available. Register by May 7. Check the venue and plan your journey in advance.,Join us for the chess meetup on May 10. There are 41 places available. Register by May 7. Check the venue and plan your journey in advance.,36,2.180605888366699,2.3548765182495117,1
+S0,long-zh-05,long,zh,阅读分享将于6月11日举行。本次活动限41人，报名截止日期为6月8日。请提前确认活动地点，安排好出行时间。,阅读分享将于6月11日举行。本次活动限42人，报名截止日期为6月8日。请提前确认活动地点，安排好出行时间。,37,1.8226126432418823,1.8982555866241455,1
+S0,long-en-05,long,en,Join us for the reading circle on May 11. There are 42 places available. Register by May 8. Check the venue and plan your journey in advance.,Join us for the reading circle on May 11. There are 43 places available. Register by May 8. Check the venue and plan your journey in advance.,34,2.271050214767456,2.407351493835449,1
+S0,long-zh-06,long,zh,摄影展将于6月12日举行。本次活动限43人，报名截止日期为6月9日。请提前确认活动地点，安排好出行时间。,摄影展将于6月12日举行。本次活动限44人，报名截止日期为6月9日。请提前确认活动地点，安排好出行时间。,37,1.6075981855392456,1.7297487258911133,1
+S0,long-en-06,long,en,Join us for the photography exhibition on May 12. There are 44 places available. Register by May 9. Check the venue and plan your journey in advance.,Join us for the photography exhibition on May 12. There are 45 places available. Register by May 9. Check the venue and plan your journey in advance.,34,2.370664358139038,2.431243896484375,1
+S0,long-zh-07,long,zh,布偶工坊将于6月13日举行。本次活动限45人，报名截止日期为6月10日。请提前确认活动地点，安排好出行时间。,布偶工坊将于6月13日举行。本次活动限46人，报名截止日期为6月10日。请提前确认活动地点，安排好出行时间。,39,1.5986297130584717,1.7905597686767578,1
+S0,long-en-07,long,en,Join us for the puppet workshop on May 13. There are 46 places available. Register by May 10. Check the venue and plan your journey in advance.,Join us for the puppet workshop on May 13. There are 47 places available. Register by May 10. Check the venue and plan your journey in advance.,35,2.2282214164733887,2.3973019123077393,1
+S0,long-zh-08,long,zh,天文讲座将于6月14日举行。本次活动限47人，报名截止日期为6月11日。请提前确认活动地点，安排好出行时间。,天文讲座将于6月14日举行。本次活动限48人，报名截止日期为6月11日。请提前确认活动地点，安排好出行时间。,38,1.6991117000579834,1.719445824623108,1
+S0,long-en-08,long,en,Join us for the astronomy talk on May 14. There are 48 places available. Register by May 11. Check the venue and plan your journey in advance.,Join us for the astronomy talk on May 14. There are 49 places available. Register by May 11. Check the venue and plan your journey in advance.,34,2.267577648162842,2.4142019748687744,1
+S0,long-zh-09,long,zh,动漫展将于6月15日举行。本次活动限49人，报名截止日期为6月12日。请提前确认活动地点，安排好出行时间。,动漫展将于6月15日举行。本次活动限50人，报名截止日期为6月12日。请提前确认活动地点，安排好出行时间。,37,1.7087109088897705,1.7723733186721802,1
+S0,long-en-09,long,en,Join us for the comics fair on May 15. There are 50 places available. Register by May 12. Check the venue and plan your journey in advance.,Join us for the comics fair on May 15. There are 51 places available. Register by May 12. Check the venue and plan your journey in advance.,35,2.297428607940674,2.4738473892211914,1
+S0,long-zh-10,long,zh,插花课将于6月16日举行。本次活动限51人，报名截止日期为6月13日。请提前确认活动地点，安排好出行时间。,插花课将于6月16日举行。本次活动限52人，报名截止日期为6月13日。请提前确认活动地点，安排好出行时间。,38,1.7413201332092285,1.8390177488327026,1
+S0,long-en-10,long,en,Join us for the flower arranging class on May 16. There are 52 places available. Register by May 13. Check the venue and plan your journey in advance.,Join us for the flower arranging class on May 16. There are 53 places available. Register by May 13. Check the venue and plan your journey in advance.,36,2.219905376434326,2.3458974361419678,1
+S0,long-zh-11,long,zh,陶笛演奏将于6月17日举行。本次活动限53人，报名截止日期为6月14日。请提前确认活动地点，安排好出行时间。,陶笛演奏将于6月17日举行。本次活动限54人，报名截止日期为6月14日。请提前确认活动地点，安排好出行时间。,38,1.649908423423767,1.7847551107406616,1
+S0,long-en-11,long,en,Join us for the ocarina recital on May 17. There are 54 places available. Register by May 14. Check the venue and plan your journey in advance.,Join us for the ocarina recital on May 17. There are 55 places available. Register by May 14. Check the venue and plan your journey in advance.,37,2.0620949268341064,2.2036144733428955,1
+S0,long-zh-12,long,zh,跳绳比赛将于6月18日举行。本次活动限55人，报名截止日期为6月15日。请提前确认活动地点，安排好出行时间。,跳绳比赛将于6月18日举行。本次活动限56人，报名截止日期为6月15日。请提前确认活动地点，安排好出行时间。,37,1.774592638015747,1.9504581689834595,1
+S0,long-en-12,long,en,Join us for the jump rope contest on May 18. There are 56 places available. Register by May 15. Check the venue and plan your journey in advance.,Join us for the jump rope contest on May 18. There are 57 places available. Register by May 15. Check the venue and plan your journey in advance.,36,2.1119401454925537,2.2433717250823975,1
+S0,long-zh-13,long,zh,编织课将于6月19日举行。本次活动限57人，报名截止日期为6月16日。请提前确认活动地点，安排好出行时间。,编织课将于6月19日举行。本次活动限58人，报名截止日期为6月16日。请提前确认活动地点，安排好出行时间。,38,1.8227711915969849,1.8921012878417969,1
+S0,long-en-13,long,en,Join us for the knitting class on May 19. There are 58 places available. Register by May 16. Check the venue and plan your journey in advance.,Join us for the knitting class on May 19. There are 59 places available. Register by May 16. Check the venue and plan your journey in advance.,35,2.1741161346435547,2.233124256134033,1
+S0,long-zh-14,long,zh,诗歌朗诵将于6月20日举行。本次活动限59人，报名截止日期为6月17日。请提前确认活动地点，安排好出行时间。,诗歌朗诵将于6月20日举行。本次活动限60人，报名截止日期为6月17日。请提前确认活动地点，安排好出行时间。,38,1.8010458946228027,1.886089563369751,1
+S0,long-en-14,long,en,Join us for the poetry reading on May 20. There are 60 places available. Register by May 17. Check the venue and plan your journey in advance.,Join us for the poetry reading on May 20. There are 61 places available. Register by May 17. Check the venue and plan your journey in advance.,34,2.3360822200775146,2.5578649044036865,1
+S0,long-zh-15,long,zh,茶艺体验将于6月21日举行。本次活动限61人，报名截止日期为6月18日。请提前确认活动地点，安排好出行时间。,茶艺体验将于6月21日举行。本次活动限62人，报名截止日期为6月18日。请提前确认活动地点，安排好出行时间。,38,1.7073003053665161,1.802404522895813,1
+S0,long-en-15,long,en,Join us for the tea ceremony on May 21. There are 62 places available. Register by May 18. Check the venue and plan your journey in advance.,Join us for the tea ceremony on May 21. There are 63 places available. Register by May 18. Check the venue and plan your journey in advance.,34,2.3017759323120117,2.4283509254455566,1
+S0,long-zh-16,long,zh,书画展将于6月22日举行。本次活动限63人，报名截止日期为6月19日。请提前确认活动地点，安排好出行时间。,书画展将于6月22日举行。本次活动限64人，报名截止日期为6月19日。请提前确认活动地点，安排好出行时间。,38,1.59297776222229,1.7311618328094482,1
+S0,long-en-16,long,en,Join us for the calligraphy exhibition on May 22. There are 64 places available. Register by May 19. Check the venue and plan your journey in advance.,Join us for the calligraphy exhibition on May 22. There are 65 places available. Register by May 19. Check the venue and plan your journey in advance.,37,2.1297268867492676,2.2153687477111816,1
+S0,long-zh-17,long,zh,地理讲座将于6月23日举行。本次活动限65人，报名截止日期为6月20日。请提前确认活动地点，安排好出行时间。,地理讲座将于6月23日举行。本次活动限66人，报名截止日期为6月20日。请提前确认活动地点，安排好出行时间。,38,1.7168490886688232,1.9117252826690674,1
+S0,long-en-17,long,en,Join us for the geography lecture on May 23. There are 66 places available. Register by May 20. Check the venue and plan your journey in advance.,Join us for the geography lecture on May 23. There are 67 places available. Register by May 20. Check the venue and plan your journey in advance.,34,2.396852731704712,2.4889466762542725,1
+S0,long-zh-18,long,zh,戏剧排练将于6月24日举行。本次活动限67人，报名截止日期为6月21日。请提前确认活动地点，安排好出行时间。,戏剧排练将于6月24日举行。本次活动限68人，报名截止日期为6月21日。请提前确认活动地点，安排好出行时间。,38,1.7483779191970825,1.844879388809204,1
+S0,long-en-18,long,en,Join us for the drama rehearsal on May 24. There are 68 places available. Register by May 21. Check the venue and plan your journey in advance.,Join us for the drama rehearsal on May 24. There are 69 places available. Register by May 21. Check the venue and plan your journey in advance.,37,2.2117972373962402,2.306295871734619,1
+S0,long-zh-19,long,zh,茶话会将于6月25日举行。本次活动限69人，报名截止日期为6月22日。请提前确认活动地点，安排好出行时间。,茶话会将于6月25日举行。本次活动限70人，报名截止日期为6月22日。请提前确认活动地点，安排好出行时间。,38,1.6087661981582642,1.7005237340927124,1
+S0,long-en-19,long,en,Join us for the social gathering on May 25. There are 70 places available. Register by May 22. Check the venue and plan your journey in advance.,Join us for the social gathering on May 25. There are 71 places available. Register by May 22. Check the venue and plan your journey in advance.,34,2.394324541091919,2.533121109008789,1
+S0,tr-en-00-0,translate,en,Ira borrowed 14 books about the moon.,Ira borrowed 15 books about the moon.,11,0.8268606662750244,1.2694960832595825,1
+S0,tr-en-00-1,translate,en,Asha borrowed 15 books about the moon.,Asha borrowed 16 books about the moon.,11,0.9054480195045471,1.5899975299835205,1
+S0,tr-en-00-2,translate,en,Yuki borrowed 16 books about the moon.,Yuki borrowed 17 books about the moon.,12,1.049827218055725,1.393119215965271,1
+S0,tr-en-00-3,translate,en,Zane borrowed 17 books about the moon.,Zane borrowed 18 books about the moon.,11,0.9444769024848938,1.4106823205947876,1
+S0,tr-en-01-0,translate,en,Hana did not sell those 18 tickets today.,Hana did not sell those 19 tickets today.,12,1.2094873189926147,1.7769584655761719,1
+S0,tr-en-01-1,translate,en,Joel did not sell those 19 tickets today.,Joel did not sell those 20 tickets today.,12,1.3735641241073608,1.8678280115127563,1
+S0,tr-en-01-2,translate,en,Lila did not sell those 20 tickets today.,Lila did not sell those 21 tickets today.,12,1.5062462091445923,2.1305782794952393,1
+S0,tr-en-01-3,translate,en,Zara did not sell those 21 tickets today.,Zara did not sell those 22 tickets today.,12,1.474460244178772,1.7764482498168945,1
+S0,tr-zh-02-0,translate,zh,Remy昨天烤了22个面包。,Remy昨天烤了23个面包。,10,1.767804503440857,2.3894543647766113,1
+S0,tr-zh-02-1,translate,zh,Marco昨天烤了23个面包。,Marco昨天烤了24个面包。,11,1.4455680847167969,1.759252667427063,1
+S0,tr-zh-02-2,translate,zh,Juan昨天烤了24个面包。,Juan昨天烤了25个面包。,10,1.682535171508789,2.3666725158691406,1
+S0,tr-zh-02-3,translate,zh,Tom昨天烤了25个面包。,Tom昨天烤了26个面包。,9,1.8031668663024902,2.5027263164520264,1
+S0,tr-zh-03-0,translate,zh,Ken还没有检查那26把椅子。,Ken还没有检查那27把椅子。,10,2.1557459831237793,2.450294017791748,1
+S0,tr-zh-03-1,translate,zh,Tia还没有检查那27把椅子。,Tia还没有检查那28把椅子。,10,2.0327999591827393,2.4870448112487793,1
+S0,tr-zh-03-2,translate,zh,Mira还没有检查那28把椅子。,Mira还没有检查那29把椅子。,10,1.9526214599609375,2.4870717525482178,1
+S0,tr-zh-03-3,translate,zh,Luna还没有检查那29把椅子。,Luna还没有检查那30把椅子。,10,2.240485906600952,2.357987642288208,1
+S0,tr-en-04-0,translate,en,Yuri will send out 30 cards on Friday.,Yuri will send out 31 cards on Friday.,12,0.8358075022697449,1.3020888566970825,1
+S0,tr-en-04-1,translate,en,Finn will send out 31 cards on Friday.,Finn will send out 32 cards on Friday.,11,0.767418622970581,1.1718918085098267,1
+S0,tr-en-04-2,translate,en,Hugo will send out 32 cards on Friday.,Hugo will send out 33 cards on Friday.,12,0.8216875195503235,1.3852180242538452,1
+S0,tr-en-04-3,translate,en,Gabe will send out 33 cards on Friday.,Gabe will send out 34 cards on Friday.,12,0.8076252937316895,1.1106916666030884,1
+S0,tr-en-05-0,translate,en,Asha did not move those 34 boxes upstairs.,Asha did not move those 35 boxes upstairs.,13,2.2698254585266113,2.287774085998535,1
+S0,tr-en-05-1,translate,en,Yuki did not move those 35 boxes upstairs.,Yuki did not move those 36 boxes upstairs.,14,2.1280148029327393,2.1412301063537598,1
+S0,tr-en-05-2,translate,en,Zane did not move those 36 boxes upstairs.,Zane did not move those 37 boxes upstairs.,13,1.8874471187591553,2.3591549396514893,1
+S0,tr-en-05-3,translate,en,Ira did not move those 37 boxes upstairs.,Ira did not move those 38 boxes upstairs.,13,2.0605454444885254,2.2277133464813232,1
+S0,tr-zh-06-0,translate,zh,Joel在花园里看到了38只蝴蝶。,Joel在花园里看到了39只蝴蝶。,9,2.5361011028289795,3.0221078395843506,1
+S0,tr-zh-06-1,translate,zh,Lila在花园里看到了39只蝴蝶。,Lila在花园里看到了40只蝴蝶。,9,2.451547861099243,2.955712080001831,1
+S0,tr-zh-06-2,translate,zh,Zara在花园里看到了40只蝴蝶。,Zara在花园里看到了41只蝴蝶。,9,2.2748539447784424,3.0442492961883545,1
+S0,tr-zh-06-3,translate,zh,Hana在花园里看到了41只蝴蝶。,Hana在花园里看到了42只蝴蝶。,9,2.520087718963623,3.0081121921539307,1
+S0,tr-zh-07-0,translate,zh,Marco明天不会带那42把雨伞。,Marco明天不会带那43把雨伞。,12,2.8476760387420654,3.3038101196289062,1
+S0,tr-zh-07-1,translate,zh,Juan明天不会带那43把雨伞。,Juan明天不会带那44把雨伞。,11,3.3900644779205322,3.5513687133789062,1
+S0,tr-zh-07-2,translate,zh,Tom明天不会带那44把雨伞。,Tom明天不会带那45把雨伞。,10,3.0317788124084473,3.5698890686035156,1
+S0,tr-zh-07-3,translate,zh,Remy明天不会带那45把雨伞。,Remy明天不会带那46把雨伞。,11,3.158513069152832,3.8138718605041504,1
+S0,tr-en-08-0,translate,en,Tia picked up 46 stones by the river.,Tia picked up 47 stones by the river.,11,1.536697506904602,1.9708945751190186,1
+S0,tr-en-08-1,translate,en,Mira picked up 47 stones by the river.,Mira picked up 48 stones by the river.,11,1.3403202295303345,1.7563525438308716,1
+S0,tr-en-08-2,translate,en,Luna picked up 48 stones by the river.,Luna picked up 49 stones by the river.,11,1.5615416765213013,1.940341830253601,1
+S0,tr-en-08-3,translate,en,Ken picked up 49 stones by the river.,Ken picked up 50 stones by the river.,11,1.2812553644180298,1.5667030811309814,1
+S0,tr-en-09-0,translate,en,Finn did not eat those 50 oranges.,Finn did not eat those 51 oranges.,11,1.166481375694275,1.867299199104309,1
+S0,tr-en-09-1,translate,en,Hugo did not eat those 51 oranges.,Hugo did not eat those 52 oranges.,12,1.3573673963546753,1.624654769897461,1
+S0,tr-en-09-2,translate,en,Gabe did not eat those 52 oranges.,Gabe did not eat those 53 oranges.,12,1.402063012123108,1.7135471105575562,1
+S0,tr-en-09-3,translate,en,Yuri did not eat those 53 oranges.,Yuri did not eat those 54 oranges.,12,1.5619043111801147,1.755797266960144,1
+S0,tr-zh-10-0,translate,zh,Yuki在客厅里挂了54幅画。,Yuki在客厅里挂了55幅画。,12,2.16859769821167,2.547743558883667,1
+S0,tr-zh-10-1,translate,zh,Zane在客厅里挂了55幅画。,Zane在客厅里挂了56幅画。,11,2.6133248805999756,2.8435611724853516,1
+S0,tr-zh-10-2,translate,zh,Ira在客厅里挂了56幅画。,Ira在客厅里挂了57幅画。,11,2.581744432449341,3.186441659927368,1
+S0,tr-zh-10-3,translate,zh,Asha在客厅里挂了57幅画。,Asha在客厅里挂了58幅画。,11,2.4828643798828125,2.691260814666748,1
+S0,tr-zh-11-0,translate,zh,Lila昨晚没有打那58个电话。,Lila昨晚没有打那59个电话。,11,2.6696040630340576,2.9543983936309814,1
+S0,tr-zh-11-1,translate,zh,Zara昨晚没有打那59个电话。,Zara昨晚没有打那60个电话。,11,2.950766086578369,2.8870351314544678,0
+S0,tr-zh-11-2,translate,zh,Hana昨晚没有打那60个电话。,Hana昨晚没有打那61个电话。,11,2.484689474105835,3.2543675899505615,1
+S0,tr-zh-11-3,translate,zh,Joel昨晚没有打那61个电话。,Joel昨晚没有打那62个电话。,11,2.964730739593506,2.9502217769622803,0
+S0,tr-en-12-0,translate,en,Juan writes 62 letters every week.,Juan writes 63 letters every week.,9,1.574665904045105,2.0078251361846924,1
+S0,tr-en-12-1,translate,en,Tom writes 63 letters every week.,Tom writes 64 letters every week.,8,1.9406274557113647,2.417668581008911,1
+S0,tr-en-12-2,translate,en,Remy writes 64 letters every week.,Remy writes 65 letters every week.,9,2.0390443801879883,2.8472564220428467,1
+S0,tr-en-12-3,translate,en,Marco writes 65 letters every week.,Marco writes 66 letters every week.,10,2.1548306941986084,2.2834651470184326,1
+S0,tr-en-13-0,translate,en,Mira did not finish listening to these 66 songs.,Mira did not finish listening to these 67 songs.,12,1.6794697046279907,1.8500714302062988,1
+S0,tr-en-13-1,translate,en,Luna did not finish listening to these 67 songs.,Luna did not finish listening to these 68 songs.,12,1.574886441230774,1.843620777130127,1
+S0,tr-en-13-2,translate,en,Ken did not finish listening to these 68 songs.,Ken did not finish listening to these 69 songs.,12,1.5581825971603394,1.968230128288269,1
+S0,tr-en-13-3,translate,en,Tia did not finish listening to these 69 songs.,Tia did not finish listening to these 70 songs.,12,1.886762022972107,1.9506226778030396,1
+S0,tr-zh-14-0,translate,zh,Hugo昨天收到了70个包裹。,Hugo昨天收到了71个包裹。,10,2.0469775199890137,3.0809803009033203,1
+S0,tr-zh-14-1,translate,zh,Gabe昨天收到了71个包裹。,Gabe昨天收到了72个包裹。,10,2.291019916534424,2.669945478439331,1
+S0,tr-zh-14-2,translate,zh,Yuri昨天收到了72个包裹。,Yuri昨天收到了73个包裹。,10,2.000241756439209,2.6225173473358154,1
+S0,tr-zh-14-3,translate,zh,Finn昨天收到了73个包裹。,Finn昨天收到了74个包裹。,9,2.403228282928467,2.9892666339874268,1
+S0,tr-zh-15-0,translate,zh,Zane没有换掉那74扇窗户。,Zane没有换掉那75扇窗户。,11,3.3190252780914307,3.6819283962249756,1
+S0,tr-zh-15-1,translate,zh,Ira没有换掉那75扇窗户。,Ira没有换掉那76扇窗户。,11,3.343977451324463,3.662656307220459,1
+S0,tr-zh-15-2,translate,zh,Asha没有换掉那76扇窗户。,Asha没有换掉那77扇窗户。,11,3.163792610168457,3.5158846378326416,1
+S0,tr-zh-15-3,translate,zh,Yuki没有换掉那77扇窗户。,Yuki没有换掉那78扇窗户。,12,2.820166826248169,3.1658198833465576,1
+S0,tr-en-16-0,translate,en,Zara plans to plant 78 pear trees.,Zara plans to plant 79 pear trees.,10,1.1503158807754517,1.7825994491577148,1
+S0,tr-en-16-1,translate,en,Hana plans to plant 79 pear trees.,Hana plans to plant 80 pear trees.,10,1.2055076360702515,1.414910078048706,1
+S0,tr-en-16-2,translate,en,Joel plans to plant 80 pear trees.,Joel plans to plant 81 pear trees.,10,1.2487032413482666,1.9491018056869507,1
+S0,tr-en-16-3,translate,en,Lila plans to plant 81 pear trees.,Lila plans to plant 82 pear trees.,10,1.2980353832244873,1.7444006204605103,1
+S0,tr-en-17-0,translate,en,Tom did not take those 82 keys away.,Tom did not take those 83 keys away.,10,2.597280979156494,2.8918471336364746,1
+S0,tr-en-17-1,translate,en,Remy did not take those 83 keys away.,Remy did not take those 84 keys away.,11,2.3640353679656982,2.6161348819732666,1
+S0,tr-en-17-2,translate,en,Marco did not take those 84 keys away.,Marco did not take those 85 keys away.,12,2.291256904602051,2.617065191268921,1
+S0,tr-en-17-3,translate,en,Juan did not take those 85 keys away.,Juan did not take those 86 keys away.,11,2.2419240474700928,2.480551242828369,1
+S0,tr-zh-18-0,translate,zh,Luna在厨房准备了86份午餐。,Luna在厨房准备了87份午餐。,11,1.8329447507858276,2.456827402114868,1
+S0,tr-zh-18-1,translate,zh,Ken在厨房准备了87份午餐。,Ken在厨房准备了88份午餐。,11,2.0474352836608887,2.620877742767334,1
+S0,tr-zh-18-2,translate,zh,Tia在厨房准备了88份午餐。,Tia在厨房准备了89份午餐。,11,1.9580177068710327,2.6906678676605225,1
+S0,tr-zh-18-3,translate,zh,Mira在厨房准备了89份午餐。,Mira在厨房准备了90份午餐。,11,1.9180668592453003,2.542747735977173,1
+S0,tr-zh-19-0,translate,zh,Gabe周一没有打印那90份报告。,Gabe周一没有打印那91份报告。,13,2.377284288406372,2.8480277061462402,1
+S0,tr-zh-19-1,translate,zh,Yuri周一没有打印那91份报告。,Yuri周一没有打印那92份报告。,13,2.1929686069488525,2.549077033996582,1
+S0,tr-zh-19-2,translate,zh,Finn周一没有打印那92份报告。,Finn周一没有打印那93份报告。,12,2.5293338298797607,2.9506711959838867,1
+S0,tr-zh-19-3,translate,zh,Hugo周一没有打印那93份报告。,Hugo周一没有打印那94份报告。,13,2.5403101444244385,2.859302520751953,1

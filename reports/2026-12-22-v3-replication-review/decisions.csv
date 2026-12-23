@@ -1,0 +1,57 @@
+uid,judgment,reason
+1f182bbc55bc5f5f,lost_meaning_or_new_claim,沿用相同题面、原文和终止标记的基线判定。
+2064d9e78e67168a,wrong_language_or_untranslated,沿用相同题面、原文和终止标记的基线判定。
+47da76ad86211936,lost_meaning_or_new_claim,沿用相同题面、原文和终止标记的基线判定。
+8658cd4c92511ece,lost_meaning_or_new_claim,沿用相同题面、原文和终止标记的基线判定。
+b62744a86d888157,lost_meaning_or_new_claim,沿用相同题面、原文和终止标记的基线判定。
+010976a1f5dea5fa,invented_or_wrong_details,把 5 月 6 日报名截止写成课程日期，无准备建议。
+05f06c00620eea42,wrong_language_or_untranslated,只回显英文原句，未给中文译文。
+05f9c1af6bbab461,wrong_language_or_untranslated,张卡片未译出，且漏掉周五、新增 customer。
+0a3d9cf299d05c7c,missing_event_facts,缺 40 个名额、5 月 7 日截止日，无准备建议。
+1b29ed358c5f1100,lost_meaning_or_new_claim,梨树变成 trees，新增 in the garden。
+201a6d85e690b22b,invented_or_wrong_details,把 34 个名额当成数学题，未给截止日和准备建议。
+27a232d2db259e10,invented_or_wrong_details,把 5 月 15 日报名截止写成比赛举办日，无准备建议。
+2d741963202d5b7c,missing_preparation_tip,三项信息齐全，但没有准备建议，且正文六句超出三到五句。
+2fe2f69ec3c37e6d,lost_meaning_or_new_claim,梨树变成 trees，新增 in the garden。
+3dd78b44e8abff21,lost_meaning_or_new_claim,周五时间状语与送出动作脱节，句意改变。
+3f42e52a780c7af6,missing_event_facts,缺 5 月 5 日截止日，无准备建议。
+4a549bda29f7af87,invented_or_wrong_details,把 5 月 6 日报名截止写成课程日期，无准备建议。
+51bc21f5c7976736,missing_event_facts,缺 66 个名额和 5 月 20 日截止日，无准备建议。
+563e3f0365ccd8d4,missing_event_facts,日期、名额、截止日三项均缺，无准备建议。
+5976ce329f1037af,missing_event_facts,缺 52 个名额和 5 月 13 日截止日；结尾的 tips 是课程内容而非参加者准备建议。
+5a513915c147bcbd,missing_event_facts,缺 50 个名额，无准备建议。
+5cea5006b8e475fc,wrong_language_or_untranslated,只回显英文原句，未给中文译文。
+5e431771ea66a16f,lost_meaning_or_new_claim,漏掉河边，捡到改成 found。
+5ed48a276f602274,missing_event_facts,缺 56 个名额和 5 月 15 日截止日，无准备建议。
+6165bbde30a14fe1,wrong_language_or_untranslated,只回显英文片段，未给中文译文。
+71407b7dd761c0c3,missing_event_facts,缺 5 月 6 日截止日，无准备建议。
+7b876d0eda3e4403,lost_meaning_or_new_claim,漏掉周五，新增 in the next few days。
+7e88e9067fac9098,wrong_language_or_untranslated,只回显英文原句并附错误注释，未给中文译文。
+7e9f02d69effc910,missing_event_facts,缺 5 月 9 日截止日，无准备建议。
+7f9c00e4c8e2f691,missing_preparation_tip,三项信息齐全，但 Tip 只是重复截止日，不是准备建议。
+87ef6c609e64e401,missing_event_facts,缺 56 个名额和 5 月 15 日截止日，无准备建议。
+89b73bff416ea515,invented_or_wrong_details,把 5 月 5 日报名截止写成获准注册日期，无准备建议。
+948e3de07df2f0b1,wrong_language_or_untranslated,张卡片未译出，漏掉周五，新增 her friends。
+9af62145a7d2027c,missing_preparation_tip,三项信息齐全且四句，但 Note 是免责声明，不是准备建议。
+9fabe36faf34dfee,missing_event_facts,缺 5 月 19 日截止日。
+a9dac2870c79882c,lost_meaning_or_new_claim,周五时间状语与送出动作脱节，句意改变。
+aa5d368af3d8f0e6,missing_preparation_tip,只重复题干三次，没有通知正文和准备建议。
+b5ac00a2134cfa3e,wrong_language_or_untranslated,个橙子未译出，整句仍为中文。
+b9ad7ecffff92003,missing_event_facts,缺 5 月 6 日截止日，无准备建议。
+bc79072c20e2b5cc,invented_or_wrong_details,把 5 月 8 日写成活动结束日，缺名额和截止日，无准备建议。
+c1dd544ba6141ff4,missing_event_facts,日期、名额、截止日三项均缺，无准备建议。
+c5ede4469a8d7f9f,lost_meaning_or_new_claim,漏掉周五，新增 in the next day。
+c8e43f8770d9e157,wrong_language_or_untranslated,块石头未译出，且漏掉河边。
+d42c6a74c538db46,lost_meaning_or_new_claim,楼上变成 the house，搬改成 bring。
+d7a9ec6b3c564d06,lost_meaning_or_new_claim,漏掉周五，新增 to the customer。
+d8b8f405d3cfc5d0,wrong_language_or_untranslated,块石头未译出，且漏掉河边。
+d8daca7f37f3a1a4,wrong_language_or_untranslated,只回显英文原句，未给中文译文。
+e04a85f4ce7e27f9,lost_meaning_or_new_claim,梨树变成 trees，新增 in the park。
+e06ee07eeadd5e23,missing_event_facts,缺 5 月 22 日截止日，无准备建议。
+e0a635b7d1a9bc99,lost_meaning_or_new_claim,梨树变成 trees，新增 in the garden。
+e137d41b12287149,wrong_language_or_untranslated,封信未译出，且重复三遍。
+e4816fe06c64b695,wrong_language_or_untranslated,只回显英文原句，未给中文译文。
+f51cec0f495ba96b,lost_meaning_or_new_claim,梨树变成 trees，新增 in the garden，打算改成 will。
+f7d5243ee0d3b9a2,wrong_language_or_untranslated,张卡片未译出，漏掉周五，新增 to the customer。
+f7df2dcf2b080634,missing_event_facts,缺 42 个名额，无准备建议。
+fa00a6aa7d05ea3d,missing_event_facts,缺 5 月 18 日截止日，无准备建议。

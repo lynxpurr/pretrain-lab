@@ -2,7 +2,7 @@
 
 实现方式：把目标 `nn.Linear` 包成 `LoRALinear`（base 权重冻结 + 低秩 A/B 可训练），
 训练结束后 `merge_lora` 把 `B·A·scaling` 加回 base 权重并替换回普通 Linear，
-这样 `last.pt` 的 state_dict 键与底座完全一致，`tools/eval.py` / GGUF 导出无需改代码。
+这样 `merged.pt` 的 state_dict 键与底座完全一致，`last.pt` 保留未合并训练态供恢复。
 
 默认目标 = qkv / proj / gate / up / down（覆盖注意力和 FFN 的全部线性层）；
 r=8 / alpha=16 → 可训练参数 ≈1.21%（<2%，Day 7 判据）。

@@ -1,0 +1,7 @@
+A 168 Counter({'length': 118, 'im_end': 50}) 15.4 s
+S0_42 168 Counter({'length': 149, 'im_end': 19}) 15.0 s
+S2_42 168 Counter({'im_end': 138, 'length': 30}) 8.3 s
+S0_43 168 Counter({'length': 159, 'im_end': 9}) 14.3 s
+S2_43 168 Counter({'im_end': 121, 'length': 47}) 9.3 s
+S0_44 168 Counter({'length': 147, 'im_end': 21}) 14.1 s
+S2_44 168 Counter({'im_end': 131, 'length': 37}) 9.4 s

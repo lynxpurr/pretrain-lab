@@ -1,0 +1,8 @@
+labels 2520
+items 231
+confusion 497
+groups 105
+paired 1269
+ledger 11
+All rows {'echo': 504, 'cut': 1468, 'unsupported': 83, 'unresolved': 8, 'multi': 59, 'other_field': 182, 'explicit_correct': 36, 'wrong_value': 5, 'strict': 175}
+Strict, clear, conservative 175 211 186

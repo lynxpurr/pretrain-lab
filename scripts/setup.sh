@@ -35,20 +35,20 @@ else
 fi
 
 echo "[setup] installing requirements (torch index: $INDEX)"
-# Primary index = PyTorch (so torch resolves to the CUDA/CPU build); PyPI is
-# the fallback for the other packages.
+# Select the Torch build before resolving the other packages on PyPI.
 uv pip install --python "$VENV/bin/python" \
-  --index-url "$INDEX" --extra-index-url https://pypi.org/simple \
-  -r requirements.txt
+  --index "$INDEX" "$(grep '^torch==' requirements.txt)"
+uv pip install --python "$VENV/bin/python" -r requirements.txt
 
 echo "[setup] verifying"
 "$VENV/bin/python" - <<'PY'
-import torch, numpy, tokenizers, safetensors, gguf, matplotlib
+import torch, numpy, pyarrow, tokenizers, safetensors, gguf, matplotlib
 print("torch      ", torch.__version__)
 print("cuda       ", torch.cuda.is_available())
 if torch.cuda.is_available():
     print("device     ", torch.cuda.get_device_name(0))
 print("numpy      ", numpy.__version__)
+print("pyarrow    ", pyarrow.__version__)
 print("tokenizers ", tokenizers.__version__)
 print("safetensors", safetensors.__version__)
 print("gguf       ", gguf.__version__ if hasattr(gguf, "__version__") else "ok")

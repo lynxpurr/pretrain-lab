@@ -1,0 +1,111 @@
+A-eval-dev.csv: OK
+A-eval-dev.md: OK
+A-holdout-v3.csv: OK
+A-holdout-v3.md: OK
+A-identity.md: OK
+A.jsonl: OK
+A.metrics.json: OK
+A-rubric.md: OK
+B-eval-dev.csv: OK
+B-eval-dev.md: OK
+B.exit: OK
+B-holdout-v3.csv: OK
+B-holdout-v3.md: OK
+B-identity.md: OK
+B.jsonl: OK
+B-loss_curve.csv: OK
+B.metrics.json: OK
+B-rubric.md: OK
+B.sha256: OK
+B.txt: OK
+cases.jsonl: OK
+C-eval-dev.csv: OK
+C-eval-dev.md: OK
+C.exit: OK
+C-holdout-v3.csv: OK
+C-holdout-v3.md: OK
+C-identity.md: OK
+C.jsonl: OK
+C-loss_curve.csv: OK
+C.metrics.json: OK
+code-hashes.txt: OK
+comparison.md: OK
+coverage.txt: OK
+C-rubric.md: OK
+C.sha256: OK
+C.txt: OK
+inputs.sha256: OK
+overlap.txt: OK
+summary.csv: OK
+tools/build_sft.py: OK
+tools/build_shards.py: OK
+tools/check_eval_leak.py: OK
+tools/eval.py: OK
+tools/eval_format.py: OK
+tools/lora.py: OK
+tools/model.py: OK
+tools/score_identity.py: OK
+tools/sft.py: OK
+tools/train.py: OK
+tools/v3_cases.py: OK
+tools/v3_eval.py: OK
+tools/v3_verify.py: OK
+tests/test_sft_training.py: OK
+tests/test_v3_eval.py: OK
+run_v3_sampler.sh: OK
+v3_sampler.sha256: OK
+2026-12-21-v3-sampler.md: OK
+head.txt: OK
+coverage.txt: OK
+legacy-eos.txt: OK
+overlap.txt: OK
+snapshot-hashes.txt: OK
+stop.txt: OK
+A.jsonl: OK
+cases.jsonl: OK
+A.metrics.json: OK
+B-through-250.csv: OK
+inputs.sha256: OK
+launch.sh: OK
+../2026-12-21-v3-start.md: OK
+../2026-12-21-v3-start.csv: OK
+../2026-12-21-v3-start.log: OK
+out/zhenlm-140m-30b/last.pt: OK
+out/sft-v2e-30b/last.pt: OK
+data/tokenizer-32k/tokenizer.json: OK
+data/sft-mix-v2e/train.bin: OK
+data/sft-mix-v2e/train.labels.bin: OK
+data/sft-mix-v2e/val.bin: OK
+data/sft-mix-v2e/val.labels.bin: OK
+data/shards/val.bin: OK
+data/shards-zhenlm-140m-30b-v2/val.bin: OK
+data/eval/tests.json: OK
+data/eval/tests-holdout-v3.json: OK
+data/sft-mix-v2e/meta.json: OK
+out/v3-sampler/20261221-s42/B/last.pt: OK
+out/v3-sampler/20261221-s42/C/last.pt: OK
+B EXIT:0 step=3815 val=1.4807 tps=52982 stop=completed peak_gib 10.51 sampler + weights OK
+C EXIT:0 step=3815 val=1.4561 tps=52972 stop=completed peak_gib 10.51 sampler + weights OK
+# ZhenLM v3 采样筛选结果
+
+单种子诊断。复验候选仍需多种子、独立盲测和人工判读。现役保持 A。
+
+|组|严格 /192|内容 /192|格式 /192|SFT PPL|旧 / 新 PPL|旧 90 关键词|rep-4|建议|
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+|A|0|25|0|4.320|15.807 / 19.556|60|0.1059|reference|
+|B|0|24|0|4.306|15.849 / 19.541|60|0.1277|retain A|
+|C|0|48|0|4.198|15.291 / 18.849|57|0.1061|retain A|
+
+差值为题数，括号内为按 32 组重采样的 95% 区间。
+
+|配对|严格|内容|
+|---|---:|---:|
+|B−A|+0 (0.0, 0.0)|-1 (-9.0, 7.0)|
+|C−B|+0 (0.0, 0.0)|+24 (18.0, 30.0)|
+|C−A|+0 (0.0, 0.0)|+23 (15.0, 31.0)|
+
+[逐项数据](summary.csv) · [A](A.jsonl) · [B](B.jsonl) · [C](C.jsonl)
+
+OK frozen protocol, A raw responses, regenerated summary.csv and comparison.md
+B optimizer states 114 steps {3815} sampler block
+C optimizer states 114 steps {3815} sampler shuffle

@@ -20,9 +20,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
+import os
 import sys
+import tempfile
 import time
 import traceback
 from dataclasses import asdict
@@ -30,7 +33,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 from tokenizers import Tokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -46,18 +48,83 @@ PROMPTS = [
 ]
 
 
+def atomic_save(state, dest: Path):
+    """Replace only after serialization succeeds, on the same filesystem."""
+    with tempfile.NamedTemporaryFile(dir=dest.parent, prefix=dest.name+".", delete=False) as f:
+        tmp = Path(f.name)
+    try:
+        torch.save(state, tmp)
+        os.replace(tmp, dest)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def sha256(path: Path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
 class SFTPairedData:
     """配对读取：tokens 与 labels 同一偏移（labels 已含 -100 mask）。"""
 
-    def __init__(self, data_dir: Path, block_size: int, seed: int):
+    def __init__(self, data_dir: Path, block_size: int, seed: int, sampler: str = "offset"):
         self.x = np.memmap(data_dir / "train.bin", dtype=np.uint16, mode="r")
         self.y = np.memmap(data_dir / "train.labels.bin", dtype=np.int16, mode="r")
-        assert len(self.x) == len(self.y), "tokens/labels 长度不一致"
+        if len(self.x) != len(self.y) or block_size <= 0 or len(self.x) % block_size:
+            raise ValueError("tokens/labels must contain the same number of whole blocks")
+        if sampler not in ("offset", "block", "shuffle"):
+            raise ValueError(f"unknown sampler {sampler}")
         self.block = block_size
+        self.n_blocks = len(self.x) // block_size
+        self.sampler = sampler
         self.rng = np.random.default_rng(seed)
+        self.order = np.empty(0, dtype=np.int64)
+        self.cursor = 0
+        self.draws = 0
+
+    def offsets(self, bs: int):
+        if bs < 1:
+            raise ValueError("batch size must be positive")
+        if self.sampler == "offset":
+            # Keep the exact v2e upper bound and sequence for historical replay.
+            offs = self.rng.integers(0, len(self.x) - self.block - 1, size=bs)
+        elif self.sampler == "block":
+            offs = self.rng.integers(0, self.n_blocks, size=bs) * self.block
+        else:
+            offs = np.empty(bs, dtype=np.int64)
+            written = 0
+            while written < bs:
+                if self.cursor == len(self.order):
+                    self.order = self.rng.permutation(self.n_blocks)
+                    self.cursor = 0
+                take = min(self.n_blocks - self.cursor, bs - written)
+                offs[written:written+take] = self.order[self.cursor:self.cursor+take] * self.block
+                self.cursor += take
+                written += take
+        self.draws += bs
+        return offs
+
+    def state_dict(self):
+        return dict(sampler=self.sampler, blocks=self.n_blocks, block_size=self.block,
+                    rng=self.rng.bit_generator.state, order=torch.from_numpy(self.order.copy()),
+                    cursor=self.cursor, draws=self.draws)
+
+    def load_state_dict(self, state):
+        if (state["sampler"], state["blocks"], state["block_size"]) != (
+                self.sampler, self.n_blocks, self.block):
+            raise ValueError("sampler or block geometry mismatch")
+        order = state["order"].cpu().numpy()
+        draws, cursor = state["draws"], state["cursor"]
+        shuffled = self.sampler == "shuffle" and draws > 0
+        if (draws < 0 or cursor != ((draws-1) % self.n_blocks+1 if shuffled else 0)
+                or order.dtype != np.int64 or order.ndim != 1
+                or not np.array_equal(np.sort(order), np.arange(self.n_blocks if shuffled else 0))):
+            raise ValueError("invalid sampler cursor or permutation")
+        self.order, self.draws, self.cursor = order.copy(), draws, cursor
+        self.rng.bit_generator.state = state["rng"]
 
     def batch(self, bs: int, device: str):
-        offs = self.rng.integers(0, len(self.x) - self.block - 1, size=bs)
+        offs = self.offsets(bs)
         xs = np.stack([self.x[o:o + self.block].astype(np.int64) for o in offs])
         ys = np.stack([self.y[o:o + self.block].astype(np.int64) for o in offs])
         return (torch.from_numpy(xs).to(device), torch.from_numpy(ys).to(device))
@@ -112,6 +179,8 @@ def main() -> None:
     ap.add_argument("--run-name", default="sft")
     ap.add_argument("--init-from", default="out/main140m/last.pt", help="底座 checkpoint | none")
     ap.add_argument("--data-dir", default="data/sft-mix")
+    ap.add_argument("--sampler", choices=("offset", "block", "shuffle"), default="offset",
+                    help="legacy random token offsets | random whole blocks | shuffled block epochs")
     ap.add_argument("--out-dir", default="")
     ap.add_argument("--log-dir", default="logs")
     ap.add_argument("--tokenizer", default="data/tokenizer-32k/tokenizer.json")
@@ -143,7 +212,7 @@ def main() -> None:
     ap.add_argument("--sample-every", type=int, default=500)
     ap.add_argument("--sample-tokens", type=int, default=100)
     ap.add_argument("--ckpt-every", type=int, default=250)
-    ap.add_argument("--resume", default="")
+    ap.add_argument("--resume", default="", help="auto or resumable last.pt (LoRA inference uses merged.pt)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--notes", default="")
     args = ap.parse_args()
@@ -179,7 +248,15 @@ def main() -> None:
     try:
         data_meta = json.loads((Path(args.data_dir) / "meta.json").read_text(encoding="utf-8"))
         block_size = data_meta["block_size"]
-        data = SFTPairedData(Path(args.data_dir), block_size, args.seed)
+        data = SFTPairedData(Path(args.data_dir), block_size, args.seed, args.sampler)
+        tokens_per_step = args.batch_size * block_size * args.grad_accum
+        total_steps = args.max_steps if args.max_steps > 0 else math.ceil(args.target_tokens / tokens_per_step)
+        recipe = {k: getattr(args, k) for k in (
+            "seed", "sampler", "batch_size", "grad_accum", "base_lr", "min_lr_frac",
+            "warmup", "weight_decay", "grad_clip", "sample_every", "sample_tokens", "device")}
+        recipe.update(total_steps=total_steps, tokenizer_sha=sha256(Path(args.tokenizer)),
+                      data_sha={name: sha256(Path(args.data_dir) / name) for name in
+                                ("train.bin", "train.labels.bin", "val.bin", "val.labels.bin")})
         val = FixedSFTVal(Path(args.data_dir), block_size, args.eval_iters, args.eval_batch_size,
                           args.seed ^ 0x9E3779B9)
         tok = Tokenizer.from_file(args.tokenizer)
@@ -196,7 +273,7 @@ def main() -> None:
         else:
             ckpt_path = Path(args.init_from)
             assert ckpt_path.exists(), f"底座 checkpoint 不存在：{ckpt_path}"
-            ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
+            ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
             saved = ckpt["config"]
             cfg = GPTConfig(**{k: saved[k] for k in
                                ("vocab_size", "n_embd", "n_layer", "n_head", "block_size",
@@ -206,6 +283,7 @@ def main() -> None:
             model = GPT(cfg).to(device)
             model.load_state_dict(ckpt["model"])
             log(f"[init] 底座 {ckpt_path}（step={ckpt.get('step')}）→ SFT 重新开优化器")
+            del ckpt
 
         lora_info = None
         if args.lora_rank > 0:
@@ -217,20 +295,29 @@ def main() -> None:
             log(f"[lora] trainable {lora_info['trainable']:,} / {lora_info['total']:,} "
                 f"= {lora_info['ratio']:.2%}")
 
+        optimizer = make_optimizer(model, args.base_lr, args.weight_decay)
         if args.resume:
             rp = out_dir / "last.pt" if args.resume == "auto" else Path(args.resume)
-            rck = torch.load(rp, map_location=device, weights_only=False)
+            rck = torch.load(rp, map_location="cpu", weights_only=True)
+            if "sampler_state" not in rck:
+                raise ValueError("no sampler state for exact resume, use --init-from for exported weights")
+            if (rck["recipe"] != recipe or rck["config"] != asdict(cfg)
+                    or rck["lora"] != lora_info):
+                raise ValueError("resume recipe mismatch (data, model, sampler or schedule)")
+            data.load_state_dict(rck["sampler_state"])
             model.load_state_dict(rck["model"])
             start_step = rck["step"]
-            tokens_seen = rck.get("tokens_seen", 0)
-            log(f"[resume] {rp} → step={start_step} tokens_seen={tokens_seen:,}")
-
-        optimizer = make_optimizer(model, args.base_lr, args.weight_decay)
-        if args.resume and "optimizer" in rck:
+            tokens_seen = rck["tokens_seen"]
+            if not (0 <= start_step <= total_steps and
+                    start_step * tokens_per_step == tokens_seen == data.draws * block_size):
+                raise ValueError("checkpoint step, tokens and sampler disagree")
             optimizer.load_state_dict(rck["optimizer"])
-
-        tokens_per_step = args.batch_size * block_size * args.grad_accum
-        total_steps = args.max_steps if args.max_steps > 0 else math.ceil(args.target_tokens / tokens_per_step)
+            torch.set_rng_state(rck["torch_rng"])
+            if device == "cuda":
+                torch.cuda.set_rng_state(rck["cuda_rng"])
+            del rck
+            log(f"[resume] {rp} → step={start_step} tokens_seen={tokens_seen:,}")
+        log(f"[sampler] {args.sampler} seed={args.seed} blocks={data.n_blocks} draws={data.draws}")
 
         csv_f = csv_path.open("a", newline="")
         csv_w = csv.writer(csv_f)
@@ -256,6 +343,8 @@ def main() -> None:
             nonlocal overhead_s, peak_gb
             te = time.time()
             v = estimate_loss(model, val, device, args.eval_iters)
+            if not math.isfinite(v):
+                raise FloatingPointError(f"non-finite validation loss at {step}")
             if device == "cuda":
                 peak_gb = max(peak_gb, torch.cuda.max_memory_allocated() / 2**30)
             log(f"step {step:6d} | [val] loss {v:.4f} | peak {peak_gb:.2f} GB | {fmt_dur(time.time() - t0)}")
@@ -277,7 +366,10 @@ def main() -> None:
         def do_ckpt(step: int):
             nonlocal overhead_s
             tc = time.time()
-            torch.save({"step": step, "config": asdict(cfg), "tokens_seen": tokens_seen,
+            atomic_save({"step": step, "config": asdict(cfg), "tokens_seen": tokens_seen,
+                        "recipe": recipe, "sampler_state": data.state_dict(),
+                        "torch_rng": torch.get_rng_state(),
+                        "cuda_rng": torch.cuda.get_rng_state() if device == "cuda" else None,
                         "model": model.state_dict(), "optimizer": optimizer.state_dict(),
                         "data": {"dir": args.data_dir, "meta": data_meta},
                         "init_from": args.init_from, "lora": lora_info}, out_dir / "last.pt")
@@ -298,15 +390,18 @@ def main() -> None:
                 x, y = data.batch(args.batch_size, device)
                 with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(device == "cuda")):
                     _, loss = model(x, y, ignore_index=-100)
+                scalar = loss.item()
+                if not math.isfinite(scalar):
+                    raise FloatingPointError(f"non-finite training loss at {step}")
                 (loss / args.grad_accum).backward()
                 tokens_seen += x.numel()
-                running_loss += loss.item()
+                running_loss += scalar
                 n_loss += 1
                 if step == start_step and n_loss == 1:
                     sup = float((y != -100).float().mean())
                     log(f"[anchor] micro-step 1 loss {loss.item():.4f} | 监督占比 {sup:.2%} "
                         f"| 随机基线 ln(V)={math.log(cfg.vocab_size):.4f}")
-            torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip, error_if_nonfinite=True)
             optimizer.step()
 
             done = step + 1
@@ -338,13 +433,13 @@ def main() -> None:
         do_ckpt(final_step)
         if lora_info:
             ap_path = out_dir / "adapter.pt"
-            torch.save({"lora": adapter_state_dict(model), "info": lora_info}, ap_path)
+            atomic_save({"lora": adapter_state_dict(model), "info": lora_info}, ap_path)
             log(f"[lora] adapter → {ap_path}")
             n_merged = merge_lora(model)
-            torch.save({"step": final_step, "config": asdict(cfg), "tokens_seen": tokens_seen,
+            atomic_save({"step": final_step, "config": asdict(cfg), "tokens_seen": tokens_seen,
                         "model": model.state_dict(), "init_from": args.init_from,
-                        "lora": lora_info, "lora_merged": True}, out_dir / "last.pt")
-            log(f"[lora] merged {n_merged} layers → {out_dir / 'last.pt'}（eval/deploy 用）")
+                        "lora": lora_info, "lora_merged": True}, out_dir / "merged.pt")
+            log(f"[lora] merged {n_merged} layers → {out_dir / 'merged.pt'}（eval/deploy 用）")
         elapsed = time.time() - t0
         train_tps = (tokens_seen - start_step * tokens_per_step) / max(elapsed - overhead_s, 1e-9)
         log(f"[final] step {final_step}/{total_steps} | val {v:.4f} | 用时 {fmt_dur(elapsed)} "

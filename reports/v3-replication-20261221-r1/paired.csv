@@ -1,0 +1,10 @@
+seed,metric,delta,low,high
+42,pair_success,48,22.0,74.0
+42,strict,213,161.0,269.0
+42,unchanged,55,27.0,82.0
+43,pair_success,45,18.0,73.0
+43,strict,192,133.97500000000002,255.0
+43,unchanged,50,21.0,79.0
+44,pair_success,51,24.0,78.0
+44,strict,214,153.0,275.02499999999964
+44,unchanged,56,27.0,83.0

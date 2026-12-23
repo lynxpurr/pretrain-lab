@@ -1,0 +1,100 @@
+tests/test_demo.py
+OK demo: host selection, preflight, model override, health and chat
+tests/test_eval_schema.py
+OK data/eval/tests.json: 18 questions, 13 tags
+OK data/eval/tests-holdout.json: 30 questions, 13 tags
+OK data/eval/tests-holdout-v3.json: 90 questions, 13 tags
+OK capability blocks: {'math': 14, 'translate': 14, 'calibration': 6}
+OK ids: unique within each set; dev disjoint from holdout v3; holdout v2 ⊆ v3 (30 ⊆ 90)
+tests/test_identity.py
+OK identity-v1: historical keyword scores preserved, both suites validated
+OK identity-v1: 45 archived decisions reproduced
+tests/test_leak_checker.py
+OK positive control: known short-prompt collision caught (EXIT 1)
+OK negative control: holdout v3 vs clean fixture = 0 hits (EXIT 0)
+OK source and extras: both directions, short prompts, empty text, role filtering
+OK negative control: holdout v3 vs real extras = 0 hits (EXIT 0)
+tests/test_release.py
+OK v1.1.0 inventory, invalid pins, mock downloads and corrupt Q8 rejection
+tests/test_reproduce_eval.py
+OK CPU eval: download-only dev + holdout, required PPL error, local validation and tokenizer
+tests/test_sft_training.py
+OK continuous == resumed offset 0
+OK continuous == resumed block 0
+OK continuous == resumed shuffle 0
+OK continuous == resumed shuffle 2
+OK data fingerprints, schedule and sampler guards
+tests/test_short_replicate.py
+OK paired gains, controls, swapped values vs order, case and sampler integrity
+tests/test_short_study.py
+echo {'n': 64, 'pairs': 16, 'pair_success': 0, 'strict': 0, 'opening': 12, 'shape': 0, 'ended': 64, 'overwritten': 0, 'copy': 0, 'lookup': 0, 'changed': 0, 'unchanged': 0}
+last_number {'n': 64, 'pairs': 16, 'pair_success': 0, 'strict': 22, 'opening': 40, 'shape': 40, 'ended': 64, 'overwritten': 10, 'copy': 10, 'lookup': 2, 'changed': 10, 'unchanged': 0}
+oracle {'n': 64, 'pairs': 16, 'pair_success': 16, 'strict': 64, 'opening': 64, 'shape': 64, 'ended': 64, 'overwritten': 0, 'copy': 16, 'lookup': 16, 'changed': 16, 'unchanged': 16}
+echo {'n': 384, 'pairs': 96, 'pair_success': 0, 'strict': 0, 'opening': 96, 'shape': 0, 'ended': 384, 'overwritten': 0, 'copy': 0, 'lookup': 0, 'changed': 0, 'unchanged': 0}
+last_number {'n': 384, 'pairs': 96, 'pair_success': 0, 'strict': 104, 'opening': 192, 'shape': 192, 'ended': 384, 'overwritten': 48, 'copy': 48, 'lookup': 8, 'changed': 48, 'unchanged': 0}
+oracle {'n': 384, 'pairs': 96, 'pair_success': 96, 'strict': 384, 'opening': 384, 'shape': 384, 'ended': 384, 'overwritten': 0, 'copy': 96, 'lookup': 96, 'changed': 96, 'unchanged': 96}
+echo {'n': 128, 'pairs': 32, 'pair_success': 0, 'strict': 0, 'opening': 0, 'shape': 0, 'ended': 128, 'overwritten': 0, 'copy': 0, 'lookup': 0, 'changed': 0, 'unchanged': 0}
+last_number {'n': 128, 'pairs': 32, 'pair_success': 0, 'strict': 64, 'opening': 128, 'shape': 128, 'ended': 128, 'overwritten': 32, 'copy': 32, 'lookup': 0, 'changed': 32, 'unchanged': 0}
+oracle {'n': 128, 'pairs': 32, 'pair_success': 32, 'strict': 128, 'opening': 128, 'shape': 128, 'ended': 128, 'overwritten': 0, 'copy': 32, 'lookup': 32, 'changed': 32, 'unchanged': 32}
+Positive overlap controls passed
+OK pilot, dev, graded, paired controls, leading zero, conflict, JSON, overlap and bad labels
+tests/test_v3_eval.py
+# ZhenLM v3 采样筛选结果
+
+单种子诊断。复验候选仍需多种子、独立盲测和人工判读。现役保持 A。
+
+|组|严格 /192|内容 /192|格式 /192|SFT PPL|旧 / 新 PPL|旧 90 关键词|rep-4|建议|
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+|A|0|0|0|4.000|16.000 / 20.000|0|0.1000|reference|
+|B|192|192|192|4.000|16.000 / 20.000|0|0.1000|retest|
+|C|0|0|0|4.000|16.000 / 20.000|0|0.1000|retain A|
+
+差值为题数，括号内为按 32 组重采样的 95% 区间。
+
+|配对|严格|内容|
+|---|---:|---:|
+|B−A|+192 (192.0, 192.0)|+192 (192.0, 192.0)|
+|C−B|-192 (-192.0, -192.0)|-192 (-192.0, -192.0)|
+|C−A|+0 (0.0, 0.0)|+0 (0.0, 0.0)|
+
+[逐项数据](summary.csv) · [A](A.jsonl) · [B](B.jsonl) · [C](C.jsonl)
+
+OK v3 scoring, echo rejection, JSON, truncation and paired comparison (fixtures only)
+tests/check_links.py
+OK README.md
+OK README.zh.md
+OK MODEL_CARD.md
+OK MODEL_CARD.en.md
+OK CHANGELOG.md
+OK REPORT.md
+OK docs/quickstart.md
+OK docs/reproduction.md
+OK docs/evaluation.md
+OK docs/architecture.md
+OK docs/faq.md
+OK docs/release-notes-v1.0.0.md
+OK docs/release-notes-v1.1.0.md
+
+OK 13 documents, 0 broken local links
+[verify] OK release inventory (9 entries)
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-Q8_0.gguf
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-f16.gguf
+[verify] OK out/hf-sft-v2e/config.json
+[verify] OK out/hf-sft-v2e/last.pt
+[verify] OK out/hf-sft-v2e/model.safetensors
+[verify] OK out/hf-release-v2e-30b/model.safetensors
+[verify] OK out/hf-release-v2e-30b/last.pt
+[verify] OK out/hf-release-v2e-30b/config.json
+[verify] OK out/hf-release-v2e-30b/generation_config.json
+[verify] OK out/hf-release-v2e-30b/special_tokens_map.json
+[verify] OK out/hf-release-v2e-30b/tokenizer.json
+[verify] OK out/hf-release-v2e-30b/tokenizer_config.json
+[verify] OK out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-f16.gguf
+[verify] OK out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf
+[verify] OK ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf file_type=7, tensors=147
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-30b-f16.gguf
+[verify] OK ZhenLM-140M-SFT-v2e-30b-f16.gguf file_type=1, tensors=147
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 15987.90it/s]
+[verify] OK HF params=137847552, sample='杭州是中国历史文化名城，拥有丰富'
+[verify] ZhenLM-140M-SFT-v2e-30b checks passed

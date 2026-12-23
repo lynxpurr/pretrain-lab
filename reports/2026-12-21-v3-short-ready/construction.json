@@ -1,0 +1,63 @@
+{
+  "seed": 2471021,
+  "base": {
+    "total": 189914530,
+    "chat": 127474702,
+    "short": 854276,
+    "ratio": 0.006701533610959137
+  },
+  "new": {
+    "total": 191644356,
+    "chat": 129204528,
+    "short": 2584102,
+    "ratio": 0.020000088541788568
+  },
+  "pool": 119738,
+  "altered": 74871,
+  "attempts": 106349,
+  "removed": 0,
+  "extra_labels": {
+    "lookup": 432401,
+    "changed": 432483,
+    "unchanged": 432568,
+    "copy": 432374
+  },
+  "language": {
+    "zh": 37436,
+    "en": 37435
+  },
+  "stratum": {
+    "zh-general-4": 3803,
+    "zh-general-5": 10401,
+    "zh-math-5": 10642,
+    "zh-math-6": 17199,
+    "other-math-6": 4629,
+    "zh-general-6": 15951,
+    "other-math-5": 2910,
+    "zh-math-4": 2940,
+    "zh-general-2": 162,
+    "zh-general-3": 1287,
+    "other-math-2": 53,
+    "other-math-4": 1158,
+    "other-general-6": 879,
+    "other-general-5": 538,
+    "other-general-4": 204,
+    "other-math-7": 159,
+    "zh-math-7": 557,
+    "zh-math-3": 490,
+    "other-math-3": 212,
+    "zh-math-2": 77,
+    "zh-general-7": 446,
+    "other-general-3": 62,
+    "other-general-2": 23,
+    "other-math-1": 26,
+    "other-general-7": 31,
+    "other-general-1": 28,
+    "zh-general-1": 1,
+    "other-general-0": 2,
+    "zh-math-1": 1
+  },
+  "smoke": false,
+  "short_delta": 1729826,
+  "chat_fraction_delta": 0.013569955237079118
+}

@@ -26,7 +26,13 @@ DOCS = [
     "docs/architecture.md",
     "docs/faq.md",
     "docs/release-notes-v1.0.0.md",
+    "docs/release-notes-v1.1.0.md",
+    "docs/roadmap-2026-12-19.md",
+    "data/PROVENANCE.md",
 ]
+for pattern in ("specs/2026-12-2[123]-*v3*.md", "reports/2026-12-19-review-509dd45/README.md",
+                "reports/2026-12-2[123]*/**/*.md", "reports/v3-*/**/*.md"):
+    DOCS.extend(str(path.relative_to(ROOT)) for path in sorted(ROOT.glob(pattern)))
 
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`[^`]*`")

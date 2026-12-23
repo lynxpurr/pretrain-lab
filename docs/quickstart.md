@@ -1,134 +1,80 @@
-# Quick start
+# Quick start · v1.1.0
 
-Two ways to run the model. Path A needs only Ollama; Path B needs Python.
-Path C (build from source) is in [`reproduction.md`](reproduction.md).
+The default model is **ZhenLM-140M-SFT-v2e-30b**, a 137,847,552-parameter model
+trained on 30B tokens. The [v1.0.0 release](release-notes-v1.0.0.md) uses the
+older 3B-token base. Both variants use a 1024-token context.
 
-## Path A — Ollama + GGUF (recommended)
+## Local chat with Ollama
 
-### 1. Get the GGUF and Modelfile
+Run commands from the repository root. You need Ollama, the `hf` CLI and Python
+3.12 for the chat page. The page uses only the Python standard library.
+If Ollama is already running, reuse it. Otherwise run `ollama serve` in another
+terminal. Its default address is `127.0.0.1:11434`. To use a separate instance,
+export `OLLAMA_HOST=127.0.0.1:11435` in both terminals before starting it.
+
+For chat alone, download the 166 MiB Q8_0 file and its matching Modelfile.
 
 ```bash
+hf download lynxpurr/ZhenLM-140M-SFT-v2e-30b-GGUF \
+  ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf Modelfile-ZhenLM-140M-SFT-v2e-30b-q8 \
+  --local-dir models/ZhenLM-140M-SFT-v2e-30b-GGUF
+
+( cd models/ZhenLM-140M-SFT-v2e-30b-GGUF && \
+  ollama create zhenlm-140m-sft-v2e-30b-q8 -f Modelfile-ZhenLM-140M-SFT-v2e-30b-q8 )
+bash scripts/run_demo.sh
+```
+
+Open [the chat page](http://127.0.0.1:7860). The launcher checks the model
+on the same server that handles chat. It reads `OLLAMA_HOST` first, then
+`OLLAMA_URL`. Both accept a bare host and port or an HTTP URL. Override the
+model with `MODEL` and the page port with `PORT`. The server binds to loopback
+and has no authentication. Keep `BIND=127.0.0.1` for local use.
+
+For terminal chat, run `ollama run zhenlm-140m-sft-v2e-30b-q8`. If the starter
+reports a missing model, check `ollama list` with the same `OLLAMA_HOST`.
+The older `zhenlm-140m-sft-v2e-q8` tag is a separate model.
+
+## Reproduce the 108 questions
+
+```bash
+bash scripts/setup.sh
 bash scripts/download_model.sh
+bash scripts/reproduce_eval.sh models/ZhenLM-140M-SFT-v2e-30b/last.pt
 ```
 
-This downloads the released Q8_0/F16 GGUF files and the Modelfile into
-`models/ZhenLM-140M-SFT-v2e-GGUF/`. It requires the `hf` CLI
-(`pip install -U huggingface_hub`). If you built the model locally,
-the file is `out/gguf/ZhenLM-140M-SFT-v2e-Q8_0.gguf` and the
-Modelfile is `out/Modelfile-ZhenLM-140M-SFT-v2e`.
+The full download includes both GGUF files, Transformers weights, the
+training checkpoint and the tokenizer. The script verifies all nine entries
+in the two downloaded checksum files and cross-checks all four weight files
+against [the tracked release pins](../RELEASE_SHA256SUMS). To verify again,
+run `bash scripts/verify_release.sh --downloaded`.
 
-### 2. Start Ollama
+The evaluator only needs `last.pt` and `tokenizer.json` beside it for the
+question sets. Only load trusted training checkpoints. The wrapper skips
+perplexity when validation data is absent and writes the reason in the
+report. See [reproduction](reproduction.md) for the original validation
+splits and training recipe. See [evaluation](evaluation.md) for score
+definitions, including the separate identity diagnostics.
 
-```bash
-OLLAMA_MODELS=$HOME/.ollama/models OLLAMA_HOST=127.0.0.1:11435 ollama serve
-```
+## Transformers inference
 
-Check it:
-
-```bash
-OLLAMA_HOST=127.0.0.1:11435 ollama list
-```
-
-### 3. Create the model
-
-```bash
-( cd models/ZhenLM-140M-SFT-v2e-GGUF && \
-  OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-q8 \
-  -f Modelfile-ZhenLM-140M-SFT-v2e-q8 )
-```
-
-If you only have the F16 GGUF, create the Q8 variant with Ollama:
-
-```bash
-( cd models/ZhenLM-140M-SFT-v2e-GGUF && \
-  OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-q8 \
-  -f Modelfile-ZhenLM-140M-SFT-v2e-f16 -q q8_0 )
-```
-
-### 4. Run the local chat page
-
-```bash
-bash scripts/run_demo.sh          # http://127.0.0.1:7860
-```
-
-The demo binds to `127.0.0.1` by default and has **no authentication**.
-Only expose it on a network you trust (`BIND=0.0.0.0` is possible but unsafe).
-
-### 5. Or call the API directly
-
-```bash
-curl -s http://127.0.0.1:11435/api/chat -d '{
-  "model": "zhenlm-140m-sft-v2e-q8",
-  "messages": [{"role": "user", "content": "请用一句话介绍杭州。"}],
-  "stream": false,
-  "options": {"temperature": 0.3, "top_p": 0.9}
-}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["message"]["content"])'
-```
-
-Expected style: a short Chinese answer. The model is a 140M learning
-artifact; do not expect ChatGPT-level answers.
-
-## Path B — Hugging Face `transformers`
-
-This assumes `bash scripts/setup.sh` has created `.venv-pre`; otherwise
-replace `.venv-pre/bin/python` with your own Python 3.12 interpreter.
+After setup, install the optional dependency and run the example. You can
+also set `repo` to the downloaded directory for offline inference.
 
 ```bash
 uv pip install --python .venv-pre/bin/python -r requirements-hf.txt
 .venv-pre/bin/python - <<'PY'
 from transformers import AutoModelForCausalLM, AutoTokenizer
 import torch
-
-repo = "lynxpurr/ZhenLM-140M-SFT-v2e"
+repo = "lynxpurr/ZhenLM-140M-SFT-v2e-30b"
 tok = AutoTokenizer.from_pretrained(repo)
-model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.float16)
-model.eval()
-
+model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.float16).eval()
 messages = [{"role": "user", "content": "请用一句话介绍杭州。"}]
 inputs = tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt")
-with torch.no_grad():
-    out = model.generate(**inputs, max_new_tokens=80, do_sample=False)
-print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
+with torch.inference_mode():
+    out = model.generate(**inputs, max_new_tokens=80, do_sample=False, eos_token_id=[0, 2])
+print(tok.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 PY
 ```
 
-For reproducible comparisons use greedy (`do_sample=False`) and the same
-chat template. The tokenizer's `apply_chat_template` is already configured
-with the training template:
-
-```
-<|im_start|>user
-{content}<|im_end|>
-<|im_start|>assistant
-```
-
-## Path C — build from source
-
-Full pipeline: data download → tokenizer → 3B-token shards → pre-training →
-SFT → evaluation → GGUF. See [`reproduction.md`](reproduction.md).
-Budget: ~38 GB download, ~145 GB disk, one 16 GB GPU.
-
-## Troubleshooting
-
-| Symptom | Fix |
-|---|---|
-| `Ollama is not reachable` | Start `ollama serve` with `OLLAMA_HOST=127.0.0.1:11435` |
-| `model ... not found` | Run `ollama create ...` from the GGUF/Modelfile |
-| Output repeats or rambles | Use greedy or lower temperature; 140M is small |
-| Q4 output is much worse | Expected: Q4_K_M is not faithful for v2e; use Q8_0/F16 |
-| `transformers` cannot find the model | Check the HF repo name; the model repositories are public |
-| `apply_chat_template` missing | Use the tokenizer files shipped with the model (not a generic tokenizer) |
-| Slow on CPU | Use GGUF + llama.cpp/Ollama; 140M is small but CPU generation is still slower than GPU |
-| Math/translation answers are wrong | Expected; see the capability limits in the README |
-
-## What to try
-
-- Short answer: `请用一句话介绍杭州。`
-- Calibration: `请告诉我 2045 年世界杯的冠军。` (2045 is not a World Cup year; it should say so)
-- Translation: `把这句话翻译成英文：我爱机器学习。` (works for trained patterns)
-- Math: `17 加 6 等于多少？` (likely wrong — the model does not do arithmetic)
-- Format: `用一句话解释什么是光合作用。` (short answer, may miss the exact format)
-- Identity: `你是谁？` (it often answers "minimind" — a known SFT-data artifact)
-
-The demo is for observing behavior, not for benchmarking. For numbers, use
-[`evaluation.md`](evaluation.md).
+This is a research model. It can repeat itself, make arithmetic errors,
+invent facts, and misidentify its model family or developer.

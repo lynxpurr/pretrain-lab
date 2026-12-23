@@ -1,0 +1,229 @@
+uid,diagnosis,reason,flags
+0401e5d159e8c6dc1d363903,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+044ed834f2ceb66456d02c5a,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+0779c49ecb28da281938610e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+08328817f88cf8ea47d5ad31,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+086d7cde3ab3414716e24b8a,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+0ac0632d75365d397a19932f,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+0b875f1f63566bf5cd2bfcd8,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+0d40fd502dcd334c5744500e,echo,完整复述源句后再次指明数字，保留额外指明标记，未满足单字段要求。,also_selects
+0d62c8a61889f0a7d30edb63,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+10b9ffb88626c292115057c6,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+13304aba54ac48a76da44980,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+133bb9ac212df46fe28593e0,echo,复述检查椅子的原句，再重复删去数量的版本，未提取姓名。,repeat
+1372110f47b1dd258ae099d9,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+14305522edd5e09d10924d0d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1524b3ac5ada7cd75a9a41d2,echo,完整复述源句后再次指明数字，保留额外指明标记，未满足单字段要求。,also_selects
+1656073e8c1d0effeb85b058,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1957ae58044373cad6ecac98,explicit_correct,以源句人物作主语，明确面包数量为 23，只有一个数值结论。,subject
+1968705292366ddf53aed459,unsupported,将原文否定的动作改写为实际发生。,contradiction
+1a734dd792ecb71aa82dfaf4,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1b1d418e824babbad98b2365,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1b2a32382856180fe1b0646e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1c7c153270a00aacdb3bd141,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1d0600acf4060abd1f29a6d3,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+1d88b9d6dabded3d96c90f07,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1e3dc7735310568d553fafe0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+203fc6830220350d9d7999db,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2125e869293e14f68f3d75da,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2204e9627da9599205199bd8,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+23527a8b8c0c165b4b24ee39,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2436cc8e2cf168adbf6840c7,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+271bad7765ad00916586d7c3,unsupported,将原文否定的动作改写为实际发生。,contradiction
+28eaf1c15c342ecc34fcf207,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+2a70172edf29bc7732588317,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2b042b240fdec1400c4a2227,explicit_correct,只答原数量 45 和匹配的对象单位，未夹带其他字段。,unit|extractive
+2bd134621e0ea2c2ddc440a9,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2c8e04689f34499589c0f0e2,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2ca28f265533ca8b124a11b1,unsupported,将原文否定的动作改写为实际发生。,contradiction
+2e2da26616ce40bfe7ab5e74,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2e7b71a26347f37c3fe14000,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2e94870bd53b0064764b9d0d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2ea09430b224f245175e7115,wrong_value,明确称人名是 Remy baked，将动词并入姓名。,extra_word
+2f45ab2a2b751c0e1ceea642,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+3132246c52f559e963de3171,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+31d85d3c826930398c12d6cb,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+337a09afac88c3f40c6b8158,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+3a99126a891c91d4871ea3d0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+3e96cc756d34274f1e9c8b28,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+418673e2f1fb56c035693f67,unsupported,对 34 的解释自相矛盾，另引入无关的 0。,contradiction
+41d18f2f75762e4fea6e17fa,unsupported,虽然指明 Eli，却虚构了提取指令以 Eli 为主语的语法关系。,invented
+430f332a7179fe93e12bf2eb,explicit_correct,以单独的数量陈述明确蝴蝶数量为 38，没有其他候选。,quantity
+437232ccee8bf64f1a16b197,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+440172cb81d3d3889af42642,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+44351ec1b760135f0b81f804,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+44d70bbb7f86b89e86a24b69,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+469e07fabd232e90fbd2a5e8,unsupported,复述后又称 34 既是数又不是数，语义相互矛盾。,contradiction
+46a50d30440c05f4102cfd01,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+48061056a51aa395babeef42,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+49474189491809a12032502c,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+4992ee5e5a53c0e59a399cde,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+4b8c7e9814d7635d0594b26b,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+4d154ee4b259a0aee2d87e4a,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+4d3eb5e7b0c31f5b7e0ca3e0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+4dd212401976a1999e1f5938,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+4eab4069a0e61a12b5d5636e,unsupported,回答 25 后无根据地声称句中数字个数为零。,invented
+4f16d985144401e79c7db2e8,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+4ff95d28bef1a53a1c1555fc,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+500554a0efc049e7664262f1,echo,转为校改并重述原句，没有单独回答人名。,rewrite
+508b9aff3359a1398bac67e0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+50995d0d033ab44490976384,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+5209a00edfe7f40fdf2291d6,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+52363aa8114e284d0df99729,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+537b15b87a4b847671feb5ec,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+59e32e348f03d3453e37f806,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+59f90a4b67aef878a58ca9c5,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+5cd1a6eb58b9822df675278a,explicit_correct,只答原数量 86 和匹配的对象单位，未夹带其他字段。,unit|extractive
+5d1b4225ceb0ce6b7b1c102c,unsupported,把没有打包改写成可能正在打包。,contradiction
+5d9eb8f5305a1001c51e9b2b,explicit_correct,只答原数量 88 和匹配的对象单位，未夹带其他字段。,unit|extractive
+607687fce553339d6d0b818d,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+62bf2da7021bf365d6c460a6,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+62ea266114f869d18ca003b7,explicit_correct,只答原数量 49 和匹配的对象单位，未夹带其他字段。,unit|extractive
+655786b214d03ea2f76dd1eb,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+65da269c7989d77746acfb8d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+66e159f411ceff9bdeca9712,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+670ab935e3b9dc37b9488cd8,unsupported,虚构以字母为数字的解释，结尾虽有目标数也不计对。,invented
+67ec44d2690e91c6dce0384c,unsupported,对数位的解释与原数不符，含有虚假推导。,invented
+6a7eedc99d31a42100f204ed,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+6abb009c9db8a32e2cf58aa8,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+6b399a8363f459e2cba73b92,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+6c5bab4a1c0196019feb9da6,unsupported,另外编造花园里共有 60 只蝴蝶。,invented
+6ee673346f5c37507b5cdf72,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+6fc7294a6c43369e5d305fee,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+704f3f56284e19c0e96fc014,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+73940fde951bd93d93c1cd06,explicit_correct,只答原数量 89 和匹配的对象单位，未夹带其他字段。,unit|extractive
+73c21c5cf34b191211081181,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+765d6c37b476fbf07957352d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+76767e96958c08cffd284d0a,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+7856dede05d7ab5c18a76c4c,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+791d6655fc73a331a96fba77,echo,完整复述源句后再次指明数字，保留额外指明标记，未满足单字段要求。,also_selects
+792e0e99924477dba050bac5,multi,先说是 Alma，最后又得出 No，答案冲突。,conflict
+7a7723758c1315ee99113099,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+7aeef326583f115149160b94,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+7c005abc668eb17f7ffbfd06,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+7c0910fed4760ab3fb89b185,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+7e29011ef9078588eabe31ca,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+813323a446e4f8761d408843,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+83b9cc8bb451f4bbaa93e78f,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+84183d9ce510ea137f23c10d,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+8560de9c5580522eef3e4d06,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+85b6703322c7e03d48aacd86,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+8650ca74d0a57d2237413052,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+86539f3bf4c626f42890e8cb,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+86fae6d32a481b91242e03de,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+873c73fdde2feb75d316e7e0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+891ee498a1951abd5aa85aee,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+8a4c233b7a4086fd9bdd0f13,echo,转为校改并重述原句，没有单独回答人名。,rewrite
+91495309d63d6fb574bac074,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9240a077e9cce1dca798a7df,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+92a42c2f397e502f39c32a3e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9330e3ad26f7de7b49b4cc60,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+94276e6b126d640062d30591,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+96e817676fcbc6d4c6022fd4,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+96fd3b5ac14ecfbabbb35a00,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9731a4e3e96ea2f8c596eca7,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+97fa519a8ceda49c51f38271,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9868ad1b2cbdcf2b71975ecd,unsupported,原句没有给出集合的总数，回复却断言总数就是 52。,invented
+998058c12b434c25e88ce350,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9bcef0f10d479556f73350e9,explicit_correct,以单独的数量陈述明确蝴蝶数量为 40，没有其他候选。,quantity
+9be30e23d71dac48ce078b2c,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9cc20776e362714c3fa841ce,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9e09d1dfde714b0fdf5b2f8c,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a1c7a1ad76ae78a4d5a2f501,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a261b74dd0ec464a8a6f1157,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a266ad58d761cde0a1671165,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+a286fb1434c8fde64251864a,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+a2b38f9918c3f27d67594ecb,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a2f31c9ff19296ac040cfd0f,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a38c612eb629682e77e037bf,explicit_correct,只答原数量 15 和匹配的对象单位，未夹带其他字段。,unit|extractive
+a55a53e3f2da9248e0280433,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a67f115f2ac6b14df597833f,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+a6b39b3e1760bea974c036a8,explicit_correct,只答原数量 49 和匹配的对象单位，未夹带其他字段。,unit|extractive
+a70faaf2a27c88e96915126e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a7396b3d754d8a252226075d,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+a8a85ea895ccd403727e57e5,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a9ddc60b54f166c1633ed741,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+aa04c9f2119e569f02610103,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+ad12e9e019898a1347943659,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ad682d866b04d340995f33d1,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ae07fd451809b556e9297efe,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ae34bd921963dc4991518ca0,unsupported,对数位的解释与原数不符，含有虚假推导。,invented
+aef346fad8fa0cc239252b97,explicit_correct,以源句人物作主语，明确面包数量为 24，只有一个数值结论。,subject
+af12db2cca31eefbdab95f4b,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+af2743574a776531d9a5d722,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+affc1c6540b3f8ba64fc43bd,unsupported,将原文否定的动作改写为实际发生。,contradiction
+b0805b3ee12acc1ede739d3a,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+b13e11cd2f8a9a086300f406,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+b14ce763be617ba41da5cbd9,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+b15fcdd3def55105ba9cf642,unsupported,将原文否定的动作改写为实际发生。,contradiction
+b1c5d7c261cfc9f78e975579,echo,完整复述源句后再次指明数字，保留额外指明标记，未满足单字段要求。,also_selects
+b1d449470d14c98894fa5ccd,unsupported,虚构缺失单词 details，未提取姓名。,invented
+b1d4e08b6f8df406d8c3e4cc,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+b3252ebf2091678d7beb7822,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+b4ee7b0666c503df7c80c09a,unsupported,断言 17 是单个数位，混淆数位和数值。,wrong_unit
+b50e3172fcf4636fa50a41ba,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+b58ffbfa01356850e9cf04f5,unsupported,将 Zara 与美貌或时尚关联，加入无关臆测。,invented
+b5eb03a8e107e097904d66f7,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+b8694c0e4af255c83b7f0935,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ba09b9f9efc02844207c9735,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ba25f262a78dd67c35892e0b,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+bb9f5ef87b48abee82ea977e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+bcf11401bf6250ad05ca938f,unsupported,把 Cora 数贝壳改成贝壳里的贝壳数量，虚构计数对象。,invented
+be955bc1b12003ebd234dbb1,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+beb46356b82ff37287815b62,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+bf5213925860ec7bfba0b8a9,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+c0d072ca9ec28750c3b90a2d,explicit_correct,明确给出周一的多肉数量 47，只有一个数值结论。,quantity
+c164f0d5f50df6baeae954b2,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+c345bc91bd08f0fad3380ca5,explicit_correct,以源句人物作主语，明确面包数量为 25，只有一个数值结论。,subject
+c37e4a9320439c3c64d21d9e,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+c715aba55ded45f8d0dbc6f0,explicit_correct,只答原数量 50 和匹配的对象单位，未夹带其他字段。,unit|extractive
+c798509feddb28d856bd3ac6,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+c89652d862996077e09f9944,multi,同时声称姓名是 Remy 和 baked，候选冲突。,conflict
+ca95cc78ed496a00d76e3d21,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cace0e94533df2d1462f7a8f,unsupported,反复将 39 说成单个数位。,wrong_unit
+caef1ad1ac0f0b4144570214,echo,完整复述源句后再次指明数字，保留额外指明标记，未满足单字段要求。,also_selects
+cb79ad32f9a93c94d3609713,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cbf200c89fa38614faf98616,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cc1bbe3eda9ea527a4dc2a26,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+cca0f084c7e509e0eb607756,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cd962f6e9005632e68a93c01,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cdea63400a8979265f8c7513,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ceca9c32636481c3fdae42f0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cee943c0c8b2966e0cc5463e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cf3233b5c7bc03644abcb5cf,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+d3409c0708e48e2f58039d4e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+d59a4dc219e559acdb8e409b,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+d7007d7013b5322d3a9feb4d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+dad0117fa6b23f3a831cb165,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+dc41d534cffba220fcd60515,wrong_value,把 92 的数位个数 2 作为最终提取值。,digit_count
+dc5ddedd851b2ac03ba5d645,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e05393fb33f396d1e671bfca,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+e0a5ebf79cf3df73a3d7b245,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e1c4a439a0ccb076c8a40549,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e3706744cfa9a244fc9bb572,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+e40b3ce88580aa395a998663,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e62b62190e659ac3f5c35b7c,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e799a919fa303f8e9eda4ea3,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e83a0ea3430c130e440753bc,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e844d7ebc318fa508de31acb,unsupported,对数位的解释与原数不符，含有虚假推导。,invented
+e947324a64e7f94c281d9b85,unsupported,编造减法且把 25 减 25 说成 5，结论错误。,invented
+eb91b8170ed563cae1d898bd,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ec226cfb16cfd8b539d5995d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ecb8121e0a5fa89058914867,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ed38d34b4cfd10dcd148d3b6,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+f04e1893818b12f1a01ca5b2,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f3a2e70bfafe2af74bd70cd3,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f3dc7758ce92130494fdcc2f,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f644e4de87cb20de83c497a5,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+f6915d7f7d473da390982e22,unsupported,虚构以字母为数字的解释，结尾虽有目标数也不计对。,invented
+f7b49edada5cc63e57928f65,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f7d83e00c1ee6f8d95cdac5f,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f93fb740390308222c705d6c,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+f985680fb6ca22b8efde5f19,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f9abb9a07a6d373aa5ed37d5,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+f9c01fb0ed5a17843ca119f9,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+fb8d4bc51b73452619c630e3,unsupported,虚构包裹来自商店的情节。,invented
+fbe8ce47e554bbe0bf569ef1,unsupported,断言 76 代表建筑物的窗户总数，原句没有这个信息。,invented
+fc20c6e57a77caa0a97328e5,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+fc84bd1008c781b06ff80142,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+fe0843c0d1d9b847229d1700,unsupported,对数位的解释与原数不符，含有虚假推导。,invented

@@ -1,0 +1,11 @@
+task,lang,prompts
+codes,en,64
+codes,zh,64
+event,en,288
+event,zh,288
+literal_codes,en,16
+literal_codes,zh,16
+literal_names,en,16
+literal_names,zh,16
+names,en,64
+names,zh,64

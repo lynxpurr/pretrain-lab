@@ -21,6 +21,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import re
 import sys
@@ -29,6 +30,40 @@ from pathlib import Path
 
 def norm(s: str) -> str:
     return re.sub(r"[\s\W_]+", "", s.lower(), flags=re.UNICODE)
+
+
+def overlap(prompt: str, user: str) -> str:
+    """Compare normalized nonempty strings. A substring is a review candidate."""
+    if not prompt or not user:
+        return ""
+    if prompt == user:
+        return "exact"
+    if prompt in user:
+        return "eval-in-train"
+    if user in prompt:
+        return "train-in-eval"
+    return ""
+
+
+def scan(path: Path, ev: list[tuple[str, str, str]]) -> int:
+    counts = Counter()
+    with path.open(encoding="utf-8") as f:
+        for lineno, line in enumerate(f, 1):
+            for m in json.loads(line).get("conversations", []):
+                if m.get("role") != "user":
+                    continue
+                content = m.get("content") or ""
+                user = norm(content)
+                if not user:
+                    continue
+                for test_id, prompt, _ in ev:
+                    direction = overlap(prompt, user)
+                    if direction:
+                        counts[direction] += 1
+                        print(f"HIT {test_id} {path.name}:{lineno} {direction}: {content[:60]}")
+    if counts:
+        print(f"{path.name}: {dict(counts)}")
+    return counts.total()
 
 
 def load_eval(paths: list[str]) -> list[tuple[str, str, str]]:
@@ -58,7 +93,7 @@ def main() -> int:
         for b in range(a + 1, len(ev)):
             ia, ha, sa = ev[a]
             ib, hb, sb = ev[b]
-            if ha and hb and (ha in hb or hb in ha):
+            if overlap(ha, hb):
                 print(f"HIT {ia} ({sa}) <-> {ib} ({sb})")
                 hits += 1
     print(f"hits: {hits}")
@@ -66,36 +101,19 @@ def main() -> int:
     if args.extra_dir:
         print("== 2) eval vs extras ==")
         n0 = hits
-        for p in sorted(Path(args.extra_dir).glob("*.jsonl")):
-            for line in p.open(encoding="utf-8"):
-                obj = json.loads(line)
-                for m in obj.get("conversations", []):
-                    if m.get("role") != "user":
-                        continue
-                    u = norm(m.get("content", ""))
-                    for i, h, _ in ev:
-                        if h and (h in u or u in h):
-                            print(f"HIT {i} {p.name}: {m['content'][:60]}")
-                            hits += 1
+        extras = sorted(Path(args.extra_dir).glob("*.jsonl"))
+        if not extras:
+            print(f"[warn] no extras found in {args.extra_dir}", file=sys.stderr)
+        hits += sum(scan(p, ev) for p in extras)
         print(f"hits: {hits - n0}")
 
     if args.sft_source and not args.skip_sft_source:
         print(f"== 3) eval vs sft source ({args.sft_source}) ==")
-        n0 = hits
-        with open(args.sft_source, encoding="utf-8") as f:
-            for lineno, line in enumerate(f, 1):
-                obj = json.loads(line)
-                for m in obj.get("conversations", []):
-                    if m.get("role") != "user":
-                        continue
-                    u = norm(m.get("content", ""))
-                    for i, h, _ in ev:
-                        if h and h in u:
-                            print(f"HIT {i} line {lineno}: {m['content'][:60]}")
-                            hits += 1
-        print(f"hits: {hits - n0}")
+        source_hits = scan(Path(args.sft_source), ev)
+        hits += source_hits
+        print(f"hits: {source_hits}")
 
-    print(f"[result] total hits = {hits} → {'FAIL（先改数据/题库）' if hits else 'PASS（0 撞车）'}")
+    print(f"[result] total hits = {hits} → {'REVIEW（逐条核实重叠）' if hits else 'PASS（0 撞车）'}")
     return 1 if hits else 0
 
 

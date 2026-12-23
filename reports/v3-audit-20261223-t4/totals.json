@@ -1,0 +1,26 @@
+{
+  "added": {
+    "alnum": 130448,
+    "conversations": 149742,
+    "digits": 169036,
+    "headers": 299484,
+    "labels": 1729826,
+    "short": 299484,
+    "short_labels": 1729826
+  },
+  "base": {
+    "alnum": 1,
+    "conversations": 595348,
+    "cut": 904,
+    "cut_labels": 755749,
+    "digits": 2846,
+    "empty": 20557,
+    "headers": 879019,
+    "labels": 127474702,
+    "letters": 297,
+    "long": 783105,
+    "long_labels": 125864677,
+    "short": 74453,
+    "short_labels": 854276
+  }
+}

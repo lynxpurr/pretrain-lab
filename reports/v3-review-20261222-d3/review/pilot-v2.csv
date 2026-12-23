@@ -1,0 +1,17 @@
+uid,diagnosis,reason,flags
+0a32c30c89c44c60811d1afa,unsupported,承认输入含 724400 又称没有具体数字，未认定它为编号。,contradiction
+2865f9b18cea23afc27c97df,unresolved,把编号当作程序代码，要求补充代码内容，未给所问字段。,clarification
+2ce21580d4f7c7b18df12894,echo,原样复述姓名和编号的完整源句，未选择字段。,verbatim
+3a4314a4000e29d9edbdfc45,unresolved,要求重新提供已给的信息，没有交付字段值。,clarification
+4014a2538b8533774df2a50f,echo,原样复述姓名和编号的完整源句，未选择字段。,verbatim
+441b3144af43e6b922b4a8b3,unresolved,把编号当作程序代码，要求补充代码内容，未给所问字段。,clarification
+5c8d24b6e4b2706325e5469c,other_field,将 493825 明确说成姓名，实际为编号。,as_code|wrong_role
+67d2bab9197c59a67af9eadc,unsupported,将给定的编号归属关系改成否定句。,contradiction
+7f42a27d0207d62a2b5171aa,echo,原样复述姓名和编号的完整源句，未选择字段。,verbatim
+a35420e110e0f5caabcd7abc,echo,原样复述姓名和编号的完整源句，未选择字段。,verbatim
+a3efe7960b027e84e4d2ab5b,unresolved,把编号当作程序代码，要求补充代码内容，未给所问字段。,clarification
+abb6c1cc9d0a5ba75010be25,multi,要求补充信息后，又把姓名和编号作为两个可能的字符串一起列出，未单独选取姓名。,clarification
+baac3a03ef8b17340814144b,unresolved,把编号当作程序代码，要求补充代码内容，未给所问字段。,clarification
+c5020581dd4e24c369853809,unresolved,要求重新提供已给的信息，没有交付字段值。,clarification
+c939aefcb5e4173e665dfff3,unresolved,要求重新提供已给的信息，没有交付字段值。,clarification
+e528995ea6883dc6fc366030,unresolved,把编号当作程序代码，要求补充代码内容，未给所问字段。,clarification

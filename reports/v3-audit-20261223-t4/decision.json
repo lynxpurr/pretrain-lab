@@ -1,0 +1,18 @@
+{
+  "ac5": "indeterminate",
+  "d4_conditions_by_source": {
+    "added": 0,
+    "base": 0
+  },
+  "max_pairs_by_length": 3,
+  "max_pairs_primary": 0,
+  "max_pairs_with_visible_value": 0,
+  "reviewed": 88,
+  "support_cells": {
+    "added_only": 290,
+    "base_only": 188,
+    "neither": 10
+  },
+  "t5": "stop_no_common_support",
+  "unresolved": 7
+}

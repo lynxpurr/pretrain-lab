@@ -1,0 +1,4 @@
+A long ppl 7.615861702222616 reference preferred 40 40
+A translate ppl 8.099971589184102 reference preferred 80 80
+S0 long ppl 7.138433793152709 reference preferred 40 40
+S0 translate ppl 7.145714286505342 reference preferred 78 80

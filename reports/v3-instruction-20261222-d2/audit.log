@@ -1,0 +1,4 @@
+Pilot controls OK 168 items 72 groups
+Positive overlap controls passed
+Rows 168 distinct conversations 168
+turns {('tests', 'user'): 18, ('tests', 'legacy_key'): 48, ('tests-holdout-v3', 'user'): 90, ('tests-holdout-v3', 'legacy_key'): 275, ('screen', 'user'): 224, ('screen', 'target'): 192, ('screen', 'assistant'): 32, ('review19', 'user'): 30, ('review19', 'target'): 24, ('review19', 'assistant'): 6, ('probes', 'user'): 2112, ('probes', 'target'): 1728, ('order', 'user'): 128, ('order', 'target'): 128, ('json_probe', 'user'): 144, ('json_probe', 'target'): 144, ('example', 'user'): 176, ('example', 'target'): 176, ('history', 'user'): 384, ('history', 'assistant'): 192, ('history', 'target'): 192, ('train', 'user'): 1136967, ('train', 'empty_user'): 99, ('train', 'assistant'): 1178503, ('train', 'empty_assistant'): 20593, ('val', 'user'): 6311, ('val', 'assistant'): 6309} pairs {'short_fragment': 119945, 'inspect_fragment': 120}

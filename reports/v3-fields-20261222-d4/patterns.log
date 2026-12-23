@@ -1,0 +1,16 @@
+A names zh {'mixed': 4, 'fixed_value': 4}
+A names en {'fixed_value': 5, 'first': 2, 'mixed': 1}
+A codes zh {'fixed_value': 8}
+A codes en {'last': 6, 'fixed_value': 2}
+S0_42 names zh {'first': 3, 'mixed': 2, 'fixed_value': 3}
+S0_42 names en {'first': 5, 'fixed_value': 2, 'mixed': 1}
+S0_42 codes zh {'fixed_value': 6, 'last': 1, 'mixed': 1}
+S0_42 codes en {'mixed': 2, 'fixed_value': 3, 'last': 3}
+S0_43 names zh {'first': 3, 'mixed': 3, 'fixed_value': 2}
+S0_43 names en {'first': 4, 'fixed_value': 2, 'mixed': 2}
+S0_43 codes zh {'fixed_value': 7, 'mixed': 1}
+S0_43 codes en {'mixed': 2, 'fixed_value': 2, 'last': 4}
+S0_44 names zh {'first': 3, 'fixed_value': 4, 'mixed': 1}
+S0_44 names en {'first': 4, 'mixed': 2, 'fixed_value': 2}
+S0_44 codes zh {'fixed_value': 4, 'mixed': 2, 'last': 2}
+S0_44 codes en {'last': 5, 'fixed_value': 2, 'mixed': 1}

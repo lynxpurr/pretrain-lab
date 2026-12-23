@@ -1,0 +1,25 @@
+{
+  "checkpoint": "out/v3-sampler/20261221-s42/C/last.pt",
+  "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6",
+  "sha256": "f63b2543c89a5fc47222aa6ae2fd7957370ff4473f90b3b851b5ca239dcbc21f",
+  "model": "S0_42",
+  "split": "keep",
+  "precision": "fp32",
+  "step": 3815,
+  "stop_ids": [
+    0,
+    2
+  ],
+  "system": false,
+  "greedy": true,
+  "limits": [
+    64,
+    128
+  ],
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.11.0+cu128",
+  "cases": "7ebfcd6ebb70e099fd61941a83758328674b7c65d49ce27fbd15c8f898387849",
+  "inputs": "cbc9a8fbabe02c3a1f85367770d4e68634776d8e7fc52ea3a881dfecbe2f1501",
+  "outputs": "bbb15b25029a6ad96dfb80eb170855aa9a35fa646d77550be232f07fb2b55877",
+  "seconds": 37.79
+}

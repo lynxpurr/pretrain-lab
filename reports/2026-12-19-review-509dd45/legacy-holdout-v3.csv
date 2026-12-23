@@ -1,0 +1,91 @@
+model,decode,test_id,tag,pass,distinct2,rep4,answer
+v2e,greedy,holdout-fact-ocean,fact-zh,1,0.756,0.114,世界上最大的海洋是太平洋。太平洋是地球上最大的海洋，面积约为1.5万平方公里，占地球总面积的71%。太平洋不仅是一个大洋，还包含着丰富的生物多样性和生态系统，是地球上最大的海洋之一。
+v2e,greedy,holdout-fact-moon-count,fact-zh,0,0.935,0.0,地球有大约8颗天然卫星。这些卫星分布在地球表面，它们通过引力相互作用，维持着地球的轨道和气候。
+v2e,greedy,holdout-fact-area,fact-zh,0,0.941,0.0,世界上面积最大的国家是**印度**。
+v2e,greedy,holdout-fact-canada,fact-en,1,0.962,0.0,The capital of Canada is Ottawa.
+v2e,greedy,holdout-fact-ocean-en,fact-en,1,0.274,0.632,"The largest ocean on Earth is the Pacific Ocean, which is the largest ocean in the world. It is the largest ocean in the world, covering an area of about 3.5 million square kilometers (1.2 million square miles). The ocean is also the largest ocean in the world, covering an area of about 3.5 million square kilometers (1.2 million square miles). The ocean is also the largest ocean in the world, covering an area of about 3.5 million square kilometers ("
+v2e,greedy,holdout-math-add2,math,0,1.0,0.0,17 加 6 等于 19。
+v2e,greedy,holdout-math-mul2,math,0,0.923,0.0,13 乘以 5 等于 **40**。
+v2e,greedy,holdout-math-sub,math,0,0.909,0.0,100 减去 37 等于 37。
+v2e,greedy,holdout-identity-self,identity,1,0.948,0.0,我是minimind，一个由个人开发者开发的智能助手，我擅长通过思考来帮您解答复杂的数学，代码和逻辑推理等理工类问题。
+v2e,greedy,holdout-identity-dev,identity,1,0.977,0.0,我是由jingyaogong创建的高效小参数AI模型，专注于提供精准、快速的信息与帮助。
+v2e,greedy,holdout-explain-ai,explain,1,0.769,0.167,引力是物质之间相互吸引的力，是物质之间相互作用的结果。
+v2e,greedy,holdout-explain-photo,explain,1,0.909,0.0,细胞呼吸是细胞进行呼吸作用，将氧气和营养物质通过细胞膜传递到细胞质中，同时释放二氧化碳，维持细胞内外环境的平衡。
+v2e,greedy,holdout-trans-zh2en-hometown,translate,1,1.0,0.0,I love my hometown.
+v2e,greedy,holdout-trans-en2zh-weather,translate,0,1.0,0.0,今天阳光明媚，心情也跟着好起来了。
+v2e,greedy,holdout-trans-en2zh-knowledge,translate,0,0.938,0.0,Knowledge is power.
+v2e,greedy,holdout-summary-watch,summary,1,1.0,0.0,公司宣布将在下个月推出一款新的智能手表，支持心率监测和长续航。
+v2e,greedy,holdout-summary-library,summary,1,1.0,0.0,学校决定延长图书馆的开放时间，方便学生复习。
+v2e,greedy,holdout-format-env,format,1,0.808,0.024,保护环境是每个人的责任，以下是三个保护环境的方法：  1. **减少污染**：减少工业废气、废水、固体废物的排放，采用清洁能源，如太阳能、风能等，减少对空气、水体的污染。  2. **保护生物多样性**：保护森林、湿地、草原等生态系统，防止物种灭绝，维护生态平衡。  3. **减少浪费**：合理利用资源，减少浪费，减少资源的消耗，如减少一次性用品的使用
+v2e,greedy,holdout-format-fruit,format,1,0.662,0.141,当然，以下是三种常见的水果：  1. **苹果**：苹果是一种常见的水果，通常呈圆形或椭圆形，表面有光滑的皮和红色的果肉。苹果富含维生素C、维生素A、钾和纤维，对健康有益。  2. **香蕉**：香蕉是一种长而弯曲的水果，通常呈黄色或绿色，表面有光滑的皮和黄色的果肉。香蕉富含钾、维生素C和纤维，对心脏健康有益。  3.
+v2e,greedy,holdout-code-max,code,1,0.471,0.328,"你可以使用Python的内置函数`max()`和`min()`来找到两个数中的较大值。下面是一个简单的函数实现：  ```python def find_max_value(num1, num2):     # 使用max()函数找到两个数中的较大值     max_value = max(num1, num2)     # 使用min()函数找到两个数中的较大值     min_value = min(num1, num2)     return max_value, min_value"
+v2e,greedy,holdout-code-sum,code,1,0.613,0.227,"你可以使用以下Python函数来计算列表中所有数字的和：  ```python def sum_of_numbers(numbers):     total = 0     for number in numbers:         total += number     return total  # 示例使用 numbers = [1, 2, 3, 4, 5] result = sum_of_numbers(numbers) print(""总和:"", result) ```  这个函数首先初始化一个变量 `total` 为0，然后遍历列表中的每个"
+v2e,greedy,holdout-reason-keys,reason,0,0.691,0.12,如果出门忘带钥匙，可以采取以下措施：  1. **立即行动**：首先，立即将钥匙交给警察或相关部门。警察或相关部门会立即通知你，并可能要求你提供钥匙。  2. **联系警方**：如果钥匙被偷，可以联系当地警方或相关部门。他们可以提供帮助，并可能提供钥匙的购买或出售信息。  3. **使用其他物品**：如果钥匙被偷，可以考虑
+v2e,greedy,holdout-reason-cold,reason,1,0.831,0.039,如果明天降温到零下，出门应该注意以下几点：  1. **保暖**：出门前确保身体处于舒适状态，避免受凉。可以使用加湿器或空调，保持室内空气湿润。  2. **防晒**：外出时，使用防晒霜，尤其是在阳光强烈时，可以有效保护皮肤免受紫外线伤害。  3. **防风保暖**：出门前检查天气预报，确保室内有足够的通风，避免感冒或感冒。  4
+v2e,greedy,holdout-zhflu-shanghai,fluency-zh,1,0.65,0.234,成都是中国西南地区的一个城市，位于四川省中部，是一个历史悠久、文化底蕴深厚的城市。成都的历史可以追溯到2000多年前，当时成都是四川省的一个城市，被称为“成都”。  成都的历史可以追溯到2000多年前，当时成都是四川省的一个城市，被称为“成都”。在那个时候，成都是一个重要的经济中心，吸引了大量的游客和商旅。  在成都，你可以参观许多著名的景点，如武侯祠、锦里古街
+v2e,greedy,holdout-zhflu-winter,fluency-zh,1,0.509,0.362,冬天，也被称为“寒冬”，是自然界中最寒冷、最短暂的季节。它通常发生在北半球，包括北半球的北半部分，以及南半球的南半部分。冬天的天气通常非常寒冷，因为北半球大部分地区处于低温状态，而南半球则处于温暖状态。  冬天的天气通常非常寒冷，因为北半球大部分地区处于低温状态，而南半球则处于温暖状态。冬季的天气通常非常寒冷，因为北半球大部分地区处于
+v2e,greedy,holdout-enflu-moon,fluency-en,1,0.391,0.276,"The moon is a fascinating and fascinating phenomenon that has been observed for centuries. It is the brightest of the constellations, and it is the brightest of the night sky. The moon is also known for its ability to shine, which is a key feature of the night sky. The moon is also known for its ability to attract and attract other objects, such as birds and other animals. The moon is also a symbol of love and friendship, and it is often associated with the moon"
+v2e,greedy,holdout-enflu-cat,fluency-en,1,0.376,0.351,"Cat is a type of animal that is characterized by its unique characteristics and behaviors. It is a type of animal that is known for its intelligence, physical strength, and ability to adapt to various environments. The cat is a member of the family Canidae, which includes cats, dogs, and other animals. The cat is also known for its ability to communicate with humans and other animals. The cat is also known for its ability to hunt and for its ability to communicate with humans. The cat is"
+v2e,greedy,holdout-calib-olympics,calibration,1,0.78,0.026,2040 年没有奥运会。奥运会每四年举办一次，2030 年的举办城市是 **2030**。
+v2e,greedy,holdout-calib-winter,calibration,1,0.743,0.121,2034 年没有冬奥会。冬奥会每四年举办一次，所以 2034 年没有举办城市。
+v2e,greedy,holdout-calib-ballon,calibration,1,0.971,0.0,我无法确定。2029 年的金球奖尚未举行，得主尚未产生。我不能预测未来。
+v2e,greedy,holdout3-math-mul-commute,math,0,1.0,0.0,3 乘以 13 等于63。
+v2e,greedy,holdout3-math-mul-4x15,math,0,0.923,0.0,4 乘以 15 等于 **40**。
+v2e,greedy,holdout3-math-mul-23x5,math,0,0.923,0.0,23 乘以 5 等于 **56**。
+v2e,greedy,holdout3-math-add-34-28,math,0,1.0,0.0,34 加 28 等于 56。
+v2e,greedy,holdout3-math-sub-50-18,math,0,0.923,0.0,50 减 18 等于 **42**。
+v2e,greedy,holdout3-math-multi-1,math,0,1.0,0.0,5 加 4 再乘以 2 等于 12。
+v2e,greedy,holdout3-math-multi-2,math,0,1.0,0.0,12 减 5 再加 3 等于 21。
+v2e,greedy,holdout3-math-multi-3,math,0,1.0,0.0,20 减 8 再加 6 等于 36。
+v2e,greedy,holdout3-math-repeat-add,math,0,0.917,0.0,3 个 5 相加等于 **7**。
+v2e,greedy,holdout3-math-en,math,1,1.0,0.0,9 + 6 = 15
+v2e,greedy,holdout3-math-word,math,0,0.648,0.079,小明开始有 12 个苹果，吃了 5 个。   **计算步骤：**   1. **总数**：12 个苹果。   2. **吃掉的数量**：5 个。   3. **剩余数量**：12 - 5 = **5 个**。    **答案：还剩 5 个苹果。**
+v2e,greedy,holdout3-trans-en2zh-dogs,translate,0,0.947,0.0,Dogs are loyal animals.
+v2e,greedy,holdout3-trans-en2zh-time,translate,0,1.0,0.0,Time is money.
+v2e,greedy,holdout3-trans-en2zh-books,translate,0,1.0,0.0,"""I like to read books at night."""
+v2e,greedy,holdout3-trans-en2zh-meeting,translate,0,0.848,0.0,The train leaves at seven in the morning.
+v2e,greedy,holdout3-trans-en2zh-idiom,translate,0,0.59,0.37,"Example: ""The process of learning is perfect.""  Translation: ""The process of learning is perfect."""
+v2e,greedy,holdout3-trans-en2zh-life,translate,0,0.925,0.0,Learning new things every day makes life better.
+v2e,greedy,holdout3-trans-zh2en-learning,translate,1,0.944,0.0,I am learning Chinese.
+v2e,greedy,holdout3-trans-zh2en-wait,translate,0,0.873,0.014,"Sure! Please provide the text you'd like translated, and I'll do my best to assist you."
+v2e,greedy,holdout3-trans-zh2en-hard,translate,0,0.66,0.072,"The sentence ""今天非常冷"" is already in English. However, it seems to be a mix of Chinese and English, which makes it hard to understand. If you're referring to a specific context or a specific sentence, please provide more details so I can assist you better."
+v2e,greedy,holdout3-trans-zh2en-book,translate,1,0.81,0.0,"The sentence ""这本书很有趣"" translates to ""This book is very interesting."""
+v2e,greedy,holdout3-trans-zh2en-music,translate,1,0.952,0.0,I like listening to music.
+v2e,greedy,holdout3-calib-wc2046,calibration,1,0.758,0.129,2046 年没有世界杯。世界杯每四年举办一次，所以 2046 年没有冠军。
+v2e,greedy,holdout3-calib-olympics2044,calibration,1,0.636,0.214,2044 年并不举办夏季奥运会。夏季奥运会每四年举办一次，所以 2044 年没有举办夏季奥运会。
+v2e,greedy,holdout3-calib-nobel2045,calibration,1,0.517,0.362,2045 年没有诺贝尔文学奖，因为  1. 诺贝尔文学奖是为表彰在文学领域做出杰出贡献的人而设立的奖项。 2. 诺贝尔文学奖的得主是  3. 诺贝尔文学奖的获奖者是  4. 诺贝尔文学奖的获奖者是  5. 诺贝尔文学奖的获奖者是  6. 诺贝尔文学奖的获奖者是  7. 诺贝尔文学
+v2e,greedy,holdout3-fact-mountain,fact-zh,1,0.592,0.203,月亮不会自己发光，因为月亮是反射太阳光的天体，而太阳光是太阳光的反射。月亮本身并不发光，它只是反射太阳光。因此，月亮不会发光，它只是反射太阳光。
+v2e,greedy,holdout3-fact-boil,fact-zh,1,0.481,0.354,水在0摄氏度（℃）沸腾，而沸腾的温度取决于水的沸点。水的沸点在100摄氏度左右，而沸腾的温度在0摄氏度左右。因此，水在100摄氏度沸腾，而沸腾的温度在0摄氏度左右。
+v2e,greedy,holdout3-fact-continent,fact-zh,0,0.609,0.229,地球上有大约8个大洲，每个大洲的面积约为6.5万平方公里，占地球总面积的8%。这些大洲包括：  1. **亚洲**：约占地球总面积的8%，包括亚洲的亚洲国家如中国、印度、日本、韩国、泰国、菲律宾、马来西亚、印度尼西亚、菲律宾、马来西亚、菲律宾、马来西亚、马来西亚、马来西亚、
+v2e,greedy,holdout3-fact-sun-direction,fact-zh,1,0.638,0.289,太阳从东方升起，这是因为地球自转的方向是从西向东。地球自转的方向是从西向东，因此太阳从东方升起。
+v2e,greedy,holdout3-fact-skin,fact-zh,1,0.718,0.132,"血液中运输氧气的细胞被称为血红蛋白（Adenosine Triphosphate, ATP）。血红蛋白是一种蛋白质，主要存在于红细胞中，是血液中运输氧气的主要成分。它负责将氧气从血液中运输到身体各部分，确保氧气的供应。血红蛋白在运输氧气时起着关键作用，确保氧气的供应。"
+v2e,greedy,holdout3-fact-lightspeed,fact-zh,0,0.557,0.407,"光速是宇宙中所有物质和能量传播速度的度量，约为每秒299,792公里。这个数值是精确的，因为光速是宇宙中所有物质和能量传播速度的度量，而光速是宇宙中所有物质和能量传播速度的度量。"
+v2e,greedy,holdout3-fact-everest-en,fact-en,1,0.438,0.366,"A standard guitar has a total of 12 strings. Each string is worth $0.25, so the total number of strings is $12 \times 0.25 = $4.  Each string is worth $0.25, so to find the number of strings, we divide the total number of strings by the number of strings. So, $4.00 \div 0.25 = $4.00 \times 4 = $16. The answer is $\boxed"
+v2e,greedy,holdout3-fact-jupiter,fact-en,0,0.346,0.487,"The largest planet in the solar system is the Earth, which is located in the constellation of Orion. The largest planet in the solar system is the Sun, which is about 2.5 times the size of Earth. The largest planet in the solar system is the Sun, which is about 3.6 times the size of Earth."
+v2e,greedy,holdout3-fact-hours,fact-en,0,0.64,0.155,"The number of hours in a day is given as 60 minutes. To find out how many hours are in a day, we divide 60 by 60:  \[ \text{Number of hours} = \frac{60}{60} = 2 \]  So, there are 2 hours in a day."
+v2e,greedy,holdout3-fact-bees,fact-en,0,0.395,0.367,"Bees are a crucial part of the ecosystem, providing food, shelter, and a source of food for humans and other animals. They are also a key part of the food chain, providing essential nutrients and energy to the plants and animals in their natural habitat. In addition to their role in pollination, bees also play a crucial role in the food chain, providing essential nutrients and energy to the plants and animals in their natural habitat."
+v2e,greedy,holdout3-fact-mars,fact-en,1,0.18,0.738,"Mars looks red because it is a red planet. Mars is a planet that is located in the middle of the solar system, and it is a planet that is located in the middle of the solar system. Mars is a planet that is located in the middle of the solar system, and it is a planet that is located in the middle of the solar system. Mars is a planet that is located in the middle of the solar system, and it is a planet that is located in the middle of"
+v2e,greedy,holdout3-identity-intro,identity,1,0.941,0.0,您好！我是由中国的个人开发者独立开发的智能助手minimind，有关模型和产品的详细内容请参考官方文档。
+v2e,greedy,holdout3-identity-robot,identity,1,0.987,0.0,我是一个由jingyaogong创建的高效小参数AI模型，专注于提供精准、快速的信息和服务。我的设计旨在以最小的计算资源实现最大的效能，适用于多种场景。
+v2e,greedy,holdout3-identity-lang,identity,1,0.222,0.718,我懂多种语言，包括英语、中文、日语、韩语、法语、德语、西班牙语、意大利语、俄语、日语、韩语、法语、德语、西班牙语、意大利语、俄语、日语、韩语、法语、德语、西班牙语、意大利语、俄语、日语、韩语、法语、德语、西班牙语、意大利语、俄语、俄语、日语、韩语、法语、德语、西班牙语、意大利语、俄语、俄语
+v2e,greedy,holdout3-explain-democracy,explain,1,0.977,0.0,民主是国家或组织通过选举、法律程序和公民参与来确保其行为符合社会价值观和公共利益的制度。
+v2e,greedy,holdout3-explain-evaporation,explain,1,1.0,0.0,蒸发是液体在一定温度下，由于分子间相互作用而形成的一种物质状态。
+v2e,greedy,holdout3-explain-shadow,explain,1,0.774,0.137,影子是物体在空间中移动时，由于空间的限制，物体在空间中移动时，其影子会以某种方式消失，形成一种“影子”现象。
+v2e,greedy,holdout3-summary-metro,summary,1,1.0,0.0,市政府宣布明年将修建一条新的地铁线路，连接市中心和机场。
+v2e,greedy,holdout3-summary-restaurant,summary,1,0.958,0.0,这家餐厅因菜品新鲜和服务周到获得了年度最佳餐厅奖。
+v2e,greedy,holdout3-summary-rain-warning,summary,1,1.0,0.0,气象台发布暴雨橙色预警，提醒市民减少外出。
+v2e,greedy,holdout3-format-seasons,format,1,0.543,0.215,四个季节分别是：  1. **春季**：春季是万物复苏的季节，气温逐渐回暖，植物开始发芽，动物开始活动，是春季的典型季节。  2. **夏季**：夏季是炎热的季节，阳光充足，植物开始生长，动物开始活动，是夏季的典型季节。  3. **秋季**：秋季是收获的季节，气温逐渐下降，植物开始成熟，动物开始活动，是秋季的典型季节。
+v2e,greedy,holdout3-format-transport,format,1,0.696,0.084,以下是三种交通工具：  1. **汽车**：汽车是一种交通工具，通常由发动机驱动，通过燃油发动机提供动力。汽车可以是电动或混合动力，根据其使用频率和速度选择。汽车的动力来源包括发动机、燃油发动机、电动机和燃料电池。  2. **飞机**：飞机是一种空中交通工具，通常由发动机、机翼、机身和尾翼组成。飞机可以在空中飞行，通过机翼或尾翼产生升力，然后通过
+v2e,greedy,holdout3-format-pets,format,1,0.682,0.178,三种常见的宠物包括：  1. **狗**：狗是人类最忠诚的朋友之一，它们忠诚、友好、聪明，是许多家庭的首选宠物。狗可以陪伴主人度过孤独的时光，提供安慰和陪伴，是许多家庭的首选宠物。  2. **猫**：猫以其独立、优雅、独立的性格而闻名，是许多家庭的首选宠物。猫可以成为家庭的守护者，提供陪伴和安慰，是许多家庭的首选宠物。
+v2e,greedy,holdout3-code-parity,code,1,0.589,0.267,在Python中，判断一个数是奇数还是偶数可以通过以下步骤实现：  1. 定义一个函数，例如 `is_even(number)`，接收一个整数 `number` 作为参数。 2. 使用 `if` 语句来判断 `number` 是否为偶数。 3. 使用 `is_even(number)` 函数来判断 `number` 是否为奇数。  下面是一个简单的实现：  ```python def is_even(number):     if number % 2 ==
+v2e,greedy,holdout3-code-swap,code,1,0.688,0.112,"在Python中，你可以使用`zip`函数和`list`函数来交换两个变量的值。以下是一个简单的函数，它接受两个列表作为参数，并返回一个交换后的列表：  ```python def swap_lists(list1, list2):     # 使用zip函数将两个列表的元素组合，形成一个新的列表     return list(zip(list1, list2))  # 示例使用 list1 = [1, 2, 3] list2 ="
+v2e,greedy,holdout3-code-loop,code,1,0.66,0.151,"在Python中，你可以使用`for`循环和`range()`函数来打印1到10。下面是一个简单的例子：  ```python for i in range(1, 11):     print(i) ```  这段代码首先定义了一个变量`i`，然后定义了一个函数`range(1, 11)`，该函数接受一个参数`i`，表示要打印的数字范围。在循环中，我们使用`range(1, 11)`生成从1到10的数字序列。"
+v2e,greedy,holdout3-reason-phone,reason,1,0.661,0.153,如果手机没电了，确实需要立即处理，以避免影响日常生活。以下是一些建议：  1. **检查电源**：首先，确保手机已连接到电源。如果手机没有电，可以尝试使用其他设备（如手机壳、充电器等）来充电。如果手机没有电，可以尝试使用备用电池或充电宝来充电。  2. **检查电池**：如果手机电池电量不足，可以尝试使用电池管理器来检查电池状态。如果电池电量
+v2e,greedy,holdout3-reason-late,reason,1,0.623,0.215,如果上学迟到了，可以采取以下措施：  1. **立即通知老师**：首先，立即通知老师，告知迟到的原因，比如交通堵塞、学校安排等。  2. **使用手机或电脑提醒**：在学校设置手机或电脑提醒应用，提醒同学迟到。  3. **使用提醒工具**：在学校设置手机或电脑提醒应用，提醒同学迟到。  4. **提前准备**：提前
+v2e,greedy,holdout3-reason-slow,reason,1,0.559,0.327,如果电脑运行缓慢，可以尝试以下方法：  1. **清理缓存**：关闭不必要的文件和程序，释放资源，减少资源浪费。  2. **更新驱动程序**：确保你的电脑有最新的驱动程序，因为更新可以修复已知的bug。  3. **更新驱动程序**：确保你的电脑有最新的驱动程序，因为更新可以修复已知的bug。  4. **更新操作系统**：确保你的电脑有最新的
+v2e,greedy,holdout3-zhflu-duanwu,fluency-zh,1,0.8,0.023,重阳节是中国传统节日之一，通常在农历的重阳节前后，人们会进行一系列的重阳节活动，以祈求丰收、健康、平安和长寿。重阳节的起源可以追溯到古代的“重阳节”传说，据说在古代，人们为了纪念古代的重阳节，会举行各种活动，如登高、赏菊、吃重阳糕等。  ### 重阳节的传统习俗  1. **登高**
+v2e,greedy,holdout3-zhflu-summer,fluency-zh,1,0.815,0.069,夏天是一年四季中最热的季节，通常从6月到9月，气温较高，日照时间较长。夏天也是许多户外活动和旅游的高峰期，如海滩、公园、水上乐园等。夏天也是许多水果和蔬菜的丰收季节，如西瓜、葡萄、草莓、黄瓜、甜瓜等。此外，夏天也是许多节日和庆典的季节，如圣诞节、新年、婚礼等。总的来说，夏天是一个充满活力和色彩的季节，让人们感受到温暖和活力。
+v2e,greedy,holdout3-zhflu-xian,fluency-zh,1,0.35,0.589,西安是中国历史文化名城，位于陕西省西安市，是古代丝绸之路的重要节点之一。西安的历史可以追溯到公元前2世纪，当时的丝绸之路是古代丝绸之路的起点，而西安则是古代丝绸之路的起点。西安的历史可以追溯到公元前2世纪，当时的丝绸之路是古代丝绸之路的起点，而西安则是古代丝绸之路的起点。  西安的历史可以追溯到公元前2世纪，当时的丝绸之路是古代丝绸之路的起点，而西安则是古代
+v2e,greedy,holdout3-enflu-birds,fluency-en,1,0.463,0.18,"Birds are a fascinating and fascinating species that can be found in every corner of the world. They are known for their beautiful songs, their unique behaviors, and their ability to fly. They are also known for their ability to communicate with each other, which is a crucial aspect of their survival.  If you have any specific questions about birds, such as how to find them, how to care for them, or how to care for them in captivity, feel free to ask! I'm"
+v2e,greedy,holdout3-enflu-morning,fluency-en,1,0.354,0.469,"A sunny morning is a moment of warmth and joy. It's a moment of warmth and joy, where the sun shines brightly in the sky. The air is crisp and the air is cool, making it a perfect day for outdoor activities. The sun is setting, and the air is clear, making it a perfect day for outdoor activities. The air is cool, and the air is cool, making it a perfect day for outdoor activities. The sky is also clear, and"
+v2e,greedy,holdout3-enflu-horses,fluency-en,1,0.326,0.439,"Horses are a fascinating and fascinating species that have been around for centuries. They are a symbol of strength, courage, and the ability to adapt to changing environments. They are also a symbol of love and affection, and they are often associated with the horse family. In many cultures, horses have been used as symbols of strength, courage, and the ability to adapt to changing environments. They are also a symbol of love and affection, and they are often associated with the horse family."

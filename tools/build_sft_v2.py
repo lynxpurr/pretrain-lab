@@ -42,6 +42,7 @@ from tokenizers import Tokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from check_eval_leak import norm, overlap  # noqa: E402
 from build_sft import (  # noqa: E402
     EOS, IM_START, BlockWriter, PretrainSource, conversation_segments, fmt_ratio, sha256_file,
 )
@@ -303,12 +304,8 @@ def assert_no_eval_leak(items: list[tuple[str, dict]], tests_paths: list[Path]) 
     "一年有几个月"（6 字）/ "3 加 5 等于多少"（7 字）等短 prompt，导致 v2e 的"0 撞车"是假的；
     现改为去掉所有非单词字符、长度守卫只防空串，并内置自测（自测失败 = 断言代码坏了）。
     """
-    def norm(x: str) -> str:
-        return re.sub(r"[\s\W_]+", "", x.lower(), flags=re.UNICODE)
-
-    # 自测：已知撞车必须被 norm 后的包含关系抓到（防再次被守卫/归一化差异静默跳过）
     _a, _b = norm("简短回答：一年有几个月？"), norm("一年有几个月？")
-    assert _a and _b and _b in _a, "assert_no_eval_leak 自测失败：norm/包含逻辑异常"
+    assert overlap(_a, _b) and overlap(_b, _a), "assert_no_eval_leak 自测失败"
 
     if not any(p.exists() for p in tests_paths):
         return
@@ -318,13 +315,12 @@ def assert_no_eval_leak(items: list[tuple[str, dict]], tests_paths: list[Path]) 
             prompts += [norm(t["prompt"]) for t in json.loads(p.read_text(encoding="utf-8"))]
     bad = []
     for name, rec in items:
-        u = " ".join((m.get("content") or "") for m in (rec.get("conversations") or [])
-                      if m.get("role") == "user")
-        nu = norm(u)
-        if not nu:
-            continue
-        for tp in prompts:
-            if tp and (nu == tp or nu in tp or tp in nu):
+        for message in rec.get("conversations") or []:
+            if message.get("role") != "user":
+                continue
+            u = message.get("content") or ""
+            nu = norm(u)
+            if nu and any(overlap(tp, nu) for tp in prompts):
                 bad.append(f"{name}: {u[:50]!r}")
                 break
     if bad:

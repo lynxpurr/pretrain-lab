@@ -63,7 +63,7 @@ def ppl_on_windows(model, arr, block: int, n_iter: int, bs: int, device: str, la
         else:
             y = np.stack([labels[o:o + block].astype(np.int64) for o in idx])
         y = torch.from_numpy(y).to(device)
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device == "cuda"):
             _, loss = model(x, y, ignore_index=-100)
         n = y.numel() if labels is None else int((y != -100).sum())
         total += float(loss) * n
@@ -101,7 +101,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", action="append", required=True, help="name=path（可重复）")
     ap.add_argument("--tests", default="data/eval/tests.json")
-    ap.add_argument("--tokenizer", default="data/tokenizer-32k/tokenizer.json")
+    ap.add_argument("--tokenizer", help="默认使用首个 checkpoint 同目录或 data/tokenizer-32k 的 tokenizer.json")
     ap.add_argument("--pretrain-val", default="data/shards/val.bin")
     ap.add_argument("--sft-val", default="data/sft-mix/val.bin")
     ap.add_argument("--sft-labels", default="data/sft-mix/val.labels.bin")
@@ -115,24 +115,47 @@ def main() -> None:
     ap.add_argument("--top-k", type=int, default=0)
     ap.add_argument("--top-p", type=float, default=1.0)
     ap.add_argument("--rep-penalty", type=float, default=1.0)
-    ap.add_argument("--skip-ppl", action="store_true")
+    ppl = ap.add_mutually_exclusive_group()
+    ppl.add_argument("--skip-ppl", action="store_true", help="仅跑题库，不读取验证数据")
+    ppl.add_argument("--auto-ppl", action="store_true", help="验证文件缺失时标注并跳过 PPL")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--out", default="reports/2026-11-19-day5-eval.md")
+    ap.add_argument("--out", default=time.strftime("reports/%Y-%m-%d-%H%M%S-eval.md"))
     args = ap.parse_args()
 
     device = args.device if args.device == "cpu" else ("cuda" if torch.cuda.is_available() else "cpu")
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
+    if any(not all(spec.partition("=")) for spec in args.ckpt):
+        ap.error("--ckpt expects name=path")
+    if args.tokenizer is None:
+        sibling = Path(args.ckpt[0].split("=", 1)[1]).with_name("tokenizer.json")
+        args.tokenizer = str(sibling) if sibling.is_file() else "data/tokenizer-32k/tokenizer.json"
+    if not Path(args.tokenizer).is_file():
+        ap.error(f"missing {args.tokenizer}. Pass --tokenizer or put tokenizer.json beside the checkpoint.")
     tok = Tokenizer.from_file(args.tokenizer)
     tests = json.loads(Path(args.tests).read_text(encoding="utf-8"))
-    pre_val = np.memmap(args.pretrain_val, dtype=np.uint16, mode="r")
-    sft_val = np.memmap(args.sft_val, dtype=np.uint16, mode="r")
-    sft_lab = np.memmap(args.sft_labels, dtype=np.int16, mode="r")
+    reason = "--skip-ppl"
+    if not args.skip_ppl:
+        missing = [p for p in (args.pretrain_val, args.sft_val, args.sft_labels) if not Path(p).is_file()]
+        if missing:
+            reason = "missing " + ", ".join(missing)
+            if not args.auto_ppl:
+                ap.error(f"{reason}. Rebuild validation data or use --skip-ppl.")
+            args.skip_ppl = True
+    if args.skip_ppl:
+        validation = [f"- PPL 已跳过（{reason}）"]
+    else:
+        pre_val = np.memmap(args.pretrain_val, dtype=np.uint16, mode="r")
+        sft_val = np.memmap(args.sft_val, dtype=np.uint16, mode="r")
+        sft_lab = np.memmap(args.sft_labels, dtype=np.int16, mode="r")
+        validation = [
+            f"- 预训练 val PPL：{args.pretrain_val}（{len(pre_val):,} token，{args.ppl_iters}×{args.ppl_batch} 窗口）",
+            f"- SFT val PPL：{args.sft_val}（只算 assistant token，ignore_index=-100）",
+        ]
 
     rows, model_sections = [], []
     head = [f"# 评测报告（{time.strftime('%Y-%m-%d %H:%M')}）", "",
-            f"- 预训练 val PPL：{args.pretrain_val}（{len(pre_val):,} token，{args.ppl_iters}×{args.ppl_batch} 窗口）",
-            f"- SFT val PPL：{args.sft_val}（只算 assistant token，ignore_index=-100）",
+            f"- Tokenizer：{args.tokenizer}", *validation,
             f"- 测试集：{args.tests}（{len(tests)} 题）· 解码协议 = **{args.decode_name}**"
             f"（T={args.temperature} top_k={args.top_k} top_p={args.top_p} rep={args.rep_penalty}）", ""]
 
@@ -192,7 +215,7 @@ def main() -> None:
         w = csv.writer(f)
         w.writerow(["model", "decode", "test_id", "tag", "pass", "distinct2", "rep4", "answer"])
         w.writerows(rows)
-    print("\n".join(md[:12]))
+    print("\n".join(md[:len(head) + 4 + len(summary)]))
     print(f"[done] {out} · {csv_path}")
 
 

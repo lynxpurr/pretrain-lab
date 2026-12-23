@@ -1,0 +1,8 @@
+SFT first microbatch supervised 80.55%
+SFT input positions 157,897,159/250,001,408 (63.159%)
+Offsets away from block boundary 99.900%
+Inside an answer at window start 123,680/183,254
+Prefix labels missing the prompt 18,056,937/127,406,167 (14.173%)
+Metadata supervised 189,976,470, actual stored labels 189,914,530
+Pretraining RNG matched. Input reads 30,000,021,504
+Pretraining input positions 18,961,981,369/30,000,000,000 (63.207%)

@@ -1,0 +1,22 @@
+[verify] OK release inventory (9 entries)
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-Q8_0.gguf
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-f16.gguf
+[verify] OK out/hf-sft-v2e/config.json
+[verify] OK out/hf-sft-v2e/last.pt
+[verify] OK out/hf-sft-v2e/model.safetensors
+[verify] OK out/hf-release-v2e-30b/model.safetensors
+[verify] OK out/hf-release-v2e-30b/last.pt
+[verify] OK out/hf-release-v2e-30b/config.json
+[verify] OK out/hf-release-v2e-30b/generation_config.json
+[verify] OK out/hf-release-v2e-30b/special_tokens_map.json
+[verify] OK out/hf-release-v2e-30b/tokenizer.json
+[verify] OK out/hf-release-v2e-30b/tokenizer_config.json
+[verify] OK out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-f16.gguf
+[verify] OK out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf
+[verify] OK ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf file_type=7, tensors=147
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-30b-f16.gguf
+[verify] OK ZhenLM-140M-SFT-v2e-30b-f16.gguf file_type=1, tensors=147
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 14338.83it/s]
+[verify] OK HF params=137847552, sample='杭州是中国历史文化名城，拥有丰富'
+[verify] ZhenLM-140M-SFT-v2e-30b checks passed

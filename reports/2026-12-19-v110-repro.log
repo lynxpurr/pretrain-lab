@@ -1,0 +1,74 @@
+[verify] OK release inventory (9 entries)
+[verify] OK models/ZhenLM-140M-SFT-v2e-30b/model.safetensors
+[verify] OK models/ZhenLM-140M-SFT-v2e-30b/last.pt
+[verify] OK models/ZhenLM-140M-SFT-v2e-30b/config.json
+[verify] OK models/ZhenLM-140M-SFT-v2e-30b/generation_config.json
+[verify] OK models/ZhenLM-140M-SFT-v2e-30b/special_tokens_map.json
+[verify] OK models/ZhenLM-140M-SFT-v2e-30b/tokenizer.json
+[verify] OK models/ZhenLM-140M-SFT-v2e-30b/tokenizer_config.json
+[verify] OK models/ZhenLM-140M-SFT-v2e-30b-GGUF/ZhenLM-140M-SFT-v2e-30b-f16.gguf
+[verify] OK models/ZhenLM-140M-SFT-v2e-30b-GGUF/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf
+[verify] ZhenLM-140M-SFT-v2e-30b checks passed
+[eval] dev (18 questions)
+# 评测报告（2026-12-19 12:36）
+
+- Tokenizer：models/ZhenLM-140M-SFT-v2e-30b/tokenizer.json
+- PPL 已跳过（missing data/shards/val.bin, data/sft-mix/val.bin, data/sft-mix/val.labels.bin）
+- 测试集：data/eval/tests.json（18 题）· 解码协议 = **greedy**（T=0.0 top_k=0 top_p=1.0 rep=1.0）
+
+## 汇总
+
+| 模型 | 解码 | step | 预训练 PPL | SFT PPL | 测试集 | distinct-2 | rep-4 |
+|---|---|---|---|---|---|---|---|
+| v2e-30b | greedy | 3815 | 跳过 | 跳过 | 16/18 (89%) | 0.767 | 0.105 |
+[done] reports/test-eval-dev.md · reports/test-eval-dev.csv
+[done] reports/test-eval-dev-rubric.md
+[eval] holdout v3 (90 questions)
+# 评测报告（2026-12-19 12:36）
+
+- Tokenizer：models/ZhenLM-140M-SFT-v2e-30b/tokenizer.json
+- PPL 已跳过（--skip-ppl）
+- 测试集：data/eval/tests-holdout-v3.json（90 题）· 解码协议 = **greedy**（T=0.0 top_k=0 top_p=1.0 rep=1.0）
+
+## 汇总
+
+| 模型 | 解码 | step | 预训练 PPL | SFT PPL | 测试集 | distinct-2 | rep-4 |
+|---|---|---|---|---|---|---|---|
+| v2e-30b | greedy | 3815 | 跳过 | 跳过 | 60/90 (67%) | 0.771 | 0.106 |
+[done] reports/test-holdout-v3.md · reports/test-holdout-v3.csv
+[done] reports/test-identity.md
+[eval] done: reports/test-{eval-dev,holdout-v3}.{md,csv} + rubric and identity reports
+PASS clean eval-dev archived CSV equality except model label 18/18
+PASS clean holdout-v3 archived CSV equality except model label 90/90
+[eval] dev (18 questions)
+# 评测报告（2026-12-19 12:37）
+
+- Tokenizer：data/tokenizer-32k/tokenizer.json
+- 预训练 val PPL：data/shards/val.bin（4,000,000 token，40×8 窗口）
+- SFT val PPL：data/sft-mix/val.bin（只算 assistant token，ignore_index=-100）
+- 测试集：data/eval/tests.json（18 题）· 解码协议 = **greedy**（T=0.0 top_k=0 top_p=1.0 rep=1.0）
+
+## 汇总
+
+| 模型 | 解码 | step | 预训练 PPL | SFT PPL | 测试集 | distinct-2 | rep-4 |
+|---|---|---|---|---|---|---|---|
+| v2e-30b | greedy | 3815 | 15.807 | 4.320 | 16/18 (89%) | 0.767 | 0.105 |
+[done] reports/test-eval-dev.md · reports/test-eval-dev.csv
+[done] reports/test-eval-dev-rubric.md
+[eval] holdout v3 (90 questions)
+# 评测报告（2026-12-19 12:37）
+
+- Tokenizer：data/tokenizer-32k/tokenizer.json
+- PPL 已跳过（--skip-ppl）
+- 测试集：data/eval/tests-holdout-v3.json（90 题）· 解码协议 = **greedy**（T=0.0 top_k=0 top_p=1.0 rep=1.0）
+
+## 汇总
+
+| 模型 | 解码 | step | 预训练 PPL | SFT PPL | 测试集 | distinct-2 | rep-4 |
+|---|---|---|---|---|---|---|---|
+| v2e-30b | greedy | 3815 | 跳过 | 跳过 | 60/90 (67%) | 0.771 | 0.106 |
+[done] reports/test-holdout-v3.md · reports/test-holdout-v3.csv
+[done] reports/test-identity.md
+[eval] done: reports/test-{eval-dev,holdout-v3}.{md,csv} + rubric and identity reports
+PASS full eval-dev archived CSV equality except model label 18/18
+PASS full holdout-v3 archived CSV equality except model label 90/90

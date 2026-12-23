@@ -1,0 +1,3 @@
+Archived rows: 2520
+Ended: 1052
+Distinct pending: 407

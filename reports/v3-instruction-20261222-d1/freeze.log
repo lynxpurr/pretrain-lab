@@ -1,0 +1,12 @@
+Audit Counter({'short_fragment': 73757, 'value_only': 8192, 'inspect_fragment': 2563})
+Controls 10992
+A keep matched 60 new 468 0177c3a1522fdd48
+S0_42 keep matched 60 new 468 f63b2543c89a5fc4
+S2_42 keep matched 60 new 468 4b64ddf5f7dbdce6
+S2_42 matched matched 1200 new 1128 4b64ddf5f7dbdce6
+S0_43 keep matched 60 new 468 da47961a8b111b6e
+S2_43 keep matched 60 new 468 4e6a6d6f090a1e62
+S2_43 matched matched 1200 new 1128 4e6a6d6f090a1e62
+S0_44 keep matched 60 new 468 0544c7cd25e029cf
+S2_44 keep matched 60 new 468 fd0d7eea76cde3ba
+S2_44 matched matched 1200 new 1128 fd0d7eea76cde3ba

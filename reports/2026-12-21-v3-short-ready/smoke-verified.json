@@ -1,0 +1,25 @@
+{
+  "original": {
+    "total": 799999,
+    "chat": 538111,
+    "short": 3821,
+    "ratio": 0.007100765455454358
+  },
+  "current": {
+    "total": 807095,
+    "chat": 545207,
+    "short": 10917,
+    "ratio": 0.020023587371402054
+  },
+  "identical_blocks": 718,
+  "n_changed": 306,
+  "replay_blocks": 256,
+  "unique_dialogues": 612,
+  "labels": {
+    "lookup": 1768,
+    "changed": 1770,
+    "unchanged": 1782,
+    "copy": 1776
+  },
+  "filled_positions": 44225
+}

@@ -1,0 +1,10 @@
+2026-12-23T07:31:35+08:00
+Replayed conversations 100000
+Replayed conversations 200000
+Replayed conversations 300000
+Replayed conversations 400000
+Replayed conversations 500000
+base {'conversations': 595348, 'headers': 879019, 'labels': 127474702, 'long': 783105, 'long_labels': 125864677, 'short': 74453, 'short_labels': 854276, 'digits': 2846, 'letters': 297, 'cut': 904, 'cut_labels': 755749, 'empty': 20557, 'alnum': 1}
+added {'conversations': 149742, 'headers': 299484, 'labels': 1729826, 'short': 299484, 'short_labels': 1729826, 'alnum': 130448, 'digits': 169036}
+S2 declared vs prompt cues [(('changed', 'state'), 74871), (('copy', 'copy'), 74871), (('lookup', 'lookup'), 74871), (('unchanged', 'state'), 74871)]
+2026-12-23T07:33:11+08:00

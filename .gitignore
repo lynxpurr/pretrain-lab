@@ -55,6 +55,17 @@ __pycache__/
 *.log
 # reports/ 是证据快照（只增不改），原始 log 必须入库（Day 2 发现 Day 1 日志曾被 *.log 误伤）
 !reports/*.log
+!reports/2026-12-22-v3-recheck/*.log
+!reports/v3-cross-20261222-e1/audit-main.log
+!reports/v3-cross-20261222-e2/*.log
+!reports/v3-keep-20261222-k1/audit-k1.log
+!reports/v3-keep-20261222-k2/*.log
+!reports/v3-instruction-20261222-d1/*.log
+!reports/v3-instruction-20261222-d2/*.log
+!reports/v3-review-20261222-d3/*.log
+!reports/v3-fields-20261222-d4/*.log
+!reports/v3-audit-20261222-t1/*.log
+!reports/v3-audit-20261223-t4/*.log
 reports/**/*.tmp
 
 # 本地 agent 配置/规程（私有，不随仓库发布）
@@ -65,8 +76,31 @@ reports/**/*.tmp
 /PLAN.md
 /LAB_NOTEBOOK.md
 /docs/internal/
-/specs/
 /notes/
+
+# 仅列出已核对的 v3 公开方案。其他本地计划和草稿默认忽略。
+/specs/*
+!/specs/2026-12-21-v3-data-eval.md
+!/specs/2026-12-21-v3-followup.md
+!/specs/2026-12-21-v3-replication.md
+!/specs/2026-12-21-v3-s2-protocol.md
+!/specs/2026-12-21-v3-sampler.md
+!/specs/2026-12-21-v3-short-answer.md
+!/specs/2026-12-21-v3-short-run.md
+!/specs/2026-12-21-zhenlm-v3.md
+!/specs/2026-12-22-v3-05e-crosslingual.md
+!/specs/2026-12-22-v3-05ef-paired.md
+!/specs/2026-12-22-v3-05f-retention.md
+!/specs/2026-12-22-v3-d1-instruction-controls.md
+!/specs/2026-12-22-v3-d2-field-pilot.md
+!/specs/2026-12-22-v3-d3-output-review.md
+!/specs/2026-12-22-v3-d4-role-pilot.md
+!/specs/2026-12-22-v3-field-controls-next.md
+!/specs/2026-12-22-v3-t1-supervision-audit.md
+!/specs/2026-12-23-v3-f12-copy-retention.md
+!/specs/2026-12-23-v3-t4-common-support.md
+!/specs/2026-12-21-v3-replication.frozen.txt
+!/specs/2026-12-23-v3-integration.md
 
 # 第二复核工作区（盲化标签；完成后只发布 report/labels）
 /review/

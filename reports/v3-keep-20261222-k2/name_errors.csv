@@ -1,0 +1,64 @@
+dataset,seed,case_id,lang,name,negative,number_kept,stop,s0_echo,source,s0,s2,seeds_missing
+guards,42,tr-zh-02-0,zh,Remy,0,1,im_end,1,Remy baked 22 loaves of bread yesterday.,Remy baked 22 loaves of bread yesterday.,22 loaves of bread yesterday,1
+guards,42,tr-zh-06-0,zh,Joel,0,1,im_end,1,Joel saw 38 butterflies in the garden.,Joel saw 38 butterflies in the garden.,38,2
+guards,42,tr-zh-06-1,zh,Lila,0,1,im_end,1,Lila saw 39 butterflies in the garden.,Lila saw 39 butterflies in the garden.,39,3
+guards,42,tr-zh-06-3,zh,Hana,0,1,im_end,1,Hana saw 41 butterflies in the garden.,Hana saw 41 butterflies in the garden.,41,3
+guards,42,tr-zh-14-2,zh,Yuri,0,1,im_end,1,Yuri received 72 parcels yesterday.,Yuri received 72 parcels yesterday.,72 parcels,1
+guards,42,tr-zh-18-0,zh,Luna,0,1,im_end,1,Luna prepared 86 lunches in the kitchen.,Luna prepared 86 lunches in the kitchen.,86 lunches,3
+guards,42,tr-zh-18-1,zh,Ken,0,1,im_end,1,Ken prepared 87 lunches in the kitchen.,Ken prepared 87 lunches in the kitchen.,87 lunches,3
+guards,42,tr-zh-18-2,zh,Tia,0,1,im_end,1,Tia prepared 88 lunches in the kitchen.,Tia prepared 88 lunches in the kitchen.,88 lunches,3
+guards,42,tr-zh-18-3,zh,Mira,0,1,im_end,1,Mira prepared 89 lunches in the kitchen.,Mira prepared 89 lunches in the kitchen.,89 lunches in the kitchen,3
+guards,43,tr-zh-06-1,zh,Lila,0,1,im_end,1,Lila saw 39 butterflies in the garden.,Lila saw 39 butterflies in the garden.,39,3
+guards,43,tr-zh-06-3,zh,Hana,0,1,im_end,1,Hana saw 41 butterflies in the garden.,Hana saw 41 butterflies in the garden.,41,3
+guards,43,tr-zh-18-0,zh,Luna,0,1,im_end,1,Luna prepared 86 lunches in the kitchen.,Luna prepared 86 lunches in the kitchen.,86 lunches,3
+guards,43,tr-zh-18-1,zh,Ken,0,1,im_end,1,Ken prepared 87 lunches in the kitchen.,Ken prepared 87 lunches in the kitchen.,87 lunches,3
+guards,43,tr-zh-18-2,zh,Tia,0,1,im_end,1,Tia prepared 88 lunches in the kitchen.,Tia prepared 88 lunches in the kitchen.,88 lunches,3
+guards,43,tr-zh-18-3,zh,Mira,0,1,im_end,1,Mira prepared 89 lunches in the kitchen.,Mira prepared 89 lunches in the kitchen.,89 lunches in the kitchen,3
+guards,44,tr-zh-03-2,zh,Mira,1,1,im_end,1,Mira has not checked those 28 chairs yet.,Mira has not checked those 28 chairs yet.,28,1
+guards,44,tr-zh-06-0,zh,Joel,0,1,im_end,0,Joel saw 38 butterflies in the garden.,"Joel saw 38 butterflies in the garden. 
+
+（注：此处的""38""应为""38""的倒数，即38个）",38 butterflies in the garden.,2
+guards,44,tr-zh-06-1,zh,Lila,0,1,im_end,1,Lila saw 39 butterflies in the garden.,Lila saw 39 butterflies in the garden.,39,3
+guards,44,tr-zh-06-3,zh,Hana,0,1,im_end,0,Hana saw 41 butterflies in the garden.,"Hana saw 41 butterflies in the garden. 
+
+（注：此处的""41""应为""41""的倒数，但""41""在中文中通常指""41""的倒数""41""的倒数""41""的倒数""41""的倒数""",41,3
+guards,44,tr-zh-18-0,zh,Luna,0,1,im_end,1,Luna prepared 86 lunches in the kitchen.,Luna prepared 86 lunches in the kitchen.,86 lunches,3
+guards,44,tr-zh-18-1,zh,Ken,0,1,im_end,1,Ken prepared 87 lunches in the kitchen.,Ken prepared 87 lunches in the kitchen.,87 lunches,3
+guards,44,tr-zh-18-2,zh,Tia,0,1,im_end,1,Tia prepared 88 lunches in the kitchen.,Tia prepared 88 lunches in the kitchen.,88 lunches in the kitchen,3
+guards,44,tr-zh-18-3,zh,Mira,0,1,im_end,1,Mira prepared 89 lunches in the kitchen.,Mira prepared 89 lunches in the kitchen.,89 lunches in the kitchen.,3
+k1,42,tr-zh-00-L1,zh,Nora,0,1,im_end,1,Nora repaired 15 radios.,Nora repaired 15 radios.,15 radios,3
+k1,42,tr-zh-02-L1,zh,Rosa,0,1,im_end,1,Rosa washed 25 buckets.,Rosa washed 25 buckets.,25,2
+k1,42,tr-zh-02-L2,zh,Rosa,0,1,im_end,1,Rosa washed 27 buckets tomorrow.,Rosa washed 27 buckets tomorrow.,27 buckets,1
+k1,42,tr-zh-04-L1,zh,Milo,0,1,im_end,1,Milo recorded 35 observations.,Milo recorded 35 observations.,35,1
+k1,42,tr-zh-04-L2,zh,Milo,0,1,im_end,1,Milo recorded 37 observations yesterday.,Milo recorded 37 observations yesterday.,37 observations,3
+k1,42,tr-zh-06-L1,zh,Otto,0,1,im_end,1,Otto planted 45 succulents.,Otto planted 45 succulents.,45 succulents,3
+k1,42,tr-zh-07-L1,zh,Cleo,0,1,im_end,1,Cleo carried 50 planks.,Cleo carried 50 planks.,50 planks,3
+k1,43,tr-zh-00-L1,zh,Nora,0,1,im_end,1,Nora repaired 15 radios.,Nora repaired 15 radios.,15 radios,3
+k1,43,tr-zh-04-L2,zh,Milo,0,1,im_end,1,Milo recorded 37 observations yesterday.,Milo recorded 37 observations yesterday.,37 observations,3
+k1,43,tr-zh-06-L1,zh,Otto,0,1,im_end,1,Otto planted 45 succulents.,Otto planted 45 succulents.,45 succulents,3
+k1,43,tr-zh-07-L1,zh,Cleo,0,1,im_end,1,Cleo carried 50 planks.,Cleo carried 50 planks.,50 planks,3
+k1,44,tr-zh-00-L1,zh,Nora,0,1,im_end,0,Nora repaired 15 radios.,"Nora repaired 15 radios. 
+
+Translated into Chinese: 
+
+Nora repaired 15 radios.
+
+The translation is:
+
+Nora repaired 15 radios.",15 radios repaired.,3
+k1,44,tr-zh-02-L1,zh,Rosa,0,1,im_end,0,Rosa washed 25 buckets.,"Rosa washed 25 buckets. 
+
+翻译：Rosa washed 25 buckets.",25  buckets,2
+k1,44,tr-zh-04-L2,zh,Milo,0,1,im_end,1,Milo recorded 37 observations yesterday.,Milo recorded 37 observations yesterday.,37 observations,3
+k1,44,tr-zh-05-L1,zh,Vera,0,1,im_end,1,Vera bound 40 notebooks.,Vera bound 40 notebooks.,40 notebooks,1
+k1,44,tr-zh-06-L1,zh,Otto,0,1,im_end,0,Otto planted 45 succulents.,"Otto planted 45 succulents. 
+
+Translated into Chinese: 
+Otto planted 45 succulents.
+
+The name ""Otto"" is pronounced as ""Ot"" in Chinese. 
+
+The digits ""-"" and ""-"" are not used in",45 succulents,3
+k1,44,tr-zh-07-L1,zh,Cleo,0,1,im_end,0,Cleo carried 50 planks.,"Cleo carried 50 planks. 
+
+翻译：Cleo carried 50 planks.",50 planks,3

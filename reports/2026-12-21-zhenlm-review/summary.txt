@@ -1,0 +1,56 @@
+Native, model/system/task/n/first restricted to 4/first unrestricted/exact/unique prompts
+sft3 0 copy 128 107 1 1 72
+sft3 0 lookup 128 34 0 0 128
+sft3 0 history 128 38 0 0 128
+sft3 0 add 128 27 0 0 126
+sft3 0 en_zh 32 27 0 0 32
+sft3 0 zh_en 32 13 0 0 32
+sft30 0 copy 128 110 0 0 72
+Copy contains expected 128
+sft30 0 lookup 128 37 0 0 128
+sft30 0 history 128 34 0 0 128
+sft30 0 add 128 35 0 0 126
+sft30 0 en_zh 32 30 0 0 32
+sft30 0 zh_en 32 21 0 0 32
+sft30 1 copy 128 126 9 9 72
+sft30 1 lookup 128 36 0 0 128
+sft30 1 history 128 35 0 0 128
+sft30 1 add 128 35 0 0 126
+sft30 1 en_zh 32 31 0 0 32
+sft30 1 zh_en 32 25 0 0 32
+
+JSON, n/parse/shape/content/id/city
+free 48 0 0 0 0 0
+free 16 0 0 0 0 0
+free 16 0 0 0 0 0
+free 16 0 0 0 0 0
+json 48 44 38 29 30 43
+json 16 13 10 2 2 12
+json 16 16 14 13 14 16
+json 16 15 14 14 14 15
+schema 48 48 48 32 32 47
+schema 16 16 16 3 3 15
+schema 16 16 16 14 14 16
+schema 16 16 16 15 15 16
+
+Order, n/content/id/city
+id_first 32 6 6 31
+city_first 32 0 0 28
+target_first 32 0 0 16
+target_last 32 0 0 13
+
+Fixed example, n/without/with/copied Q07
+schema 48 32 0 48
+id_first 32 6 0 32
+city_first 32 0 0 32
+target_first 32 0 0 32
+target_last 32 0 0 32
+
+Q8 history, n/only correct numeric string/exact/identical to chat/chat minus method length
+chat 48 32 0 48 {0: 48}
+concatenated 48 32 0 41 {0: 48}
+one_system 48 30 0 8 {42: 48}
+no_system 48 27 2 9 {86: 48}
+
+Loss improvement fraction from completed responses >128 body tokens
+86.155%

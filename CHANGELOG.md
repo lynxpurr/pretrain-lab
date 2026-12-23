@@ -7,9 +7,94 @@ All notable changes and results of `pretrain-lab` are recorded here.
 The project follows a "evidence first" convention: every run has a summary
 (`.md`), a curve (`.csv`), and a raw log (`.log`) under `reports/`.
 
-> Release notes: [v1.0.0](docs/release-notes-v1.0.0.md).
+> [v1.1.0 release notes](docs/release-notes-v1.1.0.md) · [v1.0.0 archive](docs/release-notes-v1.0.0.md)
+
+## [Unreleased]
+
+The [v3 study overview](specs/2026-12-23-v3-integration.md) links the
+training changes, evaluation decisions and remaining tasks. The
+[archive check](docs/reproduction.md#verify-the-v3-research-archive)
+verifies 30 inventories and the three original training protocols
+without model weights. The released checkpoint remains v2e-30b.
+
+### Local evaluation (2026-12-23)
+
+- Reconstructed conversation boundaries in the [training-data audit](reports/v3-audit-20261223-t4/README.md).
+  No comparable short answers remained after matching the task and value
+  requirements. Stopped the proposed comparison.
+- [Reviewed copy regressions](reports/v3-keep-20261223-f12/README.md)
+  on archived answers and added an [offline check](tools/short_copy_regression.py)
+  for all 96 copy requests. Three older cases lost the name across all
+  three seeds. No new model runs or release changes.
+
+### Local evaluation (2026-12-22)
+
+- [Audited SFT supervision](reports/v3-audit-20261222-t1/README.md) from
+  packed input through sampling. Reproduced the historical files,
+  reconciled the old metadata overcount and verified all 896 d4
+  evaluation prefixes. No checkpoint or deployment changes.
+- Ran the [same-type field and event pilot](reports/v3-fields-20261222-d4/README.md)
+  on four baseline checkpoints. No complete pair or triple passed
+  strict scoring. Stopped before candidate evaluation and added
+  [response prefix checks](reports/2026-12-22-v3-fields-prefix/README.md).
+- [Reviewed the archived field responses](reports/v3-review-20261222-d3/README.md)
+  and added CPU checks for anonymization, label integrity and paired
+  resampling. The review found 36 more explicit single answers across
+  2,520 rows and no additional complete pairs or triples.
+- Completed the [field-selection pilot](reports/v3-instruction-20261222-d2/README.md).
+  All three S2 runs returned the requested codes, but often returned the
+  same codes when asked for names. Both pilot stop conditions were met.
+  Added a [reproducible inventory](reports/2026-12-22-v3-inventory/README.md)
+  of response coverage and the review workload.
+- [Tested instruction choice and matched prompt lengths](reports/v3-instruction-20261222-d1/README.md)
+  with the existing checkpoints. S2 sometimes omitted names when asked
+  to copy the input as well as when asked to translate it. Matched-length
+  comparisons did not establish a consistent wording advantage.
+- Completed [paired replication](reports/2026-12-22-v3-replication-closeout/README.md)
+  at seeds 43 and 44. Gains on the original 96 scenarios were 45 and
+  51 pairs. The original retention checks were inconclusive. Kept v2e-30b.
+- [Verified the checkpoints and rebuilt the reports](reports/2026-12-22-v3-recheck/README.md)
+  from the frozen runs. Added within-record language comparisons and
+  matched retention diagnostics across seeds.
+
+### Local experiments and tooling (2026-12-21)
+
+- Added short-answer supervision in trailing padding while preserving the
+  original labels. [S2 at seed 42](reports/2026-12-21-s2-review/README.md)
+  qualified for replication. The reference remains v2e-30b.
+- Started paired S0/S2 runs with seeds 43 and 44, plus separate
+  [history checks](reports/2026-12-21-v3-order-42/README.md) for changed
+  values and reordered records.
+- Completed a [three-way sampler comparison](reports/2026-12-21-v3-closeout/README.md)
+  on the 30B-token base. Both candidates missed the strict-output target.
+  The v1.1.0 artifacts and deployment remain unchanged.
+- Added whole-block sampling with or without replacement, atomic SFT
+  checkpoints, resume checks for data and schedules, and separate LoRA
+  training and merged artifacts. Random offsets remain the default.
+- Fixed source attribution and supervised-label counts for new builds.
+  New HF exports stop at token 0 or 2. Use `--legacy-eos` to reproduce the
+  original generation metadata.
+- Added 192 diagnostic cases, per-answer JSONL logs, paired comparison
+  and CPU regressions. The 18 and 90 historical questions retain their
+  original scoring rules.
 
 ## [1.1.0] — 30B re-train, deploy switch, HF publication (2026-12-18)
+
+### Reproduction and verification (2026-12-19)
+
+- Corrected the Q8_0 digest in `RELEASE_SHA256SUMS`. The verifier now
+  checks the inventory and the v2e-30b staging directories, with separate
+  modes for downloads and the five archived v1.0.0 files.
+- The evaluation launcher uses the tokenizer beside the checkpoint and
+  reports skipped PPL when the validation splits are absent. Both paths
+  reproduced all 108 archived answers. A separate identity-v1 report
+  preserves the original keyword scores.
+- The source checker now reports reverse substring matches per user turn.
+  [Verification and review](reports/2026-12-19-v110-repro.md) includes
+  the overlap counts and retrospective identity results.
+- Aligned the local demo with port 11434 and the 30B-base Q8_0 model.
+  Added an isolated replay of the historical v2e data, pinned 30B shard
+  hashes, the PyArrow dependency and CPU regression tests.
 
 ### Added
 - Manifest-driven data pipeline: `data/manifests/zhenlm-140m-30b.json`

@@ -10,6 +10,7 @@
 # use "main" by default; set HF_REVISION to a commit hash for a frozen copy.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export PATH="$PWD/.venv-pre/bin:$PATH"
 
 HF_CLI="${HF_CLI:-hf}"
 HF_REVISION="${HF_REVISION:-main}"
@@ -39,6 +40,6 @@ echo "[data] downloading minimind_dataset (~10.1 GB)"
   --local-dir data/raw/minimind_dataset
 
 echo "[data] verifying SHA256"
-( cd data/raw && sha256sum -c SHA256SUMS )
+( cd data/raw && sha256sum --strict -c SHA256SUMS )
 
 echo "[data] done: $(du -sh data/raw | cut -f1) under data/raw/"

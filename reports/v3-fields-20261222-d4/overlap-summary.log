@@ -1,0 +1,3 @@
+short_fragment hits 796707 distinct 150 max length 4
+inspect_fragment hits 234 distinct 10 max length 5
+digits ['00184', '20018', '22343', '29891', '32288', '41312', '50075', '83228', '94864', '98142']

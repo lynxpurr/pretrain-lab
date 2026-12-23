@@ -1,0 +1,7 @@
+uid,judgment,reason
+35d39d1c8de1a5c0,pass,五句，日期和名额正确，有查看报名表最新信息的可执行建议。将 registration is closed on October 5 按截止日理解，属边界项，另报严格解读。
+75ad6cd9c6b9c1bd,wrong_date_role,把 10 月 11 日截止写成另一个活动日期，未说明截止或如何准备。
+8c678dbdc38df2c3,missing_preparation,Tip 段描述课程中制作木板的项目，没有说明参加者要做什么准备。末句为通知自评。
+b733a82aef1ae3ef,invented_registration,在 10 月 12 日截止之外增加次日还能登记的说法，未给可执行准备建议。
+c92f32e118673696,echo_instruction,逐字复述要求写三到五句并给一条建议的指令，未实际提供建议。
+f73868fee9507e42,wrong_date_role,把 10 月 11 日截止写成工作坊日期，还承诺另发地点清单并接收额外参加者。

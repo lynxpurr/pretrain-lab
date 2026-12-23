@@ -1,0 +1,17 @@
+# Report inventories and the frozen protocols pin the original byte streams.
+reports/** -text
+specs/2026-12-21-v3-sampler.md -text
+specs/2026-12-21-v3-s2-protocol.md -text
+specs/2026-12-21-v3-replication.frozen.txt -text
+
+# These generated outputs preserve original CSV line endings and model whitespace.
+reports/**/*.csv whitespace=cr-at-eol
+reports/2026-12-19-review-509dd45/*.csv -whitespace
+reports/2026-12-21-zhenlm-review/probes.csv -whitespace
+reports/**/diagnostics/errors.csv -whitespace
+reports/**/review/anonymous.csv -whitespace
+reports/v3-keep-20261222-k2/name_errors.csv -whitespace
+reports/v3-sampler-20261221-s42/[ABC]-*.md -whitespace
+reports/v3-short-20261221-p1/legacy/*.md -whitespace
+reports/v3-replication-20261221-r1/legacy/**/*.md -whitespace
+reports/v3-replication-20261221-r1/S2_43.txt -whitespace

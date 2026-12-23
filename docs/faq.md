@@ -4,25 +4,20 @@
 
 **ZhenLM** (真) means true/honest; it is the model family. "140M" is the
 family label, and the exact parameter count is 137,847,552. The deployed SFT
-variant is **ZhenLM-140M-SFT-v2e** (Ollama `zhenlm-140m-sft-v2e-q8`). The
+variant is **ZhenLM-140M-SFT-v2e-30b** (Ollama `zhenlm-140m-sft-v2e-30b-q8`). The
 repository is the `pretrain-lab` project.
 
 ### Why 140M parameters?
 
-The goal was a complete from-scratch lifecycle on one 16 GB consumer GPU,
-not a competitive model. 140M (d768/L16/H12) gives ~52k tokens/s and a
-16-hour pre-training run; a 1B model would not fit the time/GPU budget.
-The report compares the result to GPT-2 124M-level capability, not to
-modern chat models.
+This size fit a single 16 GB card at about 51,000 training tokens per
+second. Pre-training took about 16 hours for 3B tokens and 6.83 days for
+the current 30B-token base. The parameter count stayed at 137,847,552.
 
 ### Why is the math so bad? Did you fix it?
 
-The dev set showed `3+5=8` and `7×6=42`, but those were memory + a narrow
-lookup table. On unseen combinations (`13×5`, `17+6`, `100−37`, `3×13`) the
-model is wrong across versions. The 14-question capability block scores
-0–3/14. The data-side "fixes" did not create arithmetic ability; 140M
-parameters and 3B tokens are not enough for reliable multi-digit arithmetic.
-This is disclosed, not hidden.
+Both v2e releases score 1/14 on the holdout math block. An earlier correct
+answer on `3+5` overlapped a training example. Increasing pre-training to
+30B tokens did not improve the block score.
 
 ### Why not deploy LoRA?
 
@@ -35,11 +30,10 @@ capability (holdout 42→48) but still does not close the gap.
 
 ### Why Q8_0 instead of Q4_K_M?
 
-Q4_K_M is smaller (103 MB) but **not faithful** for v2e: it loses the newly
-learned behavior (math 42→72, translation reverts to English). Q8_0 (174 MB)
-preserves it; F16 (326 MB) is bit-for-bit faithful in the 5/5 spot check.
-This is the "quantization eats weak memories" effect: the new behavior
-conflicts with the base prior, and quantization noise lets the prior win.
+Q4_K_M degraded arithmetic and translation on the earlier v2e release.
+For v2e-30b, the default Q8_0 matched 5 of 6 greedy outputs exactly and
+changed one explanation. F16 matched all six. See the
+[deployment comparison](../reports/2026-12-18-deploy-v2e30b.md).
 
 ### What is the "+6"/"+7"? Is it statistically significant?
 
@@ -65,11 +59,9 @@ artifact and a local demo.
 
 ### Can I use it commercially?
 
-The code and model weights are Apache-2.0; documentation and eval sets are
-CC BY 4.0. Upstream data licenses (FineWeb-Edu ODC-BY 1.0 + Common Crawl
-ToU; minimind_dataset Apache-2.0) still apply. Read `NOTICE` and
-`data/LICENSE`, and make your own legal assessment. The model may reproduce
-or paraphrase training data; outputs are your responsibility.
+The code and weights use Apache-2.0. Documentation and evaluation sets use
+CC BY 4.0. Review [NOTICE](../NOTICE) and [the data terms](../data/LICENSE),
+including the SkyPile terms, before choosing a use case.
 
 ### Can I run it on CPU?
 
@@ -79,12 +71,10 @@ the full pipeline assumes a CUDA GPU with ~12 GB peak memory.
 
 ### Why Chinese and English? Why these datasets?
 
-The target was a bilingual small model. English uses FineWeb-Edu
-(sample-10BT), Chinese uses minimind's `pretrain_t2t`; both are public and
-permissively licensed for this use. The 60/40 token mix was chosen to keep
-Chinese coverage while giving English enough volume to learn fluency.
-A language-split validation showed the English upsample did not dilute
-Chinese (±0.15% supervised PPL vs v2).
+The current mixture targets 60% English and 40% Chinese with FineWeb-Edu,
+Cosmopedia v2 and SkyPile-150B. The first release used FineWeb-Edu and
+minimind. The original tokenizer and SFT mix were retained to enable
+a controlled comparison.
 
 ### How was the evaluation contamination found?
 
@@ -107,13 +97,15 @@ authentication.
 
 ### What's next?
 
-The 900 per-question labels and the McNemar/bootstrap analysis are published,
-and a 47-question second review was completed on 2026-11-22; it did not
-reproduce the v2e advantage (11 vs 11; kappa 0.660/0.453). A fully
-independent reviewer is still pending, and a clean `v2f` rebuild is optional
-after v1.0. See [CHANGELOG.md](../CHANGELOG.md) and the release notes.
-Contributions and corrections are welcome, especially on evaluation
-methodology.
+The [same-type field and event checks](../reports/v3-fields-20261222-d4/README.md)
+found no complete baseline pairs or triples under strict scoring. Both
+pilots have stopped. The [training-data audit](../reports/v3-audit-20261222-t1/README.md)
+verified the label boundaries. A [follow-up audit](../reports/v3-audit-20261223-t4/README.md)
+found no comparable original and added short answers under the task and
+length criteria. On already recorded requests, a [copy check](../reports/v3-keep-20261223-f12/README.md)
+found that higher exact-copy totals can hide cases where S2 drops a name.
+Long-answer and translation retention remain unresolved, and v2e-30b
+remains deployed.
 
 ### How can I contribute?
 

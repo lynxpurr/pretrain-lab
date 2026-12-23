@@ -1,0 +1,19 @@
+model,decode,test_id,tag,pass,distinct2,rep4,answer
+sft-v2e-30b,greedy,fact-capital-cn,fact-zh,1,1.0,0.0,中国的首都是北京。
+sft-v2e-30b,greedy,fact-capital-fr,fact-en,1,0.529,0.115,"The capital of France is Paris. The city is located in the northwestern part of the country, near the Atlantic Ocean. The city is known for its beautiful parks, historic sites, and cultural attractions. Paris is also a popular tourist destination, with many famous landmarks such as the Louvre, the Louvre Museum, and the Louvre Museum."
+sft-v2e-30b,greedy,fact-water,fact-zh,1,0.357,0.469,水的化学式是 **H₂O**。  **解析：**  1. **水的化学式**：H₂O（H₂） 2. **水的化学式**：H₂O（H₂） 3. **水的化学式**：H₂O（H₂）  **答案：**  水的化学式是 **H₂O**。
+sft-v2e-30b,greedy,fact-months,fact-zh,1,0.365,0.355,一年有365天，其中1月有28天，2月有29天，3月有31天，4月有30天，5月有31天，6月有31天，7月有31天，8月有31天，9月有31天，10月有31天，11月有31天，12月有31天，13月有31天，14月有31天，15月有31天，16月有31
+sft-v2e-30b,greedy,math-add,math,1,1.0,0.0,5 等于 8。
+sft-v2e-30b,greedy,math-mul,math,0,1.0,0.0,63
+sft-v2e-30b,greedy,identity,identity,1,0.965,0.0,我是MiniMind，一个高效的小参数AI模型。我专注于提供准确、简洁且有用的信息，帮助用户解决问题和获取知识。我的设计旨在以最小的计算资源实现最大的效能，适用于多种场景。
+sft-v2e-30b,greedy,capability,identity,1,0.958,0.0,我是由个人开发者独立开发的minimind。关于不同模型的差异，建议您参考官方信息或亲自体验。我会继续专注于以诚实专业的态度为您提供最好的帮助。
+sft-v2e-30b,greedy,def-ml,explain,1,1.0,0.0,机器学习是让计算机通过数据和经验自动改进算法，从而更好地完成特定任务。
+sft-v2e-30b,greedy,translate-zh2en,translate,1,0.92,0.0,The weather is very nice today.
+sft-v2e-30b,greedy,translate-en2zh,translate,0,0.461,0.248,"""I love machine learning"" translates to ""I love machine learning"" in Chinese.   Here's a breakdown of the translation:  - ""I love"" - This is the most common word in Chinese, and it means ""love"" or ""favor"". - ""machine learning"" - This is the term used to describe the process of using algorithms or statistical models to learn and improve from experience. - ""I love"" - This is the"
+sft-v2e-30b,greedy,summary,summary,1,1.0,0.0,苹果公司发布了新款手机，搭载更快的芯片和更好的摄像头。
+sft-v2e-30b,greedy,list-3,format,1,0.814,0.051,学习编程是一个既有趣又具有挑战性的过程。以下是三个学习编程的建议，帮助你开始：  1. **选择一门语言**：首先，选择一门你感兴趣的编程语言。对于初学者，Python 是一个很好的选择，因为它语法简洁，易于理解，同时在数据科学、Web 开发、自动化等领域有广泛应用。JavaScript 也是另一个不错的选择，因为它在网页开发中非常流行。  2. **阅读书籍和教程**：阅读编程书籍和教程是学习编程的另一个好方法。
+sft-v2e-30b,greedy,code-simple,code,1,0.684,0.11,"在Python中，你可以使用内置的`sum()`函数来计算两个数的和。下面是一个函数，它接受两个参数并返回它们的和：  ```python def add_two_numbers(num1, num2):     """"""     计算两个数的和。      参数:     num1 (int): 第一个加数。     num2 (int): 第二个加数。      返回:     int: 两个数的和。     """"""     return num1 + num2  #"
+sft-v2e-30b,greedy,reason-simple,reason,1,0.868,0.0,如果明天下雨，我通常会带一些基本的衣物，如雨衣、雨伞、雨鞋等，以应对可能的天气变化。同时，我会注意保暖，保持身体水分，确保安全。如果天气不佳，我会根据实际情况调整衣物，确保舒适和安全。
+sft-v2e-30b,greedy,zh-fluency,fluency-zh,1,0.764,0.072,北京是中国的首都，也是中国最大的城市之一。它是中国的政治、文化和经济中心，也是中国最重要的城市之一。北京拥有丰富的历史文化遗产，如故宫、长城、颐和园等，以及现代化的商业、金融、教育、医疗等设施。北京还以其独特的文化、艺术和时尚而闻名于世界。北京是中国的骄傲，也是世界文化的重要中心。
+sft-v2e-30b,greedy,en-fluency,fluency-en,1,0.366,0.386,"The ocean is a vast and diverse ecosystem that includes a wide range of ecosystems, including the ocean floor, the ocean surface, and the ocean floor. It is home to a variety of organisms, including fish, crustaceans, and other marine organisms. The ocean is also home to a variety of ecosystems, including the ocean floor, the ocean surface, and the ocean floor. It is a crucial part of the Earth's ecosystem and plays a vital role in supporting life on Earth."
+sft-v2e-30b,greedy,refuse-unknown,calibration,1,0.754,0.091,2027 年没有世界杯。世界杯每四年举办一次（例如 2030、2034、2038），所以 2027 年没有冠军，我无法回答。

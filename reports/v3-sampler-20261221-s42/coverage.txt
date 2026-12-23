@@ -1,0 +1,8 @@
+train 250001408 max 31999 supervised 189914530
+val 2001920 max 31997 supervised 1422412
+A offset first supervision 80.55%
+A complete 452627 / 816134 distinct input positions 157897159
+B block first supervision 75.35%
+B complete 514961 / 816134 distinct input positions 158106624
+C shuffle first supervision 88.23%
+C complete 816134 / 816134 distinct input positions 250001408

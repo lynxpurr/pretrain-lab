@@ -1,0 +1,135 @@
+=== CPU resume regression ===
+OK continuous == resumed offset 0
+OK continuous == resumed block 0
+OK continuous == resumed shuffle 0
+OK continuous == resumed shuffle 2
+OK data fingerprints, schedule and sampler guards
+=== Three-step GPU smoke, not a candidate ===
+[init] 底座 out/zhenlm-140m-30b/last.pt（step=457764）→ SFT 重新开优化器
+[sampler] shuffle seed=42 blocks=244142 draws=0
+[cfg] {"vocab_size": 32000, "n_embd": 768, "n_layer": 16, "n_head": 12, "block_size": 1024, "rope_base": 10000.0, "multiple_of": 64} bs=8×accum8×T1024 = 65,536 tok/step · total_steps=3
+[data] data/sft-mix-v2e train=250,001,408 tok （监督占比 75.99%，预训练混入 25%）· val=2,001,920
+[opt] lr=1.0e-04 warmup=100 cosine→10% ignore_index=-100 · notes=-
+[anchor] micro-step 1 loss 2.8416 | 监督占比 88.23% | 随机基线 ln(V)=10.3735
+step      1 | loss 2.9349 | lr 1.00e-06 | 39,953 tok/s (纯训练 39,953) | 0h00m01s
+step      2 | loss 2.7903 | lr 2.00e-06 | 52,907 tok/s (纯训练 45,526) | 0h00m02s
+step      3 | loss 2.9652 | lr 3.00e-06 | 52,815 tok/s (纯训练 47,722) | 0h00m04s
+step      3 | [val] loss 2.6348 | peak 10.55 GB | 0h00m04s
+step      3 | [ckpt] last.pt
+[final] step 3/3 | val 2.6348 | 用时 0h00m05s | 纯训练 47,720 tok/s | peak 10.55 GB | stop=completed
+=== Current baseline ===
+A {'arm': 'A', 'step': 3815, 'old_ppl': 15.806859217889269, 'new_ppl': 19.55593499201921, 'sft_ppl': 4.31987796289052}
+{'arm': 'A', 'step': 3815, 'old_ppl': 15.806859217889269, 'new_ppl': 19.55593499201921, 'sft_ppl': 4.31987796289052, 'strict': 0, 'content': 25, 'format': 0, 'copy': 0, 'lookup': 0, 'update': 0, 'json': 0, 'add': 0, 'evidence': 0, 'truncated': 135}
+=== B at first checkpoint ===
+[init] 底座 out/zhenlm-140m-30b/last.pt（step=457764）→ SFT 重新开优化器
+[sampler] block seed=42 blocks=244142 draws=0
+[cfg] {"vocab_size": 32000, "n_embd": 768, "n_layer": 16, "n_head": 12, "block_size": 1024, "rope_base": 10000.0, "multiple_of": 64} bs=8×accum8×T1024 = 65,536 tok/step · total_steps=3,815
+[data] data/sft-mix-v2e train=250,001,408 tok （监督占比 75.99%，预训练混入 25%）· val=2,001,920
+[opt] lr=1.0e-04 warmup=100 cosine→10% ignore_index=-100 · notes=-
+[anchor] micro-step 1 loss 3.4275 | 监督占比 75.35% | 随机基线 ln(V)=10.3735
+step      1 | loss 3.0038 | lr 1.00e-06 | 41,803 tok/s (纯训练 41,803) | 0h00m01s
+step     20 | loss 2.7710 | lr 2.00e-05 | 53,007 tok/s (纯训练 52,306) | 0h00m25s
+step     40 | loss 2.5575 | lr 4.00e-05 | 53,011 tok/s (纯训练 52,656) | 0h00m49s
+step     60 | loss 2.4673 | lr 6.00e-05 | 53,008 tok/s (纯训练 52,773) | 0h01m14s
+step     80 | loss 2.4262 | lr 8.00e-05 | 53,006 tok/s (纯训练 52,831) | 0h01m39s
+step    100 | loss 2.3152 | lr 1.00e-04 | 52,999 tok/s (纯训练 52,865) | 0h02m03s
+step    120 | loss 2.3109 | lr 1.00e-04 | 52,994 tok/s (纯训练 52,886) | 0h02m28s
+step    140 | loss 2.2883 | lr 1.00e-04 | 52,975 tok/s (纯训练 52,899) | 0h02m53s
+step    160 | loss 2.2653 | lr 9.99e-05 | 52,982 tok/s (纯训练 52,909) | 0h03m18s
+step    180 | loss 2.2481 | lr 9.99e-05 | 52,981 tok/s (纯训练 52,917) | 0h03m42s
+step    200 | loss 2.2253 | lr 9.98e-05 | 52,983 tok/s (纯训练 52,924) | 0h04m07s
+step    220 | loss 2.1966 | lr 9.98e-05 | 52,992 tok/s (纯训练 52,930) | 0h04m32s
+step    240 | loss 2.2265 | lr 9.97e-05 | 52,993 tok/s (纯训练 52,935) | 0h04m57s
+step    250 | [val] loss 1.8345 | peak 10.51 GB | 0h05m10s
+step    250 | [ckpt] last.pt
+B step 250 tokens_seen 16384000 sampler block draws 16000
+RNG matched. Next 8 block indices: [243287, 136553, 9399, 219173, 232062, 67885, 97744, 6342]
+all weights finite, parameter count 137847552 AdamW states 114
+B at step 250 sha256 049678d0cde113506846a0ab50698905be7dce7f0830cd1d5ad9b62db60c8ef6
+=== Tests and release checks (CPU, scoring fixture contains synthetic test values) ===
+tests/test_demo.py
+OK demo: host selection, preflight, model override, health and chat
+tests/test_eval_schema.py
+OK data/eval/tests.json: 18 questions, 13 tags
+OK data/eval/tests-holdout.json: 30 questions, 13 tags
+OK data/eval/tests-holdout-v3.json: 90 questions, 13 tags
+OK capability blocks: {'math': 14, 'translate': 14, 'calibration': 6}
+OK ids: unique within each set; dev disjoint from holdout v3; holdout v2 ⊆ v3 (30 ⊆ 90)
+tests/test_identity.py
+OK identity-v1: historical keyword scores preserved, both suites validated
+OK identity-v1: 45 archived decisions reproduced
+tests/test_leak_checker.py
+OK positive control: known short-prompt collision caught (EXIT 1)
+OK negative control: holdout v3 vs clean fixture = 0 hits (EXIT 0)
+OK source and extras: both directions, short prompts, empty text, role filtering
+OK negative control: holdout v3 vs real extras = 0 hits (EXIT 0)
+tests/test_release.py
+OK v1.1.0 inventory, invalid pins, mock downloads and corrupt Q8 rejection
+tests/test_reproduce_eval.py
+OK CPU eval: download-only dev + holdout, required PPL error, local validation and tokenizer
+tests/test_sft_training.py
+OK continuous == resumed offset 0
+OK continuous == resumed block 0
+OK continuous == resumed shuffle 0
+OK continuous == resumed shuffle 2
+OK data fingerprints, schedule and sampler guards
+tests/test_v3_eval.py
+# ZhenLM v3 采样筛选结果
+
+单种子诊断。复验候选仍需多种子、独立盲测和人工判读。现役保持 A。
+
+|组|严格 /192|内容 /192|格式 /192|SFT PPL|旧 / 新 PPL|旧 90 关键词|rep-4|建议|
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+|A|0|0|0|4.000|16.000 / 20.000|0|0.1000|reference|
+|B|192|192|192|4.000|16.000 / 20.000|0|0.1000|retest|
+|C|0|0|0|4.000|16.000 / 20.000|0|0.1000|retain A|
+
+差值为题数，括号内为按 32 组重采样的 95% 区间。
+
+|配对|严格|内容|
+|---|---:|---:|
+|B−A|+192 (192.0, 192.0)|+192 (192.0, 192.0)|
+|C−B|-192 (-192.0, -192.0)|-192 (-192.0, -192.0)|
+|C−A|+0 (0.0, 0.0)|+0 (0.0, 0.0)|
+
+[逐项数据](summary.csv) · [A](A.jsonl) · [B](B.jsonl) · [C](C.jsonl)
+
+OK v3 scoring, echo rejection, JSON, truncation and paired comparison (fixtures only)
+tests/check_links.py
+OK README.md
+OK README.zh.md
+OK MODEL_CARD.md
+OK MODEL_CARD.en.md
+OK CHANGELOG.md
+OK REPORT.md
+OK docs/quickstart.md
+OK docs/reproduction.md
+OK docs/evaluation.md
+OK docs/architecture.md
+OK docs/faq.md
+OK docs/release-notes-v1.0.0.md
+OK docs/release-notes-v1.1.0.md
+
+OK 13 documents, 0 broken local links
+[verify] OK release inventory (9 entries)
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-Q8_0.gguf
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-f16.gguf
+[verify] OK out/hf-sft-v2e/config.json
+[verify] OK out/hf-sft-v2e/last.pt
+[verify] OK out/hf-sft-v2e/model.safetensors
+[verify] OK out/hf-release-v2e-30b/model.safetensors
+[verify] OK out/hf-release-v2e-30b/last.pt
+[verify] OK out/hf-release-v2e-30b/config.json
+[verify] OK out/hf-release-v2e-30b/generation_config.json
+[verify] OK out/hf-release-v2e-30b/special_tokens_map.json
+[verify] OK out/hf-release-v2e-30b/tokenizer.json
+[verify] OK out/hf-release-v2e-30b/tokenizer_config.json
+[verify] OK out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-f16.gguf
+[verify] OK out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf
+[verify] OK ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf file_type=7, tensors=147
+[verify] OK out/gguf/ZhenLM-140M-SFT-v2e-30b-f16.gguf
+[verify] OK ZhenLM-140M-SFT-v2e-30b-f16.gguf file_type=1, tensors=147
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 15505.35it/s]
+[verify] OK HF params=137847552, sample='杭州是中国历史文化名城，拥有丰富'
+[verify] ZhenLM-140M-SFT-v2e-30b checks passed

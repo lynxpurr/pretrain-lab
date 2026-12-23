@@ -2,9 +2,9 @@
 
 **2026-11-22** · Project: [pretrain-lab](https://github.com/lynxpurr/pretrain-lab) ·
 Model family: **ZhenLM-140M** · Deployed variant: **SFT v2e** ·
-[Model card](https://github.com/lynxpurr/pretrain-lab/blob/develop/MODEL_CARD.en.md) ·
-[Evaluation](https://github.com/lynxpurr/pretrain-lab/blob/develop/docs/evaluation.md) ·
-[Full report](https://github.com/lynxpurr/pretrain-lab/blob/develop/REPORT.md)
+[Model card](https://github.com/lynxpurr/pretrain-lab/blob/v1.0.0/MODEL_CARD.en.md) ·
+[Evaluation](https://github.com/lynxpurr/pretrain-lab/blob/v1.0.0/docs/evaluation.md) ·
+[Full report](https://github.com/lynxpurr/pretrain-lab/blob/v1.0.0/REPORT.md)
 
 ## What this is
 
@@ -51,7 +51,7 @@ and not robust to reviewer/rubric"** — not as a capability win.
 
 - Weights: [lynxpurr/ZhenLM-140M-SFT-v2e](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e)
 - GGUF: [lynxpurr/ZhenLM-140M-SFT-v2e-GGUF](https://huggingface.co/lynxpurr/ZhenLM-140M-SFT-v2e-GGUF)
-- Local manifest: [`RELEASE_SHA256SUMS`](https://github.com/lynxpurr/pretrain-lab/blob/develop/RELEASE_SHA256SUMS)
+- Local manifest: [`RELEASE_SHA256SUMS`](https://github.com/lynxpurr/pretrain-lab/blob/v1.0.0/RELEASE_SHA256SUMS)
 
 `last.pt` is for `tools/eval.py` / `scripts/reproduce_eval.sh`; it is not
 needed for `transformers` or Ollama inference.
@@ -86,7 +86,7 @@ print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True
 ```
 
 Full pipeline (data → tokenizer → pre-training → SFT → GGUF):
-[`docs/reproduction.md`](https://github.com/lynxpurr/pretrain-lab/blob/develop/docs/reproduction.md).
+[`docs/reproduction.md`](https://github.com/lynxpurr/pretrain-lab/blob/v1.0.0/docs/reproduction.md).
 
 ## What changed in this release
 
@@ -115,8 +115,8 @@ The main drivers are calibration premise corrections (`2046 年没有世界杯`,
 `2044 年没有奥运会`), English fluency/reason answers with repetition or
 factual errors, and translation answers that add content. This is a second
 review, not a fully independent one. See
-[`evaluation.md`](https://github.com/lynxpurr/pretrain-lab/blob/develop/docs/evaluation.md) §6.1 and
-[`reports/2026-11-22-second-review-adjudication.md`](https://github.com/lynxpurr/pretrain-lab/blob/develop/reports/2026-11-22-second-review-adjudication.md).
+[`evaluation.md`](https://github.com/lynxpurr/pretrain-lab/blob/v1.0.0/docs/evaluation.md) §6.1 and
+[`reports/2026-11-22-second-review-adjudication.md`](https://github.com/lynxpurr/pretrain-lab/blob/v1.0.0/reports/2026-11-22-second-review-adjudication.md).
 
 ## Known limitations
 
@@ -161,4 +161,4 @@ bash scripts/reproduce_eval.sh                  # dev + 90-question holdout
 
 Code and model weights are Apache-2.0; documentation and evaluation sets are
 CC BY 4.0. Upstream data attributions are in
-[`NOTICE`](https://github.com/lynxpurr/pretrain-lab/blob/develop/NOTICE).
+[`NOTICE`](https://github.com/lynxpurr/pretrain-lab/blob/v1.0.0/NOTICE).

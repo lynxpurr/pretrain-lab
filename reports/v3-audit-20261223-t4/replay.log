@@ -1,0 +1,38 @@
+2026-12-23T07:37:07+08:00
+Replayed conversations 100000
+Replayed conversations 200000
+Replayed conversations 300000
+Replayed conversations 400000
+Replayed conversations 500000
+base {'conversations': 595348, 'headers': 879019, 'labels': 127474702, 'long': 783105, 'long_labels': 125864677, 'short': 74453, 'short_labels': 854276, 'digits': 2846, 'letters': 297, 'cut': 904, 'cut_labels': 755749, 'empty': 20557, 'alnum': 1}
+added {'conversations': 149742, 'headers': 299484, 'labels': 1729826, 'short': 299484, 'short_labels': 1729826, 'alnum': 130448, 'digits': 169036}
+S2 declared vs prompt cues [(('changed', 'state'), 74871), (('copy', 'copy'), 74871), (('lookup', 'lookup'), 74871), (('unchanged', 'state'), 74871)]
+Matched source denominators 1157042 closed 373937 short 302628 single ASCII
+shape 2 2847 299484 2847
+shape_bpe 4 2846 127414 393
+length 2 3 64559 3
+language 3 3 55966 3
+history 3 3 14079 3
+position 2 2 4713 2
+task 0 0 0 0
+main 0 0 0 0
+exact_position 0 0 0 0
+task_first 0 0 0 0
+without_position 0 0 0 0
+ignore_chars 0 0 0 0
+merge_first 0 0 0 0
+merge_first_mixed 0 0 0 0
+request_only 7 99 84221 99
+Rejoined 857558 complete S0 turns. Candidates: 99 distinct: 88
+matched cells.csv
+matched d4.csv
+matched funnel.csv
+matched population.csv
+matched potential.csv
+matched prose.csv
+matched request_support.csv
+matched requests.csv
+matched roles.csv
+matched shape.csv
+T4 inputs, interval index, private feature fingerprints and all aggregate tables verified.
+2026-12-23T07:39:20+08:00

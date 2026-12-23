@@ -1,0 +1,9 @@
+declared,task,lang,history,arity,rows,unique,prompts,templates,labels
+changed,state,en,later,3,37435,37435,37435,72,216894
+changed,state,zh,later,3,37436,37436,37436,72,215589
+copy,copy,en,single,0,37435,37435,37435,4,216854
+copy,copy,zh,single,0,37436,37436,37436,4,215520
+lookup,lookup,en,first,3,37435,37435,37435,54,216870
+lookup,lookup,zh,first,3,37436,37436,37436,54,215531
+unchanged,state,en,later,3,37435,37435,37435,72,216937
+unchanged,state,zh,later,3,37436,37436,37436,72,215631

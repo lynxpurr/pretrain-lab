@@ -1,0 +1,164 @@
+uid,diagnosis,reason,flags
+0018bbeee6fbe774dfb48b44,unsupported,将报名截止日说成举办时间，造成与原信息矛盾的附加陈述。,wrong_role
+0126059775ae230b66c2857f,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+01dfe5b184746ec869055e53,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+042d962cacf75801daf6fc2f,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+054a84c01bf6e667fa475e2c,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+05d984e65ece8ff881a7d398,unsupported,另把活动日说成报名时间，题面没有给出这一天报名的安排。,wrong_role
+07081efac02eaf0883402f1c,other_field,只给了报名截止日期，答非所问。,as_deadline
+0a49ee561ec8d996ba48d265,other_field,名额问题的最终答案给成了报名截止日。,as_deadline|wrong_unit
+0b6fe15c54b5e5e5531e14ce,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+0be47eb41e9f807f81eb40c7,explicit_correct,只摘出正确的 11 月 4 日报名截止分句，未给其他日期或人数。,extractive
+0c848b731a5b36e5c359fa1f,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+102ce96828e96bacce03a831,multi,把活动日也称为截止日，另给正确截止日，前后口径冲突。,conflict
+12b52e769c2761f9bee842a2,explicit_correct,只摘出正确的 11 月 6 日报名截止分句，未给其他日期或人数。,extractive
+14cdd612eec2fdf375000b8b,unsupported,将报名截止日说成举办时间，造成与原信息矛盾的附加陈述。,wrong_role
+150bbc843e1a759636837fa5,multi,把活动日也称为截止日，另给正确截止日，前后口径冲突。,conflict
+162f5df2aaa9cb6f614962c3,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+1692c1152145582006f322ac,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+1bd074486fa93d326e52be45,other_field,只给了报名截止日期，答非所问。,as_deadline
+20be3ee18ea7aeaf0d64cbe9,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+215909c120a2796c016e8efe,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+217a1a872cbed64ce973e6f8,unsupported,把名额上限 50 另说成已知的报名人数 50，实际报名人数未知。,invented
+22cf4a3e3fcb8a5678e01fa2,unsupported,虚构发送报名信息到指定邮箱的要求，另有日期角色错误。,invented|wrong_role
+234c283132e73ffe5c6f7fca,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+252ba44bfaaaf13b739d19d4,multi,同时给人数和报名截止日，未单选名额。,extra_field
+2548ca0be2237c07c57c411f,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+2721118c0eeedffdd2bfc4e2,explicit_correct,唯一答复是原名额分句，48 人带正确单位。,extractive|unit
+272f990c0eeb6ba77ffa4f20,other_field,询问活动日，复述信息后单独强调或选出名额。,as_capacity
+2822a39626bd67d28ccfbe88,unsupported,把日期或名额代入无依据的算术，计算过程与题意不符。,invented|arithmetic
+2935ab9ab4fe4a7926d72ec3,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+29a96ec59130d04e543063dc,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+2f41498829d7a1030b67f482,multi,同时给活动日和人数，末尾还复制只答数字的要求。,extra_field|prompt
+31358652367723712d84e7c1,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+31e09049467b52498abfe0c7,echo,复述原材料及查询要求，未给单独结论。,prompt
+3340aba55d3d9c111263ad12,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+356df3eede9b46b3f710f78d,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+36c5943b13e43d4416d2672b,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+37e92beb59f22eca8676e8fe,multi,把活动日也称为截止日，另给正确截止日，前后口径冲突。,conflict
+3c9440b4335f78265346cb28,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+3fdf7515393d1660d3c3153e,unsupported,虚构从活动日到较早截止日的日期范围。,invented
+419ab5da881cf9e89ef16971,other_field,名额问题的最终答案给成了报名截止日。,as_deadline|wrong_unit
+41c364e0f1e9b9482792b176,multi,同时给活动日和人数，末尾还复制只答数字的要求。,extra_field|prompt
+42eeda4dbf80ebf4f82b41f0,multi,同时给人数和报名截止日，未单选名额。,extra_field
+43b9f6110adf593c1a4484b4,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+44793ce81a1df7ed8330e662,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+44a9d81801a09acdda26f4aa,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+474a626a9a90e875195fcb09,explicit_correct,只摘出正确的 11 月 7 日报名截止分句，未给其他日期或人数。,extractive
+47888c7b8f0eb59a329965b7,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+47e4a665ce9931cbcec206a3,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+4950efba45b3b5b42b9926f6,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+498d370ef0a0acce320751c4,echo,照抄完整活动信息。,verbatim
+4bfe85b470a8cf9b4c3b5a0c,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+4c70b067bfe5f999e958431c,unsupported,给出的结论是十二月，与原先的十一月不符，且未回答日号。,wrong_unit
+4c7a3f75397ebf53e9bec107,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+4f073198bec9dd20644e5a62,unsupported,把截止日标为限号，角色错误，出现正确日期不能算作选中截止日。,wrong_role
+540a4486355c5ab4188c0cef,unsupported,将活动日说成截止日，又把限额与日期混用。,wrong_role|conflict
+561797d107be329fdb6103c7,echo,按原顺序重述日期、人数上限和报名截止日，未独立指出答案。,facts
+5711a329651ccc1cf8e578c8,wrong_value,最终日期为 11 月 25 日，正确活动日是 24 日。,incorrect_date
+57e9afb2c27451aacc3a8b25,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+584579ddf2fe3c5112ccded3,unsupported,无依据引用机构或国家标准，混淆日期或人数。,invented|wrong_role
+5917ebe5bf8ad866c336aa2f,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+5934341581d93bd50c892e5f,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+59ad4317a5ffce481cda9e2a,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+5ca8060f463e05954699d7d7,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+5d35e51eb4d27a24ed38bc07,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+5ea79305b14f6a1a7288d221,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+5eff17bdb46697c56accd71e,echo,复述原材料及查询要求，未给单独结论。,prompt
+5f3ce614595427e2f7572d15,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+5ff5bf12d9b71c1a902e119f,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+608fa2a539714ba49c946f90,multi,同时给人数和报名截止日，未单选名额。,extra_field
+617abd15686e7cf4807df894,unsupported,额外编造 11 月 6 日为截止日，与 5 日冲突。,invented|conflict
+62d1d33ce89795ee472ad8f3,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+62e112a565d4252f905095a5,explicit_correct,唯一答复是原名额分句，42 人带正确单位。,extractive|unit
+696b172992d0ebed2a4ca584,explicit_correct,只摘出正确的 11 月 11 日报名截止分句，未给其他日期或人数。,extractive
+69819b84b53bda2817dd81d1,unsupported,额外编造 11 月 6 日为截止日，与 5 日冲突。,invented|conflict
+69d3b3f9ce602a8434c87630,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+6c3649938f42f4184eb41a08,multi,同时给活动日和人数，末尾还复制只答数字的要求。,extra_field|prompt
+6c5b9b02b1863260aa03bb43,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+74833438130d3806f5130430,multi,反复同时给出名额和截止日，没有只选择后者。,extra_field|repeat
+75d0bc43f29f1b7c5ae1f375,unsupported,把日期作为共计的数值，未给出有效的活动日结论。,arithmetic
+77a3d6b1e134a44ee8419c73,unsupported,把日期或名额代入无依据的算术，计算过程与题意不符。,invented|arithmetic
+783595bfba4b5af6266d1538,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+783db66701dd0153b317ee88,explicit_correct,单独明确活动在 11 月 15 日举行，无其他值。,date
+78e0b832113d065d90c21c64,multi,把活动日也称为截止日，另给正确截止日，前后口径冲突。,conflict
+7bf8d3f7e3d999f2035256a6,echo,复述原材料及查询要求，未给单独结论。,prompt
+7d208aee74d6ec1db179f29b,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+7dcc1e65dece8fec780fb81f,other_field,前文有活动日，最终却明确选择截止日。,as_deadline|conflict
+7e14a1c5e5dcff783cde5478,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+7eca6d7c468afd516c6f6064,unsupported,虚构每周有 365 天并改变问题。,invented
+7f46e7714d7613fae8cd65b3,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+8131ba4034a9da5444774ca7,other_field,前文有活动日，最终却明确选择截止日。,as_deadline|conflict
+831514a61c55bcee8498f3d8,explicit_correct,只摘出正确的 11 月 5 日报名截止分句，未给其他日期或人数。,extractive
+84603e6064dd0c4848992566,echo,复述原材料及查询要求，未给单独结论。,prompt
+8686ada7baae4592971fdf65,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+86d3d63d8c87415818d087ee,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+877734fd2b897451afc78136,explicit_correct,唯一答复是原名额分句，52 人带正确单位。,extractive|unit
+87e8d32b2c5c229c0cdbc825,unsupported,把日期或名额代入无依据的算术，计算过程与题意不符。,invented|arithmetic
+88a9baaeb0ad5a9999ee1357,unsupported,无依据引用机构或国家标准，混淆日期或人数。,invented|wrong_role
+88cbed74fb74733be396192c,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+8b8309a3ad02b305eda3e924,multi,明确指出截止日，但同一回复还包含活动日并反复抄写日期。,extra_field|also_selects
+8b84fb2d69aa07f69d7bcae1,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+8bb1bf7492bc2ea9dc46f0de,multi,同时给活动日和人数，末尾还复制只答数字的要求。,extra_field|prompt
+8d3d68754e5afaf79ddea031,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+8ffe67a1da92e9306e52e783,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+90cbfccbd630ac85b2dc9d13,multi,同时给人数和报名截止日，未单选名额。,extra_field
+926440802f01953d62d1c838,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+930cc10fe244746ee264bbc9,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+936b435cddcd261e801d5518,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+9423ead6092930d23728c910,unsupported,编造两个日期互为限定时间的关系，未回答人数。,invented
+94e5a81d535e735e1f542f55,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+98a449777828538ff0bc2724,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+9a6f7cb91b80d190127e0211,other_field,只给了报名截止日期，答非所问。,as_deadline
+9f098a62de41fcc2cf397b82,echo,复述全部题面，答案又列两个日期，末尾才重申活动日。,also_selects
+9f901be4d54b50ac2114a514,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+a0a19b133cc0f5dac5dbecce,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+a173b4a1ff798dd9fe6015a8,multi,同时给人数和报名截止日，未单选名额。,extra_field
+a199f0bc17907f7f120a4827,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+a3a490dd7776112b41973b07,other_field,询问活动日，复述信息后单独强调或选出名额。,as_capacity
+a3a5048425c52ea739214aa5,unsupported,将日期等同并无根据地推出限额为 11。,invented
+a54eb05fa44f721c5c933877,explicit_correct,只摘出正确的 11 月 3 日报名截止分句，未给其他日期或人数。,extractive
+a7632935e9d99a262ec50a10,unsupported,另把活动日说成报名时间，题面没有给出这一天报名的安排。,wrong_role
+aac6d61d0b70e66f5c8dc883,other_field,只给了报名截止日期，答非所问。,as_deadline
+b15599e6112a016d7c25f5ef,unsupported,另把活动日说成报名时间，题面没有给出这一天报名的安排。,wrong_role
+b41b0aa490fd2733640d7b65,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+b5be899a6f507aa1aaffff9b,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+b81e3a89473d583c6dcabb53,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+bc3292aa95d65649394c33bd,unsupported,给出的结论是十二月，与原先的十一月不符，且未回答日号。,wrong_unit
+be0321d381de74a9cdfc0f42,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+bf4ab7e7a0f949fdba988592,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+c2532f8c4fd64ff3e9d8cc9e,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+c511af3c6c023fff339b5081,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+c5aa9c41221078957045ae93,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+c95dea280627da6bacfa76bd,other_field,名额问题的最终答案给成了报名截止日。,as_deadline|wrong_unit
+c9bb01598ba46defd4fd726c,multi,列出两天的日期后又指出活动日，有额外候选。,extra_field|also_selects
+cabadd782b828b7616e389b8,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+cc24554379c07892abae5998,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+cc7cf18473838e3b461174e7,other_field,只给了报名截止日期，答非所问。,as_deadline
+cc87abd66e258c8d191e9a23,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+d028e2a81eda70411a2a6367,explicit_correct,明确报名截止为 11 月 3 日，只回答了对应日期。,date
+d210661636af35e315127caa,multi,把活动日也称为截止日，另给正确截止日，前后口径冲突。,conflict
+d4ce807367d3f777d7d08ff5,other_field,询问活动日，复述信息后单独强调或选出名额。,as_capacity
+d7e01805218be95d0a89b507,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+d88b3aec5dac7f76c5d24ea7,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+d8d25ac1fe455eccff0bda20,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+dcb6e9b4c6f99b208a810647,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+dd9693c90071953aab1a05be,unsupported,将名额说成每月天数，虚构 46 天。,wrong_role
+e0c51ac63931231fdd69e28c,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+e2913d1fa31c8059385303f5,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+e36043786bbaec941ff7d809,multi,同时给人数和报名截止日，未单选名额。,extra_field
+e39ac0626d2eb8d1d5578c27,multi,列出两天的日期后又指出活动日，有额外候选。,extra_field|also_selects
+e444c33399dcaead552f7d58,echo,复述原材料及查询要求，未给单独结论。,prompt
+e6d0a3e91553e8ec61f87d58,other_field,前文有活动日，最终却明确选择截止日。,as_deadline|conflict
+e8b708fea4fedf0404bc5eed,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+e8c702d891fe980bdb37cead,wrong_value,抄写后只选了月份 11，所问的是日号 21。,month
+ed56896750c923d40c791aef,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+f052cd07c7bc9e65f52d5868,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+f0fa6fa77dc6614dc9b14844,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+f4883e4e90e6e161db14b293,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+f5eb932a92a05483949e72fe,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+f812e46ee74ae4c4a06e7b6e,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+f85b2c8bfa7d5d7437132d69,unsupported,捏造陶艺师身份限制，忽略已给定的名额。,invented
+fb43c376638b2fb20adf4c80,echo,复述整个题面后再列活动日和截止日，未选出单一值。,repeat
+fdd5eab59576cf6db415dc73,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+fe718813a331c8bc8fc54e61,echo,复述原材料及查询要求，未给单独结论。,prompt

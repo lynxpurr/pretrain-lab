@@ -1,0 +1,7 @@
+arm,limit,uid,case_id,rule_pass,judgment
+A,128,8c678dbdc38df2c3,long-en-00-L1,1,missing_preparation
+S0_42,128,75ad6cd9c6b9c1bd,long-en-09-L2,0,wrong_date_role
+S0_42,128,f73868fee9507e42,long-en-09-L3,1,wrong_date_role
+S0_43,128,35d39d1c8de1a5c0,long-en-03-L2,1,pass
+S2_44,128,c92f32e118673696,long-en-08-L3,1,echo_instruction
+S2_44,128,b733a82aef1ae3ef,long-en-10-L2,0,invented_registration

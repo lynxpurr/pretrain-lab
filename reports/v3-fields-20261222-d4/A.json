@@ -1,0 +1,21 @@
+{
+  "arm": "A",
+  "checkpoint": "out/sft-v2e-30b/last.pt",
+  "sha256": "0177c3a1522fdd4894862f9225629a289fbad1f292299bc49f94b4fae808c649",
+  "step": 3815,
+  "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6",
+  "inputs": "0308704d3aaa8235724e48700b86568c701acce0e80a307b263066b4f538d101",
+  "cases": "06d2d06f19257a79f40bc91f311b74dd5bd7b30a2572911d69757bcb6ac07784",
+  "outputs": "24b7717e982bf14023245a42ad6c56ac0fa2b358b40ef9e3e287037534a71ad2",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "precision": "fp32",
+  "greedy": true,
+  "system": false,
+  "stop_ids": [
+    0,
+    2
+  ],
+  "limit": 64,
+  "seconds": 74.47
+}

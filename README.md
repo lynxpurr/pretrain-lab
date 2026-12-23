@@ -1,5 +1,7 @@
 # pretrain-lab
 
+[v1.1.0 release notes](docs/release-notes-v1.1.0.md) · [Quick start](docs/quickstart.md)
+
 **ZhenLM-140M — a 137.8M-parameter Chinese–English language model trained from random initialization on one 16GB GPU.**
 
 This is not a competitive open model. It is a complete, reproducible pipeline:
@@ -30,10 +32,12 @@ To build from source, see [`docs/reproduction.md`](docs/reproduction.md).
 
 ### Ollama + GGUF (recommended)
 
+Start Ollama on `127.0.0.1:11434` and install the `hf` CLI and Python 3.12.
+
 ```bash
 bash scripts/download_model.sh
 ( cd models/ZhenLM-140M-SFT-v2e-30b-GGUF && \
-  OLLAMA_HOST=127.0.0.1:11435 ollama create zhenlm-140m-sft-v2e-30b-q8 \
+  ollama create zhenlm-140m-sft-v2e-30b-q8 \
   -f Modelfile-ZhenLM-140M-SFT-v2e-30b-q8 )
 bash scripts/run_demo.sh                # http://127.0.0.1:7860
 ```
@@ -51,15 +55,17 @@ tok = AutoTokenizer.from_pretrained(repo)
 model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.float16)
 messages = [{"role": "user", "content": "请用一句话介绍杭州。"}]
 inputs = tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt")
-out = model.generate(**inputs, max_new_tokens=80, do_sample=False)
+out = model.generate(**inputs, max_new_tokens=80, do_sample=False, eos_token_id=[0, 2])
 print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 PY
 ```
 
 Build from source: [`docs/reproduction.md`](docs/reproduction.md) (v2 30B:
-~166 GB data, ~6.8 d pre-training; v1 3B: ~38 GB, ~16 h).
+166.5 GB plus the original inputs, ~6.8 d pre-training; v1 3B: ~38 GB, ~16 h).
 
 ## Results
+
+### Historical 3B-base comparison
 
 All numbers are greedy decoding, same chat template and tokenizer. Dev is for
 iteration; the 90-question holdout is for acceptance. `rep-4` = 4-gram
@@ -70,7 +76,7 @@ repetition rate (lower is better).
 | base (pre-training) | 6/18 | 12/90 | 0.738 | no instruction following |
 | SFT v1 | 16/18 | 47/90 | 0.248 | clean baseline |
 | SFT v2 | 15/18 | 47/90 | 0.168 | calibration/translation fixed, math regressed |
-| SFT v2e (deployed) | **17/18**\* | **53/90** | **0.138** | \*2 known residues; clean subset **15/16** |
+| SFT v2e (3B base) | **17/18**\* | **53/90** | **0.138** | \*2 known residues; clean subset **15/16** |
 | LoRA r=12, 2 epochs | 15/18 | 48/90 | 0.283 | not deployed |
 
 > Manual scores are the original audit. The 2026-11-21 re-judgment gives
@@ -91,28 +97,72 @@ repetition rate (lower is better).
 The capability blocks are the acceptance unit; single-question fixes do not
 generalize.
 
-### 30B re-train (2026-12-18) — controlled comparison
+### The 30B-token release
 
-The v2e SFT recipe re-trained on a 30B-token base (only the pre-training
-corpus differs; same data, SHA-verified). What is robust (identical data and
-protocol, no scoring noise): SFT val loss 1.6065 → **1.4848** (PPL 4.847 →
-4.320), holdout rep-4 0.138 → **0.106**. Block-level: translation 4/14 →
-**7/14**; **calibration 6/6 → 4/6** — the 30B model fabricates future-event
-specifics (e.g. Olympics host cities) where v2e refused; math 1/14 flat.
-The holdout-90 difference (59 → 60) is noise (McNemar p≈1.0). Two
-calibration-fix rounds failed and are kept as negative results (zero-sum at
-140M). See [`docs/evaluation.md`](docs/evaluation.md) §10 and
-`reports/2026-12-18-sft-v2e-30b.md`.
+Both bases used the same v2e SFT data and recipe. Pre-training changed
+both the corpus and the token budget. SFT validation loss fell from 1.6065
+to 1.4848 and holdout repetition from 0.138 to 0.106. The 90-question
+keyword score rose from 59 to 60 (paired p=1). Translation went from
+4/14 to 7/14, calibration from 6/6 to 4/6, and math stayed at 1/14.
+The small blocks and scoring errors limit inference. Both calibration
+experiments failed their original criteria.
+[Evaluation details](docs/evaluation.md#10-30b-base-controlled-comparison-2026-12-18)
+
+### Local sampling experiment, 2026-12-21
+
+On the same 30B-token base, shuffling whole blocks reduced SFT perplexity
+from 4.320 to 4.198 in one run. All three checkpoints scored 0/192 under
+strict output checks. Neither candidate qualified for replication.
+**v2e-30b remains the default.** See the
+[item-level review](reports/2026-12-21-v3-closeout/README.md).
+
+### Short-answer study (local research)
+
+[Study scope and task status (Chinese)](specs/2026-12-23-v3-integration.md) ·
+[Check the archived results](docs/reproduction.md#verify-the-v3-research-archive)
+
+With the same block order within each seed, S2 raised the share of short
+assistant labels from 0.67% to 2.00%. On the same 96 development scenarios,
+S2 answered both the changed and unchanged field correctly in 48, 45 and
+51 cases at seeds 42, 43 and 44. S0 scored zero at each seed. All four
+new runs scored zero on the original long-answer and translation checks,
+so regressions remain unresolved. **v2e-30b remains deployed.**
+
+In a field-selection pilot, all three S2 runs returned the correct code
+on 48/48 code requests. When asked for the name, they still returned the
+code 47, 48 and 43 times. The 48 pairs reuse eight records. No S0 run
+finished both answers for any pair. An
+[assistant review of the archived responses](reports/v3-review-20261222-d3/README.md)
+found some correct single values with extra wording. Crediting them
+did not add a single complete pair or triple. The original scores stand.
+
+The [same-type field and event pilot](reports/v3-fields-20261222-d4/README.md)
+found no complete strict passes on A or any S0 baseline. The pilot
+stopped before testing S2. A [CPU audit](reports/v3-audit-20261222-t1/README.md)
+verified the stored assistant labels and all 896 evaluation prefixes.
+The [training-data comparison](reports/v3-audit-20261223-t4/README.md)
+found no original and added examples matching on task, value shape,
+character count and token count.
+
+A [review of sentence copying](reports/v3-keep-20261223-f12/README.md)
+found net gains of 1, 11 and 14 exact copies on 32 development sentences.
+Every newly incorrect copy omitted the name. Three older examples showed
+that regression across all three seeds. Retention remains unresolved.
+
+[Replication](reports/2026-12-22-v3-replication-closeout/README.md) ·
+[Recheck](reports/2026-12-22-v3-recheck/README.md) ·
+[Review](reports/2026-12-21-s2-review/README.md) ·
+[History perturbations](reports/2026-12-21-v3-order-42/README.md)
 
 ## Limits
 
 - **Math**: memorized a few dev answers, not arithmetic.
-- **Translation**: learned a handful of instruction patterns; `Knowledge is power` often comes back in English.
+- **Translation**: Simple prompts work better on the new base. Seven of 14 translation questions still fail.
 - **Knowledge**: 140M parameters (3B and 30B tokens both) ≈ GPT-2-level; it
   will hallucinate names, dates, and details. The 30B model is more fluent
   but states wrong specifics more confidently (e.g. "Toronto" as Canada's
   capital, invented future Olympics hosts).
-- **Identity**: the SFT corpus comes from minimind; it often identifies as "minimind" even with greedy decoding.
+- **Identity**: The model may claim to be MiniMind in Chinese or Qwen from Alibaba Cloud in English.
 - **Context / safety**: 1024 tokens; no safety tuning, no RLHF, no bias evaluation.
 
 ## Evaluation notes
@@ -126,25 +176,22 @@ calibration-fix rounds failed and are kept as negative results (zero-sum at
 - **Holdout + second review**: dev rankings only partly reproduce; the
   90-question holdout is the acceptance set, and a 47-question second review
   did not reproduce the +7 (11 vs 11). See [`docs/evaluation.md`](docs/evaluation.md) §6.1.
-- **Quantization**: Q4_K_M is not faithful for v2e; Q8_0 is the default; F16
-  is bit-for-bit in the 5/5 spot check.
+- **Quantization**: On v2e-30b, F16 matched PyTorch on 6/6 prompts and the default Q8_0 matched 5/6. The older v2e degraded under Q4_K_M.
 
-## Reproduce
+## Reproduce evaluation
+
+The released checkpoint and its tokenizer are sufficient for all 108 questions.
 
 ```bash
 bash scripts/setup.sh
-bash scripts/download_data.sh
-.venv-pre/bin/python -I tools/train_tokenizer.py   # 32k BPE
-.venv-pre/bin/python -I tools/build_shards.py      # 3B-token memmap (legacy mode)
-.venv-pre/bin/python -I tools/build_shards.py --manifest data/manifests/zhenlm-140m-30b.json \
-  --out-dir data/shards-zhenlm-140m-30b-v2 --report-csv reports/<date>-build30b.csv
-# ^ 30B v2 build (manifest mode; sources/weights/targets live in the manifest)
-# pre-training / SFT commands: docs/reproduction.md
-bash scripts/reproduce_eval.sh                     # dev + 90-question holdout
+bash scripts/download_model.sh
+bash scripts/reproduce_eval.sh models/ZhenLM-140M-SFT-v2e-30b/last.pt
 ```
 
-Reproducibility evidence: v2e data rebuild 4/4 SHA256, evaluation rows 18/18
-byte-identical, F16 5/5. See `reports/2026-11-20-day10-repro-check.md`.
+The script reports skipped perplexity when validation files are missing.
+For PPL, [rebuild the validation files](docs/reproduction.md) and add `--require-ppl`.
+[Both evaluation paths](reports/2026-12-19-v110-repro.md) reproduced all 108 archived answers.
+Identity diagnostics appear alongside the original keyword scores.
 
 ## Repository map
 

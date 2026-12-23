@@ -1,0 +1,4 @@
+unchanged model.safetensors be109a4183be08b251fdb703b2cb609991d22f4f6d1e5f2489690ac4f9bc3612
+请用一句话介绍杭州。 18 80 2 True
+你叫什么名字？ 23 80 2 True
+1 加 2 等于多少？只回答数字。 2 80 2 True

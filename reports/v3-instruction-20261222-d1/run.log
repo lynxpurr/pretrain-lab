@@ -1,0 +1,10 @@
+A keep 528 Counter({'im_end': 359, 'length': 169}) 41.47 s
+S0_42 keep 528 Counter({'im_end': 329, 'length': 199}) 37.79 s
+S2_42 keep 528 Counter({'im_end': 440, 'length': 88}) 36.02 s
+S2_42 matched 2328 Counter({'im_end': 2244, 'length': 84}) 24.72 s
+S0_43 keep 528 Counter({'im_end': 300, 'length': 228}) 41.34 s
+S2_43 keep 528 Counter({'im_end': 407, 'length': 121}) 39.64 s
+S2_43 matched 2328 Counter({'im_end': 2187, 'length': 141}) 35.98 s
+S0_44 keep 528 Counter({'length': 280, 'im_end': 248}) 42.04 s
+S2_44 keep 528 Counter({'im_end': 362, 'length': 166}) 38.02 s
+S2_44 matched 2328 Counter({'im_end': 2236, 'length': 92}) 24.23 s

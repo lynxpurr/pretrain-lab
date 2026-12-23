@@ -1,0 +1,44 @@
+{
+  "original": {
+    "total": 189914530,
+    "chat": 127474702,
+    "short": 854276,
+    "ratio": 0.006701533610959137
+  },
+  "current": {
+    "total": 191644356,
+    "chat": 129204528,
+    "short": 2584102,
+    "ratio": 0.020000088541788568
+  },
+  "identical_blocks": 169271,
+  "n_changed": 74871,
+  "replay_blocks": 61036,
+  "trajectory": {
+    "draws_sha256": "9ac1bd33e27905ffd86c476e9caddf46182e121be3e708145a76ac93ec891d38",
+    "S0": {
+      "chat_read": 127482674,
+      "short_read": 854320,
+      "ratio": 0.006701459682278079,
+      "mean_micro_weight": 0.004744893295384119,
+      "chat_weight": 0.6816936816247868,
+      "min_supervised": 4106
+    },
+    "S2": {
+      "chat_read": 129212612,
+      "short_read": 2584258,
+      "ratio": 0.020000044577691844,
+      "mean_micro_weight": 0.013962694006742982,
+      "chat_weight": 0.6842470493500443,
+      "min_supervised": 4200
+    }
+  },
+  "unique_dialogues": 149742,
+  "labels": {
+    "lookup": 432401,
+    "changed": 432483,
+    "unchanged": 432568,
+    "copy": 432374
+  },
+  "filled_positions": 10804030
+}

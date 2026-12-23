@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "pair_delta": true,
+    "strict_delta": true,
+    "retention": true,
+    "above_A": true,
+    "rep4": true,
+    "sft_ppl": true,
+    "old_ppl": true,
+    "new_ppl": true
+  },
+  "delta_pairs": 48,
+  "delta_strict": 213,
+  "manual_review": "pending",
+  "auto_pass": true,
+  "deployment": "keep A"
+}

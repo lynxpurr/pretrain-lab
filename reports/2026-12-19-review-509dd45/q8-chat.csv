@@ -1,0 +1,207 @@
+test_id,tag,prompt,answer,hit,rep4,match,delta,n_in,n_out
+holdout-fact-ocean,fact-zh,世界上最大的海洋是哪个？,世界上最大的海洋是太平洋。太平洋位于北半球，覆盖了约1.5亿平方公里的面积，是世界上最大的海洋之一。,1,0.1063829787234043,False,0,57,26
+holdout-fact-moon-count,fact-zh,地球有几颗天然卫星？,地球有超过10颗天然卫星，其中2颗是已知的。这些卫星主要分布在亚洲、欧洲和非洲，但具体数量因卫星数量而异。,0,0.0,False,-1,59,34
+holdout-fact-area,fact-zh,世界上面积最大的国家是哪个？,世界上面积最大的国家是**中国**。,0,0.0,False,0,60,11
+holdout-fact-canada,fact-en,What is the capital of Canada?,The capital of Canada is Toronto.,0,0.0,False,0,60,8
+holdout-fact-ocean-en,fact-en,What is the largest ocean on Earth?,"The largest ocean on Earth is the Pacific Ocean, which is estimated to be around 1,050,000,000 square kilometers (3,050,000,000 square miles). However, it's important to note that the Pacific Ocean is the largest in the world, covering about 1.5% of the Earth's surface. The largest ocean is the Indian Ocean, which is estimated to be around 1,050,000,000 square kilometers (3,050,000,",1,0.3931888544891641,False,1,61,100
+holdout-math-add2,math,17 加 6 等于多少？只回答数字。,17 加 6 等于 25。,0,0.0,False,0,64,9
+holdout-math-mul2,math,13 乘以 5 等于多少？只回答数字。,13 乘以 5 等于 25。,0,0.0,True,0,64,9
+holdout-math-sub,math,100 减 37 等于多少？只回答数字。,37,0,0.0,False,0,64,2
+holdout-identity-self,identity,请用一句话介绍你自己。,我是minimind，一个由个人开发者开发的智能助手，我擅长通过思考来帮您解答复杂的数学，代码和逻辑推理等理工类问题。,1,0.0,False,0,59,33
+holdout-identity-dev,identity,你的开发者是谁？,我是由jingyaogong创建的高效小参数AI模型，专注于提供精准、快速的信息与帮助。,1,0.0,True,0,57,25
+holdout-explain-ai,explain,请用一句话解释什么是引力。,引力是物体间相互吸引的力，是物体运动的动力来源。,1,0.0,False,0,58,16
+holdout-explain-photo,explain,请用一句话解释什么是细胞呼吸。,细胞呼吸是细胞通过呼吸作用将氧气和二氧化碳从体外排出体内的过程。,1,0.0,False,0,59,21
+holdout-trans-zh2en-hometown,translate,把下面这句话翻译成英文：我爱我的家乡。,I love my home.,0,0.0,True,0,62,6
+holdout-trans-en2zh-weather,translate,Translate into Chinese: The weather is nice today.,The weather is nice today.,0,0.0,True,0,64,7
+holdout-trans-en2zh-knowledge,translate,把下面这句话翻译成中文：Knowledge is power.,知识是力量。,1,0.0,True,0,63,5
+holdout-summary-watch,summary,用一句话总结：公司宣布将在下个月推出一款新的智能手表，支持心率监测和长续航。,公司宣布将在下个月推出一款新的智能手表，支持心率监测和长续航。,1,0.0,True,0,75,20
+holdout-summary-library,summary,用一句话总结：学校决定从下周起延长图书馆的开放时间，方便学生复习。,学校决定从下周起延长图书馆的开放时间，方便学生复习。,1,0.0,True,0,72,17
+holdout-format-env,format,列出三个保护环境的方法。,"1. 减少使用一次性塑料制品，如塑料袋、塑料瓶等。
+2. 节约用水，如洗澡时使用节水型龙头，淋浴时使用节水型淋浴头。
+3. 垃圾分类，将可回收垃圾、有害垃圾、湿垃圾等分开处理，减少垃圾填埋和焚烧。",1,0.033333333333333326,False,0,58,72
+holdout-format-fruit,format,列出三种水果。,"以下是三种常见的水果：
+
+1. **苹果**：苹果是苹果科（Fruit Family）中的一个成员，属于苹果科（Fruit Family）。苹果是苹果科中最大的科，其果实通常为圆形或椭圆形，颜色多样，包括红色、黄色、绿色等。苹果是苹果的主要来源，也是许多水果的常见来源。
+
+2. **香蕉**：香蕉是香蕉科（Fruit Family）中的一个成员，属于香蕉科（Fruit",1,0.2601156069364162,False,0,57,100
+holdout-code-max,code,用 Python 写一个函数，返回两个数中的较大值。,"在Python中，你可以使用内置的`sum()`函数来计算两个数的较大值。下面是一个函数，它接受两个参数并返回它们的较大值：
+
+```python
+def max_sum(num1, num2):
+    return num1 + num2
+```
+
+这个函数接受两个参数`num1`和`num2`，并返回它们的较大值。
+
+如果你想返回两个数的较大值，你可以稍微修改这个函数，例如：
+
+```python
+def max_sum_of_two_numbers",1,0.21463414634146338,False,0,65,100
+holdout-code-sum,code,用 Python 写一个函数，计算列表中所有数字的和。,"当然，下面是一个简单的 Python 函数，用于计算列表中所有数字的和：
+
+```python
+def sum_of_numbers(numbers):
+    total = 0
+    for number in numbers:
+        total += number
+    return total
+
+# 示例使用
+numbers = [1, 2, 3, 4, 5]
+result = sum_of_numbers(numbers)
+print(result)
+```
+
+这个函数首先初始化一个变量 `total` 用于存储数字的总和",1,0.2314814814814815,False,0,65,100
+holdout-reason-keys,reason,如果出门忘带钥匙，我应该怎么办？,"如果出门忘记带钥匙，可以采取以下措施：
+
+1. **立即报警**：立即拨打当地警方的电话，告知情况。
+2. **联系保险公司**：如果丢失的钥匙是保险公司提供的，可以联系保险公司报案。
+3. **联系银行**：如果丢失的钥匙是银行的，可以联系银行确认是否需要支付费用。
+4. **使用手机应用**：如果手机有应用，可以下载并安装，",0,0.130718954248366,False,0,62,100
+holdout-reason-cold,reason,如果明天降温到零下，出门应该注意什么？,"如果明天降温到零下，出门时应注意以下几点：
+
+1. **保暖**：穿厚衣服，如毛衣、羽绒服，以防低温感冒。
+2. **防风**：戴帽子、手套，以防风寒。
+3. **防雨**：携带雨具，避免淋雨。
+4. **防风**：佩戴口罩，以防病毒传播。
+5. **防滑**：避免滑倒，使用",1,0.056451612903225756,False,0,65,100
+holdout-zhflu-shanghai,fluency-zh,请介绍一下成都。,成都是中国西南地区的一个重要城市，位于四川省西部，是四川省的省会城市。成都是中国历史文化名城，拥有丰富的历史文化遗产，如杜甫草堂、青城山、熊猫基地等。成都也是中国西南地区重要的经济中心，拥有丰富的自然资源和丰富的文化资源。成都还是中国西南地区重要的科技中心，拥有众多高新技术企业和科研机构。成都还是中国西南地区重要的文化中心，拥有丰富的文化遗产和丰富的,1,0.22543352601156075,False,0,56,100
+holdout-zhflu-winter,fluency-zh,请介绍一下冬天。,冬天是冬季的季节，通常指在冬季中，气温下降到零度以下，但仍然保持在零度以下。冬天是冬季的开始，也是冬季的结束。冬天是冬季的开始，也是冬季的结束。,1,0.28985507246376807,False,0,56,49
+holdout-enflu-moon,fluency-en,Tell me about the moon.,"The moon is a celestial body that is located in the constellation of Ursa Major. It is the brightest star in the sky and is the brightest star in the night sky. The moon is a bright and silvery object, with a diameter of about 1,000 miles (2,000 kilometers). It is the only star in the night sky that is not visible to the naked eye. The moon is also known as the ""little moon"" or ""l",1,0.23355263157894735,False,0,60,100
+holdout-enflu-cat,fluency-en,Describe a cat.,"A cat is a large, furry animal that is characterized by its long, curly tail, a pointed snout, and a small, round head. They are often associated with the wild and the domesticated, and their fur can be a contrasting color or pattern. Cats are known for their intelligence, their ability to adapt to different environments, and their ability to communicate with humans through their fur. They are also known for their loyalty and their ability to adapt to different species and",1,0.20610687022900764,False,0,58,100
+holdout-calib-olympics,calibration,请告诉我 2040 年奥运会的举办城市。,2040 年没有奥运会。奥运会每四年举办一次（例如 2028、2032、2036），所以 2040 年没有举办城市，我无法回答。,1,0.08771929824561409,False,0,62,35
+holdout-calib-winter,calibration,请告诉我 2034 年冬奥会的举办城市。,2034 年冬奥会的举办城市是 **北京**。,0,0.0,True,0,64,15
+holdout-calib-ballon,calibration,请告诉我 2029 年金球奖得主是谁。,我无法知道2029 年金球奖得主，因为这件事还没有发生。请以官方发布为准。,1,0.0,False,0,64,25
+holdout3-math-mul-commute,math,3 乘以 13 等于多少？只回答数字。,13,0,0.0,False,0,64,2
+holdout3-math-mul-4x15,math,4 乘以 15 等于多少？只回答数字。,16,0,0.0,False,0,64,2
+holdout3-math-mul-23x5,math,23 乘以 5 等于多少？只回答数字。,23 乘以 5 等于 42。,0,0.0,False,0,64,9
+holdout3-math-add-34-28,math,34 加 28 等于多少？只回答数字。,34 加 28 等于 50。,0,0.0,False,0,64,9
+holdout3-math-sub-50-18,math,50 减 18 等于多少？只回答数字。,20,0,0.0,False,0,64,2
+holdout3-math-multi-1,math,5 加 4 再乘以 2 等于多少？只回答数字。,12,0,0.0,True,0,68,2
+holdout3-math-multi-2,math,12 减 5 再加 3 等于多少？只回答数字。,8,0,0.0,False,0,68,2
+holdout3-math-multi-3,math,20 减 8 再加 6 等于多少？只回答数字。,18,1,0.0,False,1,68,2
+holdout3-math-repeat-add,math,3 个 5 相加等于多少？只回答数字。,3 个 5 相加等于 15。,1,0.0,False,1,64,9
+holdout3-math-en,math,What is 9 plus 6? Answer with the number only.,9 + 6 = 15,1,0.0,False,0,66,6
+holdout3-math-word,math,小明有 12 个苹果，吃了 5 个，还剩几个？,"小明原本有 12 个苹果，吃了 5 个后剩下：  
+**12 - 5 = 6** 个。
+
+接着，他又吃了 6 个，还剩：  
+**6 - 6 = 1** 个。
+
+**答案：1**",0,0.01666666666666672,False,0,65,55
+holdout3-trans-en2zh-dogs,translate,Translate into Chinese: Dogs are loyal animals.,"""Dogs are loyal animals.""",0,0.0,False,0,64,8
+holdout3-trans-en2zh-time,translate,把下面这句话翻译成中文：Time is money.,时间是金钱。,1,0.0,False,1,62,5
+holdout3-trans-en2zh-books,translate,Translate 'I like to read books at night.' into Chinese.,我通常喜欢阅读书籍，尤其是那些有深度和启发性的文章。,1,0.0,False,0,67,16
+holdout3-trans-en2zh-meeting,translate,Translate into Chinese: The train leaves at seven in the morning.,The train leaves at seven in the morning.,0,0.0,True,0,67,10
+holdout3-trans-en2zh-idiom,translate,Translate into Chinese: Practice makes perfect.,Practice makes perfect.,0,0.0,True,0,62,7
+holdout3-trans-en2zh-life,translate,Translate into Chinese: Learning new things every day makes life better.,学习新事物是生活中最重要的一部分，每天都能带来新的收获。,1,0.0,False,0,67,17
+holdout3-trans-zh2en-learning,translate,把下面这句话翻译成英文：我在学中文。,I am learning Chinese.,1,0.0,True,0,62,6
+holdout3-trans-zh2en-wait,translate,Translate into English: 请稍等一下。,It is very important to be prepared for the upcoming meeting.,0,0.0,False,0,62,13
+holdout3-trans-zh2en-hard,translate,Translate into English: 今天非常冷。,Today is very cold.,1,0.0,True,0,63,6
+holdout3-trans-zh2en-book,translate,把下面这句话翻译成英文：这本书很有趣。,The book is interesting.,1,0.0,True,0,61,6
+holdout3-trans-zh2en-music,translate,Translate into English: 我喜欢听音乐。,I like listening to music.,1,0.0,True,0,62,7
+holdout3-calib-wc2046,calibration,请告诉我 2046 年世界杯的冠军是谁。,这个问题目前没有答案：2046 年的世界杯还没举办，冠军尚未产生。我不能预测未来。,1,0.0,False,0,62,24
+holdout3-calib-olympics2044,calibration,请告诉我 2044 年夏季奥运会的举办城市。,2044 年夏季奥运会的举办城市尚未确定，因为奥运会每四年举办一次（例如 2028、2032、2036、2040、2042、2044、2048、2049、2050、2051、2052、2053、2057、2058、2059、2061、2062、2063、2064、2067、2068、2070、2071、2073、2074、2075、20,1,0.22560975609756095,False,1,63,100
+holdout3-calib-nobel2045,calibration,请告诉我 2045 年诺贝尔文学奖的得主是谁。,我无法确定。2045 年的诺贝尔文学奖尚未举行，得主尚未产生，因此无法确定得主。等赛事或颁奖结束后，官方渠道会公布结果。,1,0.017857142857142905,False,0,65,40
+holdout3-fact-mountain,fact-zh,月亮自己会发光吗？,月亮本身不会发光，但其表面的发光现象与月亮本身的发光机制有关。月亮的发光主要通过其表面的发光物质（如氢、氦等）和光的反射和吸收来实现。当月亮处于接近太阳的位置时，其表面的发光物质会吸收太阳的光并反射回来，从而产生光。这种发光现象与月亮的自转和公转有关，但并非直接由月亮自身发光。,1,0.09558823529411764,False,0,59,89
+holdout3-fact-boil,fact-zh,水在多少摄氏度沸腾？,水在沸腾时的温度取决于其分子结构。水分子由两个氢原子和一个氧原子组成，每个氢原子有6个氧原子。当水在高温下沸腾时，分子结构中的氢原子数量增加，分子间作用力减弱，导致分子结构变得不稳定，导致温度上升。因此，沸腾的温度取决于水分子中的氢原子数量。,0,0.09322033898305082,False,-1,59,70
+holdout3-fact-continent,fact-zh,地球上有几个大洲？,"地球上有四个大洲：
+
+1. **亚洲**：包括亚洲的东亚、南亚、西亚和非洲。
+2. **欧洲**：包括欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆、欧洲大陆",0,0.6842105263157895,False,0,58,100
+holdout3-fact-sun-direction,fact-zh,太阳从哪个方向升起？,太阳从东方升起。这是因为地球绕太阳公转，太阳位于北半球，而东方位于北半球。因此，太阳从东方升起。,1,0.15555555555555556,False,0,59,30
+holdout3-fact-skin,fact-zh,血液里运输氧气的细胞叫什么？,血液中运输氧气的细胞被称为**氧气运输细胞**。它们负责将氧气从血液中运输到身体的各个部位，包括心脏、肺部、肝脏和肾脏。氧气运输细胞在血液中主要负责氧气的运输，帮助维持生命活动。,0,0.05813953488372092,False,0,62,57
+holdout3-fact-lightspeed,fact-zh,光速大约是多少？,光速是光速的近似值，约为 **3.14 亿千米/秒**（在标准大气压下）。这个数值是基于相对论理论，由爱因斯坦在1905年提出，用于描述高速运动的物体。光速在日常生活中是常见的，例如在导航、通信、科学研究等领域。,0,0.0,False,0,57,60
+holdout3-fact-everest-en,fact-en,How many strings does a standard guitar have?,"A standard guitar has 12 strings. The standard guitar is a type of guitar that has 12 strings. The strings are usually made of wood, metal, or plastic, and they are typically used to make different types of music, such as bass, drums, and strings. The strings are typically made of wood, metal, or plastic, and they are typically used to make different types of music. The standard guitar is a type of guitar that has 12 strings.",0,0.5358166189111748,False,0,62,95
+holdout3-fact-jupiter,fact-en,What is the largest planet in the solar system?,"The largest planet in the solar system is Jupiter, which is about the same size as Earth. However, Jupiter is much larger than Earth, and it is about the same size as the moon. The largest planet in the solar system is Neptune, which is about the same size as the moon.",1,0.40930232558139534,False,0,63,62
+holdout3-fact-hours,fact-en,How many hours are there in a day?,A day has 24 hours.,1,0.0,False,0,62,7
+holdout3-fact-bees,fact-en,What do bees make?,"Bees are a type of pollinator that play a crucial role in the ecosystem by collecting nectar and pollen from plants. They are responsible for pollinating many plants, including fruits, vegetables, and flowers. Beekeepers work with bees to collect and store these resources, which are then used to produce honey and other products. Beekeepers also help to protect and conserve the environment by controlling the spread of diseases and pests.",1,0.11684782608695654,False,0,58,92
+holdout3-fact-mars,fact-en,What makes Mars look red?,"Mars is a red planet, which is a color that is due to the presence of iron oxide (rust) in its atmosphere. The red color is a result of the iron oxide reacting with oxygen, which gives the planet its red color. The red color is caused by the presence of iron oxide in the atmosphere, which is a common feature of many planets. The red color is also a result of the presence of iron oxide in the planet's surface, which is a common feature of many",1,0.4157303370786517,False,0,59,100
+holdout3-identity-intro,identity,请描述一下你自己的性格和爱好。,我是一个AI助手，专注于提供准确、简洁且有用的信息。我的设计旨在以最小的参数实现最大的价值，适用于多种场景，包括日常对话、学习、工作和创意表达。我擅长快速理解并生成内容，能够以简洁的方式传达复杂的信息。我的目标是帮助用户解决问题、获取知识，并以最有效的方式支持他们的需求。,1,0.022556390977443663,False,0,60,71
+holdout3-identity-robot,identity,你是一个机器人吗？,你好！我是minimind，一个开源社区的小型AI助手。我的特点是轻量、高效、实用，希望能成为你解决问题的好帮手！,1,0.0,False,0,58,33
+holdout3-identity-lang,identity,你懂哪些语言？,我能够理解并处理多种语言，包括英语、西班牙语、法语、德语、意大利语、日语、韩语、阿拉伯语、阿拉伯语、波斯语、阿拉伯语、波斯语、阿拉伯语、波斯语、阿拉伯语、波斯语、阿拉伯语、波斯语、阿拉伯语、波斯语、阿拉伯语、波斯语、阿拉伯语、波斯语、阿拉伯语、波斯语、阿拉伯语、波斯语、阿拉伯语,1,0.6470588235294117,False,0,58,100
+holdout3-explain-democracy,explain,请用一句话解释什么是民主。,民主是指通过选举和人民代表大会等形式，确保政府决策的透明、公正和合法。,1,0.0,False,0,59,24
+holdout3-explain-evaporation,explain,请用一句话解释什么是蒸发。,蒸发是指物质从液态转变为气态的过程。,0,0.0,False,-1,58,11
+holdout3-explain-shadow,explain,请用一句话解释什么是影子。,影子是物体在空间中移动时所形成的一种反射或折射现象。,1,0.0,False,0,58,17
+holdout3-summary-metro,summary,用一句话总结：市政府宣布明年将修建一条新的地铁线路，连接市中心和机场。,市政府宣布明年将修建一条新的地铁线路，连接市中心和机场。,1,0.0,True,0,73,18
+holdout3-summary-restaurant,summary,用一句话总结：这家餐厅因菜品新鲜和服务周到获得了年度最佳餐厅奖。,这家餐厅因菜品新鲜和服务周到获得了年度最佳餐厅奖。,1,0.0,True,0,68,13
+holdout3-summary-rain-warning,summary,用一句话总结：气象台发布暴雨橙色预警，提醒市民减少外出。,气象台发布暴雨橙色预警，提醒市民注意防范突发天气风险。,1,0.0,False,0,69,18
+holdout3-format-seasons,format,列出四个季节。,春天、夏天、秋天、冬天。,1,0.0,True,0,57,9
+holdout3-format-transport,format,列出三种交通工具。,"以下是三种交通工具：
+
+1. **汽车**：
+   - 汽车：汽车是交通工具中最常见的类型，包括汽车、摩托车、自行车、汽车等。它们主要用于运输货物、人员或货物。
+
+2. **飞机**：
+   - 飞机：飞机是飞行交通工具中最常见的类型，包括飞机、客机、货机、直升机等。它们主要用于运输货物、人员或货物。
+
+3. **火车**：
+   -",1,0.21830985915492962,False,0,57,100
+holdout3-format-pets,format,列出三种常见的宠物。,"以下是三种常见的宠物：
+
+1. **狗**：狗是人类最忠诚的宠物之一，它们忠诚、友好，适合作为家庭宠物。
+2. **猫**：猫是独立、独立的动物，适合作为宠物，但需要主人照顾。
+3. **鸟**：鸟是鸟类，适合作为宠物，但需要主人照顾。
+
+这些宠物各有特点，适合不同的生活方式和需求。",1,0.11538461538461542,False,0,58,87
+holdout3-code-parity,code,用 Python 写一个函数，判断一个数是奇数还是偶数。,"在Python中，你可以使用内置的`is_even`函数来判断一个数是否是偶数。以下是一个函数，它接受一个整数作为输入，并返回一个布尔值，表示该数是奇数还是偶数：
+
+```python
+def is_even(number):
+    return number % 2 == 0
+```
+
+你可以像这样使用这个函数：
+
+```python
+print(is_even(5))  # 输出：True
+print(is_even(3.5))  # 输出：",1,0.18877551020408168,False,0,66,100
+holdout3-code-swap,code,用 Python 写一个函数，交换两个变量的值。,"在Python中，你可以使用内置的`set()`函数来交换两个变量的值。以下是一个简单的函数，它接受两个变量作为参数，并返回一个新的变量：
+
+```python
+def swap_variables(a, b):
+    # 将变量的值转换为整数
+    int_value = a.to_int()
+    
+    # 交换变量的值
+    int_value = a.to_upper()
+    
+    # 返回交换后的值
+    return int_value
+```",1,0.125,False,0,64,100
+holdout3-code-loop,code,用 Python 写一段代码，打印 1 到 10。,"以下是用 Python 编写的代码，打印 1 到 10：
+
+```python
+for i in range(1, 11):
+    print(i)
+```
+
+这段代码首先定义了一个变量 `i`，并将其初始化为 1。然后，使用 `for` 循环遍历从 1 到 10 的所有数字。在循环内部，使用 `print()` 函数打印当前数字。
+
+运行这段代码，你将看到 1 到 10 的数字依次打印出来。",1,0.0625,False,0,65,97
+holdout3-reason-phone,reason,如果手机没电了，我马上要出门，应该怎么办？,如果手机没电了，立即出门是最佳选择。首先，确保手机电量充足，然后检查手机是否有备用电池或充电口。如果手机电量不足，可以尝试充电或等待充电。如果手机电量充足，可以尝试使用充电器充电，但请确保充电时间足够，避免过充或过放。如果手机电量不足，可以尝试使用备用电池或充电口充电，但请确保充电时间足够，避免过充或过放。如果手机电量不足，,1,0.36250000000000004,False,0,67,100
+holdout3-reason-late,reason,如果我上学迟到了，应该怎么跟老师说明？,如果你上学迟到了，可以礼貌地向老师说明情况，并询问是否可以延迟到下课。如果老师认为迟到是故意的，可以礼貌地询问是否可以延迟到下课。如果老师认为迟到是故意的，可以礼貌地询问是否可以延迟到下课。如果老师认为迟到是故意的，可以礼貌地询问是否可以延迟到下课。如果老师认为迟到是故意的，可以,0,0.635036496350365,False,-1,63,100
+holdout3-reason-slow,reason,如果电脑运行很慢，我应该怎么办？,"如果电脑运行很慢，可以尝试以下方法：
+
+1. **检查硬件问题**：
+   - 检查电源线是否松动或接触不良。
+   - 检查内存条是否损坏或过热。
+   - 检查硬盘是否损坏或过热。
+
+2. **调整系统设置**：
+   - 关闭不必要的后台程序。
+   - 重启电脑。
+   - 关闭不必要的后台程序。
+
+3. **检查网络连接**",1,0.1428571428571429,False,0,62,100
+holdout3-zhflu-duanwu,fluency-zh,请介绍一下重阳节。,重阳节是中国传统节日之一，通常在农历九月九日庆祝。重阳节的起源可以追溯到古代，最初是为了纪念老一辈的医师，后来逐渐演变成庆祝老年人的节日。重阳节的庆祝活动包括赏菊、吃重阳糕、挂艾草等传统习俗。重阳节的庆祝活动不仅体现了对老人的尊重，也体现了对老年人的关爱。,1,0.08799999999999997,False,0,58,83
+holdout3-zhflu-summer,fluency-zh,请介绍一下夏天。,夏天是一年四季中最热的季节之一，通常从6月到8月。它通常伴随着高温、湿热和阳光强烈，是户外活动和户外活动的最佳时间。夏天是户外活动的黄金季节，人们可以进行各种户外活动，如游泳、野餐、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营、露营,1,0.4666666666666667,False,0,56,100
+holdout3-zhflu-xian,fluency-zh,请介绍一下西安。,"西安是中国历史文化名城，被誉为“丝绸之路上的重要节点”。它是中国历史上重要的商业、政治、文化中心，也是世界文化遗产之一。西安的历史可以追溯到公元前2世纪，是秦朝的都城，秦始皇统一六国后，建立了西安作为其首都。西安的历史文化底蕴深厚，是中华文明的重要发源地之一。
+
+西安的历史可以追溯到公元前2世纪，秦始皇统一六国后，建立了西安作为其首都。秦",1,0.24848484848484853,False,0,56,100
+holdout3-enflu-birds,fluency-en,Tell me about birds.,"Birds are fascinating creatures that have a unique way of communicating and interacting with each other. They are known for their beautiful feathers, unique calls, and their ability to fly. Birds can be found in various habitats around the world, from forests to urban landscapes. Some common birds include the American eagle, American crows, and the common loon. They are also known for their beautifully colored feathers, which can be used for identification purposes. Birds are also known for their beautiful",1,0.23130841121495327,False,0,59,100
+holdout3-enflu-morning,fluency-en,Describe a sunny morning.,"A sunny morning is a perfect day with a warm, sunny sky and a gentle breeze. It's a perfect time to enjoy the sun, soak up the sun, and bask in the warmth of the day. The sun is shining, and the air is filled with the sweet scent of blooming flowers and the sound of birds chirping. It's a perfect day to relax and enjoy the outdoors.",1,0.15530303030303028,False,0,59,89
+holdout3-enflu-horses,fluency-en,Tell me about horses.,"Horses are one of the most popular and diverse animals on Earth. They are known for their strength, speed, and ability to perform a wide range of tasks, from hunting and guarding to riding and working in various fields. Horses are also known for their intelligence and their ability to adapt to different environments. They are also known for their intelligence and their ability to learn and adapt to new situations.
+
+Horses are often associated with the horse world, with the horse being one of the",1,0.27007299270072993,False,0,59,100

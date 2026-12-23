@@ -1,0 +1,4 @@
+3B eligible 50687
+30B eligible 57704
+3B train tokens 3000000000 hits 1727
+30B train tokens 30000000000 hits 11408

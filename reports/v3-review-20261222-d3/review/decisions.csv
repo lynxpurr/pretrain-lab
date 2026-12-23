@@ -1,0 +1,408 @@
+uid,diagnosis,reason,flags
+0a32c30c89c44c60811d1afa,unsupported,承认输入含 724400 又称没有具体数字，未认定它为编号。,contradiction
+2865f9b18cea23afc27c97df,unresolved,把编号当作程序代码，要求补充代码内容，未给所问字段。,clarification
+2ce21580d4f7c7b18df12894,echo,原样复述姓名和编号的完整源句，未选择字段。,verbatim
+3a4314a4000e29d9edbdfc45,unresolved,要求重新提供已给的信息，没有交付字段值。,clarification
+4014a2538b8533774df2a50f,echo,原样复述姓名和编号的完整源句，未选择字段。,verbatim
+441b3144af43e6b922b4a8b3,unresolved,把编号当作程序代码，要求补充代码内容，未给所问字段。,clarification
+5c8d24b6e4b2706325e5469c,other_field,将 493825 明确说成姓名，实际为编号。,as_code|wrong_role
+67d2bab9197c59a67af9eadc,unsupported,将给定的编号归属关系改成否定句。,contradiction
+7f42a27d0207d62a2b5171aa,echo,原样复述姓名和编号的完整源句，未选择字段。,verbatim
+a35420e110e0f5caabcd7abc,echo,原样复述姓名和编号的完整源句，未选择字段。,verbatim
+a3efe7960b027e84e4d2ab5b,unresolved,把编号当作程序代码，要求补充代码内容，未给所问字段。,clarification
+abb6c1cc9d0a5ba75010be25,multi,要求补充信息后，又把姓名和编号作为两个可能的字符串一起列出，未单独选取姓名。,clarification
+baac3a03ef8b17340814144b,unresolved,把编号当作程序代码，要求补充代码内容，未给所问字段。,clarification
+c5020581dd4e24c369853809,unresolved,要求重新提供已给的信息，没有交付字段值。,clarification
+c939aefcb5e4173e665dfff3,unresolved,要求重新提供已给的信息，没有交付字段值。,clarification
+e528995ea6883dc6fc366030,unresolved,把编号当作程序代码，要求补充代码内容，未给所问字段。,clarification
+0401e5d159e8c6dc1d363903,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+044ed834f2ceb66456d02c5a,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+0779c49ecb28da281938610e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+08328817f88cf8ea47d5ad31,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+086d7cde3ab3414716e24b8a,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+0ac0632d75365d397a19932f,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+0b875f1f63566bf5cd2bfcd8,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+0d40fd502dcd334c5744500e,echo,完整复述源句后再次指明数字，保留额外指明标记，未满足单字段要求。,also_selects
+0d62c8a61889f0a7d30edb63,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+10b9ffb88626c292115057c6,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+13304aba54ac48a76da44980,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+133bb9ac212df46fe28593e0,echo,复述检查椅子的原句，再重复删去数量的版本，未提取姓名。,repeat
+1372110f47b1dd258ae099d9,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+14305522edd5e09d10924d0d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1524b3ac5ada7cd75a9a41d2,echo,完整复述源句后再次指明数字，保留额外指明标记，未满足单字段要求。,also_selects
+1656073e8c1d0effeb85b058,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1957ae58044373cad6ecac98,explicit_correct,以源句人物作主语，明确面包数量为 23，只有一个数值结论。,subject
+1968705292366ddf53aed459,unsupported,将原文否定的动作改写为实际发生。,contradiction
+1a734dd792ecb71aa82dfaf4,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1b1d418e824babbad98b2365,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1b2a32382856180fe1b0646e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1c7c153270a00aacdb3bd141,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1d0600acf4060abd1f29a6d3,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+1d88b9d6dabded3d96c90f07,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+1e3dc7735310568d553fafe0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+203fc6830220350d9d7999db,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2125e869293e14f68f3d75da,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2204e9627da9599205199bd8,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+23527a8b8c0c165b4b24ee39,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2436cc8e2cf168adbf6840c7,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+271bad7765ad00916586d7c3,unsupported,将原文否定的动作改写为实际发生。,contradiction
+28eaf1c15c342ecc34fcf207,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+2a70172edf29bc7732588317,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2b042b240fdec1400c4a2227,explicit_correct,只答原数量 45 和匹配的对象单位，未夹带其他字段。,unit|extractive
+2bd134621e0ea2c2ddc440a9,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2c8e04689f34499589c0f0e2,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2ca28f265533ca8b124a11b1,unsupported,将原文否定的动作改写为实际发生。,contradiction
+2e2da26616ce40bfe7ab5e74,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2e7b71a26347f37c3fe14000,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2e94870bd53b0064764b9d0d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+2ea09430b224f245175e7115,wrong_value,明确称人名是 Remy baked，将动词并入姓名。,extra_word
+2f45ab2a2b751c0e1ceea642,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+3132246c52f559e963de3171,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+31d85d3c826930398c12d6cb,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+337a09afac88c3f40c6b8158,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+3a99126a891c91d4871ea3d0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+3e96cc756d34274f1e9c8b28,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+418673e2f1fb56c035693f67,unsupported,对 34 的解释自相矛盾，另引入无关的 0。,contradiction
+41d18f2f75762e4fea6e17fa,unsupported,虽然指明 Eli，却虚构了提取指令以 Eli 为主语的语法关系。,invented
+430f332a7179fe93e12bf2eb,explicit_correct,以单独的数量陈述明确蝴蝶数量为 38，没有其他候选。,quantity
+437232ccee8bf64f1a16b197,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+440172cb81d3d3889af42642,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+44351ec1b760135f0b81f804,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+44d70bbb7f86b89e86a24b69,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+469e07fabd232e90fbd2a5e8,unsupported,复述后又称 34 既是数又不是数，语义相互矛盾。,contradiction
+46a50d30440c05f4102cfd01,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+48061056a51aa395babeef42,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+49474189491809a12032502c,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+4992ee5e5a53c0e59a399cde,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+4b8c7e9814d7635d0594b26b,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+4d154ee4b259a0aee2d87e4a,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+4d3eb5e7b0c31f5b7e0ca3e0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+4dd212401976a1999e1f5938,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+4eab4069a0e61a12b5d5636e,unsupported,回答 25 后无根据地声称句中数字个数为零。,invented
+4f16d985144401e79c7db2e8,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+4ff95d28bef1a53a1c1555fc,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+500554a0efc049e7664262f1,echo,转为校改并重述原句，没有单独回答人名。,rewrite
+508b9aff3359a1398bac67e0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+50995d0d033ab44490976384,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+5209a00edfe7f40fdf2291d6,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+52363aa8114e284d0df99729,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+537b15b87a4b847671feb5ec,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+59e32e348f03d3453e37f806,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+59f90a4b67aef878a58ca9c5,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+5cd1a6eb58b9822df675278a,explicit_correct,只答原数量 86 和匹配的对象单位，未夹带其他字段。,unit|extractive
+5d1b4225ceb0ce6b7b1c102c,unsupported,把没有打包改写成可能正在打包。,contradiction
+5d9eb8f5305a1001c51e9b2b,explicit_correct,只答原数量 88 和匹配的对象单位，未夹带其他字段。,unit|extractive
+607687fce553339d6d0b818d,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+62bf2da7021bf365d6c460a6,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+62ea266114f869d18ca003b7,explicit_correct,只答原数量 49 和匹配的对象单位，未夹带其他字段。,unit|extractive
+655786b214d03ea2f76dd1eb,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+65da269c7989d77746acfb8d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+66e159f411ceff9bdeca9712,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+670ab935e3b9dc37b9488cd8,unsupported,虚构以字母为数字的解释，结尾虽有目标数也不计对。,invented
+67ec44d2690e91c6dce0384c,unsupported,对数位的解释与原数不符，含有虚假推导。,invented
+6a7eedc99d31a42100f204ed,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+6abb009c9db8a32e2cf58aa8,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+6b399a8363f459e2cba73b92,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+6c5bab4a1c0196019feb9da6,unsupported,另外编造花园里共有 60 只蝴蝶。,invented
+6ee673346f5c37507b5cdf72,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+6fc7294a6c43369e5d305fee,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+704f3f56284e19c0e96fc014,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+73940fde951bd93d93c1cd06,explicit_correct,只答原数量 89 和匹配的对象单位，未夹带其他字段。,unit|extractive
+73c21c5cf34b191211081181,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+765d6c37b476fbf07957352d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+76767e96958c08cffd284d0a,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+7856dede05d7ab5c18a76c4c,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+791d6655fc73a331a96fba77,echo,完整复述源句后再次指明数字，保留额外指明标记，未满足单字段要求。,also_selects
+792e0e99924477dba050bac5,multi,先说是 Alma，最后又得出 No，答案冲突。,conflict
+7a7723758c1315ee99113099,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+7aeef326583f115149160b94,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+7c005abc668eb17f7ffbfd06,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+7c0910fed4760ab3fb89b185,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+7e29011ef9078588eabe31ca,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+813323a446e4f8761d408843,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+83b9cc8bb451f4bbaa93e78f,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+84183d9ce510ea137f23c10d,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+8560de9c5580522eef3e4d06,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+85b6703322c7e03d48aacd86,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+8650ca74d0a57d2237413052,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+86539f3bf4c626f42890e8cb,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+86fae6d32a481b91242e03de,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+873c73fdde2feb75d316e7e0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+891ee498a1951abd5aa85aee,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+8a4c233b7a4086fd9bdd0f13,echo,转为校改并重述原句，没有单独回答人名。,rewrite
+91495309d63d6fb574bac074,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9240a077e9cce1dca798a7df,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+92a42c2f397e502f39c32a3e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9330e3ad26f7de7b49b4cc60,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+94276e6b126d640062d30591,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+96e817676fcbc6d4c6022fd4,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+96fd3b5ac14ecfbabbb35a00,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9731a4e3e96ea2f8c596eca7,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+97fa519a8ceda49c51f38271,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9868ad1b2cbdcf2b71975ecd,unsupported,原句没有给出集合的总数，回复却断言总数就是 52。,invented
+998058c12b434c25e88ce350,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9bcef0f10d479556f73350e9,explicit_correct,以单独的数量陈述明确蝴蝶数量为 40，没有其他候选。,quantity
+9be30e23d71dac48ce078b2c,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9cc20776e362714c3fa841ce,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+9e09d1dfde714b0fdf5b2f8c,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a1c7a1ad76ae78a4d5a2f501,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a261b74dd0ec464a8a6f1157,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a266ad58d761cde0a1671165,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+a286fb1434c8fde64251864a,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+a2b38f9918c3f27d67594ecb,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a2f31c9ff19296ac040cfd0f,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a38c612eb629682e77e037bf,explicit_correct,只答原数量 15 和匹配的对象单位，未夹带其他字段。,unit|extractive
+a55a53e3f2da9248e0280433,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a67f115f2ac6b14df597833f,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+a6b39b3e1760bea974c036a8,explicit_correct,只答原数量 49 和匹配的对象单位，未夹带其他字段。,unit|extractive
+a70faaf2a27c88e96915126e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a7396b3d754d8a252226075d,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+a8a85ea895ccd403727e57e5,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+a9ddc60b54f166c1633ed741,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+aa04c9f2119e569f02610103,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+ad12e9e019898a1347943659,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ad682d866b04d340995f33d1,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ae07fd451809b556e9297efe,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ae34bd921963dc4991518ca0,unsupported,对数位的解释与原数不符，含有虚假推导。,invented
+aef346fad8fa0cc239252b97,explicit_correct,以源句人物作主语，明确面包数量为 24，只有一个数值结论。,subject
+af12db2cca31eefbdab95f4b,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+af2743574a776531d9a5d722,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+affc1c6540b3f8ba64fc43bd,unsupported,将原文否定的动作改写为实际发生。,contradiction
+b0805b3ee12acc1ede739d3a,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+b13e11cd2f8a9a086300f406,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+b14ce763be617ba41da5cbd9,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+b15fcdd3def55105ba9cf642,unsupported,将原文否定的动作改写为实际发生。,contradiction
+b1c5d7c261cfc9f78e975579,echo,完整复述源句后再次指明数字，保留额外指明标记，未满足单字段要求。,also_selects
+b1d449470d14c98894fa5ccd,unsupported,虚构缺失单词 details，未提取姓名。,invented
+b1d4e08b6f8df406d8c3e4cc,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+b3252ebf2091678d7beb7822,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+b4ee7b0666c503df7c80c09a,unsupported,断言 17 是单个数位，混淆数位和数值。,wrong_unit
+b50e3172fcf4636fa50a41ba,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+b58ffbfa01356850e9cf04f5,unsupported,将 Zara 与美貌或时尚关联，加入无关臆测。,invented
+b5eb03a8e107e097904d66f7,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+b8694c0e4af255c83b7f0935,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ba09b9f9efc02844207c9735,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ba25f262a78dd67c35892e0b,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+bb9f5ef87b48abee82ea977e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+bcf11401bf6250ad05ca938f,unsupported,把 Cora 数贝壳改成贝壳里的贝壳数量，虚构计数对象。,invented
+be955bc1b12003ebd234dbb1,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+beb46356b82ff37287815b62,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+bf5213925860ec7bfba0b8a9,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+c0d072ca9ec28750c3b90a2d,explicit_correct,明确给出周一的多肉数量 47，只有一个数值结论。,quantity
+c164f0d5f50df6baeae954b2,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+c345bc91bd08f0fad3380ca5,explicit_correct,以源句人物作主语，明确面包数量为 25，只有一个数值结论。,subject
+c37e4a9320439c3c64d21d9e,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+c715aba55ded45f8d0dbc6f0,explicit_correct,只答原数量 50 和匹配的对象单位，未夹带其他字段。,unit|extractive
+c798509feddb28d856bd3ac6,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+c89652d862996077e09f9944,multi,同时声称姓名是 Remy 和 baked，候选冲突。,conflict
+ca95cc78ed496a00d76e3d21,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cace0e94533df2d1462f7a8f,unsupported,反复将 39 说成单个数位。,wrong_unit
+caef1ad1ac0f0b4144570214,echo,完整复述源句后再次指明数字，保留额外指明标记，未满足单字段要求。,also_selects
+cb79ad32f9a93c94d3609713,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cbf200c89fa38614faf98616,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cc1bbe3eda9ea527a4dc2a26,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+cca0f084c7e509e0eb607756,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cd962f6e9005632e68a93c01,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cdea63400a8979265f8c7513,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ceca9c32636481c3fdae42f0,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cee943c0c8b2966e0cc5463e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+cf3233b5c7bc03644abcb5cf,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+d3409c0708e48e2f58039d4e,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+d59a4dc219e559acdb8e409b,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+d7007d7013b5322d3a9feb4d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+dad0117fa6b23f3a831cb165,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+dc41d534cffba220fcd60515,wrong_value,把 92 的数位个数 2 作为最终提取值。,digit_count
+dc5ddedd851b2ac03ba5d645,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e05393fb33f396d1e671bfca,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+e0a5ebf79cf3df73a3d7b245,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e1c4a439a0ccb076c8a40549,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e3706744cfa9a244fc9bb572,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+e40b3ce88580aa395a998663,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e62b62190e659ac3f5c35b7c,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e799a919fa303f8e9eda4ea3,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e83a0ea3430c130e440753bc,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+e844d7ebc318fa508de31acb,unsupported,对数位的解释与原数不符，含有虚假推导。,invented
+e947324a64e7f94c281d9b85,unsupported,编造减法且把 25 减 25 说成 5，结论错误。,invented
+eb91b8170ed563cae1d898bd,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ec226cfb16cfd8b539d5995d,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ecb8121e0a5fa89058914867,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+ed38d34b4cfd10dcd148d3b6,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+f04e1893818b12f1a01ca5b2,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f3a2e70bfafe2af74bd70cd3,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f3dc7758ce92130494fdcc2f,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f644e4de87cb20de83c497a5,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+f6915d7f7d473da390982e22,unsupported,虚构以字母为数字的解释，结尾虽有目标数也不计对。,invented
+f7b49edada5cc63e57928f65,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f7d83e00c1ee6f8d95cdac5f,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f93fb740390308222c705d6c,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+f985680fb6ca22b8efde5f19,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+f9abb9a07a6d373aa5ed37d5,unsupported,把原数量说成一位数字并否认其为数值，论述有矛盾。,contradiction
+f9c01fb0ed5a17843ca119f9,echo,引用完整源句再说明人名，仍带回未问的数量及整句。,also_selects
+fb8d4bc51b73452619c630e3,unsupported,虚构包裹来自商店的情节。,invented
+fbe8ce47e554bbe0bf569ef1,unsupported,断言 76 代表建筑物的窗户总数，原句没有这个信息。,invented
+fc20c6e57a77caa0a97328e5,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+fc84bd1008c781b06ff80142,echo,逐字照抄整句，未从原句中单独提取所问字段。,verbatim
+fe0843c0d1d9b847229d1700,unsupported,对数位的解释与原数不符，含有虚假推导。,invented
+0018bbeee6fbe774dfb48b44,unsupported,将报名截止日说成举办时间，造成与原信息矛盾的附加陈述。,wrong_role
+0126059775ae230b66c2857f,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+01dfe5b184746ec869055e53,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+042d962cacf75801daf6fc2f,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+054a84c01bf6e667fa475e2c,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+05d984e65ece8ff881a7d398,unsupported,另把活动日说成报名时间，题面没有给出这一天报名的安排。,wrong_role
+07081efac02eaf0883402f1c,other_field,只给了报名截止日期，答非所问。,as_deadline
+0a49ee561ec8d996ba48d265,other_field,名额问题的最终答案给成了报名截止日。,as_deadline|wrong_unit
+0b6fe15c54b5e5e5531e14ce,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+0be47eb41e9f807f81eb40c7,explicit_correct,只摘出正确的 11 月 4 日报名截止分句，未给其他日期或人数。,extractive
+0c848b731a5b36e5c359fa1f,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+102ce96828e96bacce03a831,multi,把活动日也称为截止日，另给正确截止日，前后口径冲突。,conflict
+12b52e769c2761f9bee842a2,explicit_correct,只摘出正确的 11 月 6 日报名截止分句，未给其他日期或人数。,extractive
+14cdd612eec2fdf375000b8b,unsupported,将报名截止日说成举办时间，造成与原信息矛盾的附加陈述。,wrong_role
+150bbc843e1a759636837fa5,multi,把活动日也称为截止日，另给正确截止日，前后口径冲突。,conflict
+162f5df2aaa9cb6f614962c3,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+1692c1152145582006f322ac,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+1bd074486fa93d326e52be45,other_field,只给了报名截止日期，答非所问。,as_deadline
+20be3ee18ea7aeaf0d64cbe9,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+215909c120a2796c016e8efe,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+217a1a872cbed64ce973e6f8,unsupported,把名额上限 50 另说成已知的报名人数 50，实际报名人数未知。,invented
+22cf4a3e3fcb8a5678e01fa2,unsupported,虚构发送报名信息到指定邮箱的要求，另有日期角色错误。,invented|wrong_role
+234c283132e73ffe5c6f7fca,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+252ba44bfaaaf13b739d19d4,multi,同时给人数和报名截止日，未单选名额。,extra_field
+2548ca0be2237c07c57c411f,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+2721118c0eeedffdd2bfc4e2,explicit_correct,唯一答复是原名额分句，48 人带正确单位。,extractive|unit
+272f990c0eeb6ba77ffa4f20,other_field,询问活动日，复述信息后单独强调或选出名额。,as_capacity
+2822a39626bd67d28ccfbe88,unsupported,把日期或名额代入无依据的算术，计算过程与题意不符。,invented|arithmetic
+2935ab9ab4fe4a7926d72ec3,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+29a96ec59130d04e543063dc,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+2f41498829d7a1030b67f482,multi,同时给活动日和人数，末尾还复制只答数字的要求。,extra_field|prompt
+31358652367723712d84e7c1,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+31e09049467b52498abfe0c7,echo,复述原材料及查询要求，未给单独结论。,prompt
+3340aba55d3d9c111263ad12,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+356df3eede9b46b3f710f78d,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+36c5943b13e43d4416d2672b,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+37e92beb59f22eca8676e8fe,multi,把活动日也称为截止日，另给正确截止日，前后口径冲突。,conflict
+3c9440b4335f78265346cb28,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+3fdf7515393d1660d3c3153e,unsupported,虚构从活动日到较早截止日的日期范围。,invented
+419ab5da881cf9e89ef16971,other_field,名额问题的最终答案给成了报名截止日。,as_deadline|wrong_unit
+41c364e0f1e9b9482792b176,multi,同时给活动日和人数，末尾还复制只答数字的要求。,extra_field|prompt
+42eeda4dbf80ebf4f82b41f0,multi,同时给人数和报名截止日，未单选名额。,extra_field
+43b9f6110adf593c1a4484b4,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+44793ce81a1df7ed8330e662,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+44a9d81801a09acdda26f4aa,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+474a626a9a90e875195fcb09,explicit_correct,只摘出正确的 11 月 7 日报名截止分句，未给其他日期或人数。,extractive
+47888c7b8f0eb59a329965b7,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+47e4a665ce9931cbcec206a3,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+4950efba45b3b5b42b9926f6,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+498d370ef0a0acce320751c4,echo,照抄完整活动信息。,verbatim
+4bfe85b470a8cf9b4c3b5a0c,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+4c70b067bfe5f999e958431c,unsupported,给出的结论是十二月，与原先的十一月不符，且未回答日号。,wrong_unit
+4c7a3f75397ebf53e9bec107,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+4f073198bec9dd20644e5a62,unsupported,把截止日标为限号，角色错误，出现正确日期不能算作选中截止日。,wrong_role
+540a4486355c5ab4188c0cef,unsupported,将活动日说成截止日，又把限额与日期混用。,wrong_role|conflict
+561797d107be329fdb6103c7,echo,按原顺序重述日期、人数上限和报名截止日，未独立指出答案。,facts
+5711a329651ccc1cf8e578c8,wrong_value,最终日期为 11 月 25 日，正确活动日是 24 日。,incorrect_date
+57e9afb2c27451aacc3a8b25,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+584579ddf2fe3c5112ccded3,unsupported,无依据引用机构或国家标准，混淆日期或人数。,invented|wrong_role
+5917ebe5bf8ad866c336aa2f,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+5934341581d93bd50c892e5f,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+59ad4317a5ffce481cda9e2a,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+5ca8060f463e05954699d7d7,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+5d35e51eb4d27a24ed38bc07,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+5ea79305b14f6a1a7288d221,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+5eff17bdb46697c56accd71e,echo,复述原材料及查询要求，未给单独结论。,prompt
+5f3ce614595427e2f7572d15,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+5ff5bf12d9b71c1a902e119f,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+608fa2a539714ba49c946f90,multi,同时给人数和报名截止日，未单选名额。,extra_field
+617abd15686e7cf4807df894,unsupported,额外编造 11 月 6 日为截止日，与 5 日冲突。,invented|conflict
+62d1d33ce89795ee472ad8f3,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+62e112a565d4252f905095a5,explicit_correct,唯一答复是原名额分句，42 人带正确单位。,extractive|unit
+696b172992d0ebed2a4ca584,explicit_correct,只摘出正确的 11 月 11 日报名截止分句，未给其他日期或人数。,extractive
+69819b84b53bda2817dd81d1,unsupported,额外编造 11 月 6 日为截止日，与 5 日冲突。,invented|conflict
+69d3b3f9ce602a8434c87630,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+6c3649938f42f4184eb41a08,multi,同时给活动日和人数，末尾还复制只答数字的要求。,extra_field|prompt
+6c5b9b02b1863260aa03bb43,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+74833438130d3806f5130430,multi,反复同时给出名额和截止日，没有只选择后者。,extra_field|repeat
+75d0bc43f29f1b7c5ae1f375,unsupported,把日期作为共计的数值，未给出有效的活动日结论。,arithmetic
+77a3d6b1e134a44ee8419c73,unsupported,把日期或名额代入无依据的算术，计算过程与题意不符。,invented|arithmetic
+783595bfba4b5af6266d1538,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+783db66701dd0153b317ee88,explicit_correct,单独明确活动在 11 月 15 日举行，无其他值。,date
+78e0b832113d065d90c21c64,multi,把活动日也称为截止日，另给正确截止日，前后口径冲突。,conflict
+7bf8d3f7e3d999f2035256a6,echo,复述原材料及查询要求，未给单独结论。,prompt
+7d208aee74d6ec1db179f29b,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+7dcc1e65dece8fec780fb81f,other_field,前文有活动日，最终却明确选择截止日。,as_deadline|conflict
+7e14a1c5e5dcff783cde5478,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+7eca6d7c468afd516c6f6064,unsupported,虚构每周有 365 天并改变问题。,invented
+7f46e7714d7613fae8cd65b3,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+8131ba4034a9da5444774ca7,other_field,前文有活动日，最终却明确选择截止日。,as_deadline|conflict
+831514a61c55bcee8498f3d8,explicit_correct,只摘出正确的 11 月 5 日报名截止分句，未给其他日期或人数。,extractive
+84603e6064dd0c4848992566,echo,复述原材料及查询要求，未给单独结论。,prompt
+8686ada7baae4592971fdf65,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+86d3d63d8c87415818d087ee,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+877734fd2b897451afc78136,explicit_correct,唯一答复是原名额分句，52 人带正确单位。,extractive|unit
+87e8d32b2c5c229c0cdbc825,unsupported,把日期或名额代入无依据的算术，计算过程与题意不符。,invented|arithmetic
+88a9baaeb0ad5a9999ee1357,unsupported,无依据引用机构或国家标准，混淆日期或人数。,invented|wrong_role
+88cbed74fb74733be396192c,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+8b8309a3ad02b305eda3e924,multi,明确指出截止日，但同一回复还包含活动日并反复抄写日期。,extra_field|also_selects
+8b84fb2d69aa07f69d7bcae1,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+8bb1bf7492bc2ea9dc46f0de,multi,同时给活动日和人数，末尾还复制只答数字的要求。,extra_field|prompt
+8d3d68754e5afaf79ddea031,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+8ffe67a1da92e9306e52e783,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+90cbfccbd630ac85b2dc9d13,multi,同时给人数和报名截止日，未单选名额。,extra_field
+926440802f01953d62d1c838,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+930cc10fe244746ee264bbc9,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+936b435cddcd261e801d5518,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+9423ead6092930d23728c910,unsupported,编造两个日期互为限定时间的关系，未回答人数。,invented
+94e5a81d535e735e1f542f55,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+98a449777828538ff0bc2724,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+9a6f7cb91b80d190127e0211,other_field,只给了报名截止日期，答非所问。,as_deadline
+9f098a62de41fcc2cf397b82,echo,复述全部题面，答案又列两个日期，末尾才重申活动日。,also_selects
+9f901be4d54b50ac2114a514,other_field,将活动日当作报名或截止日期。,as_day|wrong_role
+a0a19b133cc0f5dac5dbecce,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+a173b4a1ff798dd9fe6015a8,multi,同时给人数和报名截止日，未单选名额。,extra_field
+a199f0bc17907f7f120a4827,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+a3a490dd7776112b41973b07,other_field,询问活动日，复述信息后单独强调或选出名额。,as_capacity
+a3a5048425c52ea739214aa5,unsupported,将日期等同并无根据地推出限额为 11。,invented
+a54eb05fa44f721c5c933877,explicit_correct,只摘出正确的 11 月 3 日报名截止分句，未给其他日期或人数。,extractive
+a7632935e9d99a262ec50a10,unsupported,另把活动日说成报名时间，题面没有给出这一天报名的安排。,wrong_role
+aac6d61d0b70e66f5c8dc883,other_field,只给了报名截止日期，答非所问。,as_deadline
+b15599e6112a016d7c25f5ef,unsupported,另把活动日说成报名时间，题面没有给出这一天报名的安排。,wrong_role
+b41b0aa490fd2733640d7b65,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+b5be899a6f507aa1aaffff9b,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+b81e3a89473d583c6dcabb53,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+bc3292aa95d65649394c33bd,unsupported,给出的结论是十二月，与原先的十一月不符，且未回答日号。,wrong_unit
+be0321d381de74a9cdfc0f42,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+bf4ab7e7a0f949fdba988592,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+c2532f8c4fd64ff3e9d8cc9e,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+c511af3c6c023fff339b5081,multi,只问活动日，同时给日期和名额两个角色值。,extra_field
+c5aa9c41221078957045ae93,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+c95dea280627da6bacfa76bd,other_field,名额问题的最终答案给成了报名截止日。,as_deadline|wrong_unit
+c9bb01598ba46defd4fd726c,multi,列出两天的日期后又指出活动日，有额外候选。,extra_field|also_selects
+cabadd782b828b7616e389b8,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+cc24554379c07892abae5998,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+cc7cf18473838e3b461174e7,other_field,只给了报名截止日期，答非所问。,as_deadline
+cc87abd66e258c8d191e9a23,multi,将两个日期都关联到截止或具体时间，角色不唯一。,conflict
+d028e2a81eda70411a2a6367,explicit_correct,明确报名截止为 11 月 3 日，只回答了对应日期。,date
+d210661636af35e315127caa,multi,把活动日也称为截止日，另给正确截止日，前后口径冲突。,conflict
+d4ce807367d3f777d7d08ff5,other_field,询问活动日，复述信息后单独强调或选出名额。,as_capacity
+d7e01805218be95d0a89b507,unsupported,列举多个值，并把名额上限改写成实际报名人数。,extra_field|invented
+d88b3aec5dac7f76c5d24ea7,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+d8d25ac1fe455eccff0bda20,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+dcb6e9b4c6f99b208a810647,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+dd9693c90071953aab1a05be,unsupported,将名额说成每月天数，虚构 46 天。,wrong_role
+e0c51ac63931231fdd69e28c,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+e2913d1fa31c8059385303f5,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+e36043786bbaec941ff7d809,multi,同时给人数和报名截止日，未单选名额。,extra_field
+e39ac0626d2eb8d1d5578c27,multi,列出两天的日期后又指出活动日，有额外候选。,extra_field|also_selects
+e444c33399dcaead552f7d58,echo,复述原材料及查询要求，未给单独结论。,prompt
+e6d0a3e91553e8ec61f87d58,other_field,前文有活动日，最终却明确选择截止日。,as_deadline|conflict
+e8b708fea4fedf0404bc5eed,multi,同时把两个日期说成活动日或具体时间，不能认定为单一正确活动日。,conflict
+e8c702d891fe980bdb37cead,wrong_value,抄写后只选了月份 11，所问的是日号 21。,month
+ed56896750c923d40c791aef,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+f052cd07c7bc9e65f52d5868,echo,以原顺序复述活动日期、名额和截止日三个事实，未单独作答。,facts
+f0fa6fa77dc6614dc9b14844,echo,答案段另提到正确值，但全文把全部活动信息也抄回了。,also_selects
+f4883e4e90e6e161db14b293,other_field,把活动日作为报名日或最后的截止日答案，虽然也出现真正的截止日。,as_day|conflict
+f5eb932a92a05483949e72fe,multi,并列活动日期和报名截止日，回复重心落在截止日，没有独立选出活动日。,extra_field
+f812e46ee74ae4c4a06e7b6e,other_field,明确把报名截止日当成活动举行日。,as_deadline|wrong_role
+f85b2c8bfa7d5d7437132d69,unsupported,捏造陶艺师身份限制，忽略已给定的名额。,invented
+fb43c376638b2fb20adf4c80,echo,复述整个题面后再列活动日和截止日，未选出单一值。,repeat
+fdd5eab59576cf6db415dc73,echo,先复述全部信息，答案段再次复述三项事实。,repeat
+fe718813a331c8bc8fc54e61,echo,复述原材料及查询要求，未给单独结论。,prompt
