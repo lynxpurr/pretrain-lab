@@ -97,9 +97,15 @@ authentication.
 
 ### What's next?
 
-Identity and calibration variants v2h to v2k failed their frozen release
-criteria. The [evaluation protocol](evaluation.md) now includes a separate
-identity check. A fully independent review is still pending.
+The [same-type field and event checks](../reports/v3-fields-20261222-d4/README.md)
+found no complete baseline pairs or triples under strict scoring. Both
+pilots have stopped. The [training-data audit](../reports/v3-audit-20261222-t1/README.md)
+verified the label boundaries. A [follow-up audit](../reports/v3-audit-20261223-t4/README.md)
+found no comparable original and added short answers under the task and
+length criteria. On already recorded requests, a [copy check](../reports/v3-keep-20261223-f12/README.md)
+found that higher exact-copy totals can hide cases where S2 drops a name.
+Long-answer and translation retention remain unresolved, and v2e-30b
+remains deployed.
 
 ### How can I contribute?
 

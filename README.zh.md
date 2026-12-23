@@ -52,7 +52,7 @@ tok = AutoTokenizer.from_pretrained(repo)
 model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.float16)
 messages = [{"role": "user", "content": "请用一句话介绍杭州。"}]
 inputs = tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt")
-out = model.generate(**inputs, max_new_tokens=80, do_sample=False)
+out = model.generate(**inputs, max_new_tokens=80, do_sample=False, eos_token_id=[0, 2])
 print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 PY
 ```
@@ -90,16 +90,48 @@ PY
 
 能力块是验收单位；单题修复不代表能力。
 
-### 30B 重训（2026-12-18）——受控对比
+### 30B 重训与现役版本
 
-v2e 配方在 30B token 底座上重训（唯一变量 = 预训练语料，SFT 数据 SHA 校验
-一致）。**稳健项**（同数据同协议、无评分噪声）：SFT val loss 1.6065 →
-**1.4848**（PPL 4.847 → 4.320）、holdout rep-4 0.138 → **0.106**。能力块：
-翻译 4/14 → **7/14**；**校准 6/6 → 4/6**——30B 模型会编造未公开的未来事件
-细节（如奥运举办城市），v2e 反而会拒答；数学 1/14 持平。holdout-90 差异
-（59 → 60）在噪声内（McNemar p≈1.0）。两轮校准修复均失败，作为负结果留档
-（140M 下零和）。见 [`docs/evaluation.md`](docs/evaluation.md) §10 与
-`reports/2026-12-18-sft-v2e-30b.md`。
+两代底座采用相同的 v2e 指令微调数据和配置，预训练语料及预算同时改变。
+SFT 验证损失从 1.6065 降到 1.4848，留出集复读率从 0.138 降到 0.106。
+旧 90 题关键词命中从 59 增至 60，配对检验 p=1。翻译从 4/14 增至 7/14，
+校准从 6/6 降至 4/6，数学均为 1/14。小题组和已知评分误差限制了结论。
+两轮校准改动都没通过当时的验收条件。[评测说明](docs/evaluation.md#10-30b-base-controlled-comparison-2026-12-18)
+
+### 2026-12-21 本地采样实验
+
+在同一 30B 底座上，整块打乱遍历使单种子 SFT 困惑度从 4.320 降至 4.198。
+现役与两个候选在 192 条新诊断上均为 0 条严格匹配。两个候选都未通过复验条件，
+**继续使用 v2e-30b**。
+[逐题复核与结论](reports/2026-12-21-v3-closeout/README.md)
+
+### 短答数据实验（本地研究）
+
+每个种子内固定块序，S2 将短答标签占比从 0.67% 提高到 2.00%。
+在同一批 96 个开发情境上，种子 42、43、44 的 S2 分别有 48、45、51 组
+同时答对修改值与未修改值，S0 三次均为 0 组。新增四组在原长答和翻译保持集上
+全部零通过，仍无法排除退化。**现役保持 v2e-30b。**
+
+后续字段小试使用 8 条姓名与编号记录，每条有 3 种呈现方式和 2 种提问语言。
+三个 S2 在 48 次编号请求上都答对，要求姓名时却分别有 47、48、43 次仍答编号。
+三组 S0 的 48 对回答均未出现两问都正常结束的情况。[原文辅助复核](reports/v3-review-20261222-d3/README.md)
+另找出 36 条明确选对字段但格式不符的回答，排除直接摘录后只多 11 条。
+两种判法均未新增整组通过。原分数保持不变，暂停原题型扩量。
+
+[同类型字段与双活动小试](reports/v3-fields-20261222-d4/README.md)在现役 A 和三个 S0 上都没有整组严格通过。
+按协议停止扩题，未在这轮测试 S2。[CPU 监督审计](reports/v3-audit-20261222-t1/README.md)
+确认助手标签对齐，896 条评测提示与训练模板一致。[训练样本对照](reports/v3-audit-20261223-t4/README.md)
+未找到同任务、同形状和同长度的原始短答与增补短答可供配对。
+
+[整句复制复核](reports/v3-keep-20261223-f12/README.md)显示，新 32 句上三个种子的完整复制净增为 1、11、14 句。
+原先正确后失分的 6、1、2 句均丢失了姓名。另有三条旧题在三个种子上重复出现这种退化。
+这些开发题只做回归检查，保持验收仍不可判定。
+
+[进展、变更与后续任务](specs/2026-12-23-v3-integration.md) ·
+[归档核验](docs/reproduction.md#verify-the-v3-research-archive) ·
+[复验结项](reports/2026-12-22-v3-replication-closeout/README.md) ·
+[复算与跨种子分析](reports/2026-12-22-v3-recheck/README.md) ·
+[单轮复核](reports/2026-12-21-s2-review/README.md) · [历史值与顺序诊断](reports/2026-12-21-v3-order-42/README.md)
 
 ## 限制
 

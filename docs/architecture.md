@@ -10,15 +10,22 @@ model code (PyTorch only).
 | Parameters | **137,847,552** |
 | d_model | 768 |
 | Layers | 16 |
-| Heads | 12 (head_dim 64) |
+| Heads | 12 query heads, 12 key/value heads, 64 dimensions per head |
 | FFN | SwiGLU, hidden = 2048 (8/3·d rounded to multiple_of 64) |
 | Norm | RMSNorm (pre-norm), eps 1e-6 |
 | Position | RoPE, theta 10000, half-split layout |
 | Embeddings | tied input/output embeddings |
 | Vocab | 32,000 BPE (ByteLevel) |
-| Context | 1024 tokens |
+| Context | 1,024 tokens shared by the chat template, history, user input and generated reply |
 | Bias | none |
 | Attention | PyTorch SDPA with `is_causal=True` |
+
+The deployed v2e-30b checkpoint and the S0/S2 research checkpoints use
+this same architecture. The 30B suffix gives the pre-training token
+count. The [296M-parameter probe](../reports/2026-11-23-probe-300m.md)
+was a separate feasibility run. See the
+[study summary](../reports/2026-12-22-v3-inventory/README.md) for the
+differences in sampling and short-answer supervision.
 
 Special tokens: `<|endoftext|>` = 0, `<|im_start|>` = 1, `<|im_end|>` = 2.
 Chat template:
@@ -30,8 +37,10 @@ Chat template:
 {content}<|im_end|>
 ```
 
-At inference, append `<|im_start|>assistant\n` and generate until
-`<|endoftext|>` or the token limit.
+At inference, append `<|im_start|>assistant\n`. The supervised chat turn
+ends at `<|im_end|>` (2). New HF exports also stop at `<|endoftext|>` (0).
+The historical native evaluator generates a fixed budget and splits the
+decoded text at the first `<|im_end|>`.
 
 ## 2. Data pipeline
 
@@ -85,17 +94,31 @@ problem.
 
 | Item | Value |
 |---|---|
-| Tokens | 250,001,408 |
+| Stored input positions | 250,001,408 |
+| Training input reads | 250,019,840 |
 | Steps | 3,815 |
 | Batch | 8 × 8 × 1024 |
 | LR | 1e-4, warmup 100, cosine |
 | Precision | bf16 |
 | Peak memory | ~12.05 GB |
 | Wall clock | ~1h19m |
-| Mask | assistant tokens only |
+| Mask | assistant tokens on dialogue blocks, next-token labels on replay blocks |
 | Variants | v1, v2, v2b, v2c, v2d, v2e |
 
 The original 3B experiments compared six SFT data variants. The current 30B release reuses the v2e recipe.
+It samples random token offsets with replacement. The
+[local sampler study](../reports/2026-12-21-v3-closeout/README.md) also
+tested whole blocks with replacement and shuffled block traversal.
+The released checkpoint and the default sampler remain unchanged.
+
+The [supervision audit](../reports/v3-audit-20261222-t1/README.md)
+reconstructed the 244,142 stored blocks. The last token of the assistant
+header predicts the first content token. The final content token predicts
+the end-of-turn marker (2) on complete answers. Each block masks its last
+position. The original files contain 127,474,702 dialogue labels and
+62,439,828 replay labels. The old metadata counted 61,940 positions
+before that final mask. Rebuilding the historical recipe reproduced all
+four training and validation binaries byte for byte.
 
 - v1: clean baseline.
 - v2: calibration/format/translation fixes, list downsampling; math regressed.
@@ -141,6 +164,8 @@ misaligned q/k and the model repeats after a few tokens.
 | `tools/model.py` | model definition (RoPE/RMSNorm/SwiGLU/tied embeddings) |
 | `tools/train.py` | pre-training loop (shards, accumulation, resume, sampling) |
 | `tools/sft.py` | full-parameter SFT + LoRA |
+| `tools/sft_turns.py`, `tools/sft_supervision.py` | packed-message boundaries, assistant masks and answer distributions |
+| `tools/sft_exposure.py`, `tools/sft_trace.py` | sampling-window coverage and raw-source checks |
 | `tools/lora.py` | LoRA A/B + apply/merge |
 | `tools/download_manifest.py` | pinned downloads and SHA256 receipts |
 | `tools/build_shards.py` | tokenize + memmap shards |

@@ -71,7 +71,7 @@ model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.float16).eval()
 messages = [{"role": "user", "content": "请用一句话介绍杭州。"}]
 inputs = tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt")
 with torch.inference_mode():
-    out = model.generate(**inputs, max_new_tokens=80, do_sample=False)
+    out = model.generate(**inputs, max_new_tokens=80, do_sample=False, eos_token_id=[0, 2])
 print(tok.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 PY
 ```

@@ -64,9 +64,21 @@
 | **zhenlm-140m-30b last.pt** | **数据 v2 30B 全量训练终版**（d768/L16/H12 = 137,847,552，与 main140m 同构；step 457,764 · 30,000,021,504 token · **val 2.7868（v2 新分布，不与旧 2.7709 比）** · 51,270 tok/s · 163h49m47s · 0 中断；含 optimizer + RNG 态） | 1.6GB | `3bad0e9c0cce5e45` | `out/zhenlm-140m-30b/last.pt` + 滚动 ckpt 450k/455k/457,764（证据 `reports/2026-12-11-zhenlm-140m-30b.md`） |
 | **sft-v2e-30b last.pt** | **30B 底座 + v2e 配方 SFT（2026-12-18，受控对比胜出，2026-12-18 起部署）**（`data/sft-mix-v2e` 原样；3,815 步 / 250M token / **SFT val 1.4848** vs v2e 1.6065 / 1h19m16s；同场评测 holdout 60/90 vs 59、rep-4 0.106 vs 0.138、dev 16/18 vs 17/18；translate +3 / calibration −2；含 optimizer 态） | 1.6GB | `0177c3a1522fdd48` | `out/sft-v2e-30b/last.pt`（证据 `reports/2026-12-18-sft-v2e-30b.md` · 部署 `reports/2026-12-18-deploy-v2e30b.md`） |
 | **sft-v2h-30b last.pt** | **校准修复变体（v2e + calib-repeat 9，2026-12-18，FAIL 不部署）**（`data/sft-mix-v2h`；3,815 步 / SFT val 1.4862；同场 holdout **56/90**、calibration **3/6**、fact-en 2/7——过度拒答外溢；含 optimizer 态） | 1.6GB | `8ff7c76f09a38e41` | `out/sft-v2h-30b/last.pt`（证据 `reports/2026-12-18-sft-v2h-30b.md`） |
-| **sft-v2i-30b last.pt** | **校准修复终轮变体（v2e + 66 条靶向对照，2026-12-18，FAIL 不部署）**（`data/sft-mix-v2i`；3,815 步 / SFT val 1.4866；同场 holdout **55/90**、**calibration 5/6（2044 修复、2034 仍编造）**、explain/fact/identity/reason/math 各 −1——零和；含 optimizer 态） | 1.6GB | `8bd0aa568002b215` | `out/sft-v2i-30b/last.pt`（证据 `reports/2026-12-18-sft-v2i-30b.md`；样本 `specs/2026-12-18-v2i-calibration-additions.jsonl` `5f72f88b…`） |
+| **sft-v2i-30b last.pt** | **校准修复终轮变体（v2e + 66 条靶向对照，2026-12-18，FAIL 不部署）**（`data/sft-mix-v2i`；3,815 步 / SFT val 1.4866；同场 holdout **55/90**、**calibration 5/6（2044 修复、2034 仍编造）**、explain/fact/identity/reason/math 各 −1，单轮观测；含 optimizer 态） | 1.6GB | `8bd0aa568002b215` | `out/sft-v2i-30b/last.pt`（证据 `reports/2026-12-18-sft-v2i-30b.md`；样本 `specs/2026-12-18-v2i-calibration-additions.jsonl` `5f72f88b…`） |
 | **sft-v2j-30b last.pt** | **身份改写轮（源改写 + 45 增补，2026-12-18，FAIL 不部署）**（`data/sft-mix-v2j`：源 = `tools/rewrite_identity_source.py` 改写 sft_t2t_mini 助手轮 9,112 行（sha `634343eff498bf18`，0 残留，第三方提及保留）；3,815 步 / SFT val 1.4825；**中文身份改口 ZhenLM 达成、10 探针 0 自称 minimind**，但 G1 5/10（英文 Qwen/Alibaba 冒充句不在规则内）+ G5 4 翻转；holdout 58/90 · identity 5/5 · calib 6/6 系关键词假阳性；含 optimizer 态） | 1.6GB | `658a5c23ce84869e` | `out/sft-v2j-30b/last.pt`（证据 `reports/2026-12-18-sft-v2j-30b.md`；增补 `specs/2026-12-18-v2j-identity-additions.jsonl` `ca0a67ea…` · 探针 `specs/2026-12-18-v2j-identity-probes.json`） |
 | **sft-v2k-30b last.pt** | **身份改写终轮（v2j + Qwen 自称对话丢弃 98 条 + 53 增补，2026-12-18，FAIL 收案不部署）**（`data/sft-mix-v2k`：源 `data/sft-source-v2k/` sha `ab5375a3761840c6`；3,815 步 / SFT val 1.4875；**118 题扫描 minimind/Qwen/Alibaba 假自称全消**、zh 一律自报 ZhenLM、translate 8/14 历史最好、无回归；G1 5/10（剩 jingyaogong 开发者题 + en OpenAI yes-bias）+ G2 identity 2/5（2 题系关键词陈旧，诊断重打 4/5）；含 optimizer 态） | 1.6GB | `7f9c1e2bebfc9237` | `out/sft-v2k-30b/last.pt`（证据 `reports/2026-12-18-sft-v2k-30b.md`；增补 `specs/2026-12-18-v2k-identity-additions.jsonl` `c79cfd72…`） |
+
+### 2026-12-21 · v3 采样实验 20261221-s42
+
+仅用于本地研究。A 复用上表 sft-v2e-30b。B、C 均从 zhenlm-140m-30b 初始化，使用相同 v2e 四个数据文件与 32k 分词器。每组 3,815 步，seed 42。两份候选训练态均保留在本地，未导出或部署。
+
+| 产物 | 方法或用途 | SHA256 前 16 位 | 完整指纹 |
+|---|---|---|---|
+| `out/v3-sampler/20261221-s42/B/last.pt` | 整块有放回，val 1.4807 | `702a66a3681d1f25` | [B](../reports/v3-sampler-20261221-s42/B.sha256) |
+| `out/v3-sampler/20261221-s42/C/last.pt` | 整块随机遍历，val 1.4561 | `f63b2543c89a5fc4` | [C](../reports/v3-sampler-20261221-s42/C.sha256) |
+| [cases.jsonl](../reports/v3-sampler-20261221-s42/cases.jsonl) | [本仓生成](../tools/v3_cases.py)，种子 3122126，6 项各 32 条，仅限诊断 | `893a0644e9d8c5b3` | [归档清单](../reports/v3-sampler-20261221-s42/SHA256SUMS) |
+
+[运行输入](../reports/v3-sampler-20261221-s42/inputs.sha256)和[结项复核](../reports/2026-12-21-v3-closeout/README.md)保留了可复核的原始口径。旧 v2e 的 250,001,408 是文件位置数，实际读取 250,019,840 次，有效标签按落盘计为 189,914,530 个。旧构建器把块尾已屏蔽的位置也计入元数据。旧 30B 分片的 `sources` 中两个英文源的 repo 等字段误写为 SkyPile，溯源请对照 `by_source` 与 [manifest](manifests/zhenlm-140m-30b.json)。本地修复只影响新构建的元数据，旧输入按原指纹保留。
 
 ## 部署产物（GGUF，本地产物 gitignore；指纹用于对拍/回滚）
 
@@ -206,3 +218,102 @@
 - ModelScope：直连 + 断点续传实测经验（finetune-lab `notes/skills-map.md`：`--max-workers 8` 分片并发、换网口后重启下载进程）；**2026-11-18 实测 `jingyaogong/minimind_dataset` 在 ModelScope 不存在（"record not found"）→ minimind 数据走 hf-mirror，ModelScope 留给 Qwen 系模型**
 - **hf CLI 坑（Day 0 实证）**：`hf download <repo> --include "a" "b" "c"` 中 `--include` 只吃第一个 pattern，其余被解析成位置参数文件名并告警 "Ignoring --include"——要么逐个文件用位置参数（`hf download <repo> file.jsonl`），要么 `--include` 传单个 glob（如 `"sample/10BT/*"`）
 - minimind 数据文件已改版：`pretrain_hq/sft_512/sft_2043` → `pretrain_t2t(_mini)/sft_t2t(_mini)`，旧名 404，勿按旧文档下单
+
+## 2026-12-21 · 本地短答实验 20261221-p1
+
+新增语料由本仓 [short_data.py](../tools/short_data.py) 按种子 2471021 从结构化真值生成。旧源为 `data/sft-mix-v2e/`，沿用原授权。共 74,871 个增补单元、149,742 条不同对话，含 299,484 个助手答复。只填原对话块尾无监督位置。无旧会话被删除，61,036 个回放块和验证文件未变。S2 是训练数据版本名，外部发布及现役模型保持不变。
+
+| 本地文件 | SHA256 前 16 位 |
+|---|---|
+| `out/v3-short/20261221-p1/s2/train.bin` | `f0343d1ffc321ef8` |
+| `out/v3-short/20261221-p1/s2/train.labels.bin` | `c2e3cc0749666999` |
+| `out/v3-short/20261221-p1/s2/units.jsonl` | `667b23d3bf4d773a` |
+| `out/v3-short/20261221-p1/s2/blocks.csv` | `24d21fc27fdcdea1` |
+| [开发题 384](../reports/2026-12-21-v3-short-ready/cases/dev.jsonl) | `9f1d2d0220eea12a` |
+
+[八份数据文件指纹](../reports/2026-12-21-v3-short-ready/s2.sha256) · [题库与试测](../reports/2026-12-21-v3-short-ready/cases/SHA256SUMS) · [分级题](../reports/2026-12-21-v3-short-ready/cases/levels.sha256) · [读回核验](../reports/2026-12-21-v3-short-ready/data-verified.json)
+
+### 2026-12-21 · S2 终版与多种子复验
+
+| 路径 | 来源及状态 | SHA256 |
+|---|---|---|
+| `out/v3-short/20261221-p1/S2/last.pt` | 30B 底座，shuffle，seed 42，S2 数据，3,815 步。val 1.4557，未部署 | `4b64ddf5f7dbdce6ed1e559c01f8fccbd7e0481bd0695cc4329b78dbabc14b09` |
+| [S2 归档清单](../reports/v3-short-20261221-p1/SHA256SUMS) | 68 个文件，含 384 条开发题、两个辅助集和保持题的输出 | `9054a254f33e1cb370a4a5cb0eb812651dcf0cc6786676ba0420721643e34cfd` |
+
+[单轮复核](../reports/2026-12-21-s2-review/README.md)与[历史扰动诊断](../reports/2026-12-21-v3-order-42/README.md)单独归档。补充题来自首轮 96 组历史的确定性变换，没有新增独立题族。20261221-r1 复用 S0 的 v2e 和原 S2 的 8 个数据文件，未重新合成训练数据。两臂对每个种子重放相同的整块顺序。新种子训练态与首次训练隔离，各自的最终指纹由队列在终版验收后写出。
+
+### 2026-12-22 · 20261221-r1 四组终版
+
+四组均从 `out/zhenlm-140m-30b/last.pt` 起跑，3,815 步、250,019,840 次输入读取，未部署。排列指纹按种子一致：43 为 `5b9818e344b17edc`，44 为 `c15429a99d3423c6`。
+
+| 路径 | 来源及状态 | SHA256 |
+|---|---|---|
+| `out/v3-replication/20261221-r1/S0_43/last.pt` | seed 43，S0（原 v2e），val 1.4458 | `da47961a8b111b6ee3a520fcd9f225710a4005d7ba3eafeb8aef92ac590b77b9` |
+| `out/v3-replication/20261221-r1/S2_43/last.pt` | seed 43，S2（2% 短答增补），val 1.4458 | `4e6a6d6f090a1e62a6bee68a49a4a968edc65be8b4052af64950a9b7feef639e` |
+| `out/v3-replication/20261221-r1/S2_44/last.pt` | seed 44，S2，val 1.4297 | `fd0d7eea76cde3ba287b1de4ff99794e5d02451d897fb4f009c754babd67238b` |
+| `out/v3-replication/20261221-r1/S0_44/last.pt` | seed 44，S0，val 1.4298 | `0544c7cd25e029cf5caf11b2620df5575fca04fb9de14cb82f863f6b5b2c2820` |
+| [总归档](../reports/v3-replication-20261221-r1/SHA256SUMS) | 4 组 × 4 个评测集 + 汇总、诊断与匿名表 | 见清单 |
+
+### 2026-12-22 · 05e 与 05f 新题库（只推理）
+
+两套题库由本仓工具按固定种子生成，未进入任何训练数据。
+
+| 路径 | 生成方式 | 说明 |
+|---|---|---|
+| `out/v3-cross/20261222-e1/cases/main.jsonl` | `tools/short_cross.py gen --subset full --per-cell 3 --seed 20261222` | 132 条同源记录、1,056 条题，44 个因子格各 3 条 |
+| `out/v3-cross/20261222-e1/cases/pilot.jsonl` | 同上 `--subset pilot --per-cell 1` | 小片 11 条记录、88 条题 |
+| `out/v3-keep/20261222-k1/cases/k1.jsonl` | `tools/short_keep.py gen` | 120 条分级保持题，通知 72 + 翻译 48 |
+
+两套题库均通过 `tools/short_audit.py` 扫描：旧题与 S2 打包训练数据中完整题干或参考答案重叠 0 条。05e 的值长取 6 位与 8 位数字，避开 S2 合成单元已占用的 4 位与 5 位空间。
+
+### 2026-12-22 · 05d 复算和 05e / 05f 同记录补测
+
+[复算记录](../reports/2026-12-22-v3-recheck/README.md)使用原训练快照、四份终版以及 42 的存档。未更换权重或训练数据。e2 与 k2 共用原分词器、同一组终版和[补充协议](../reports/v3-cross-20261222-e2/protocol.md)。以下均为开发评测的输入。
+
+| 文件 | 生成与用途 | SHA256 |
+|---|---|---|
+| `out/v3-cross/20261222-e1/cases/main.jsonl` | 原 132 条记录、1,056 条题 | `05924bebffca979bcf8a20c33bc06d4bdcd324d634ffaaa1e4a74dc96bfd061f` |
+| `out/v3-cross/20261222-e2/cases/design.jsonl` | 交叉问法、同表删项，2,376 条含原题 600 条 | `c5b69e1e4e48931d94ee0bc46f0c2f7def553e8ea93dcb5240088c227fbe1a57` |
+| `out/v3-cross/20261222-e2/cases/added.jsonl` | 每个 S2 实际新推理 1,776 条 | `8f7c9835369bb676870fb7d295a2dd26854bced8cea654cda32d23b12c014053` |
+| `out/v3-keep/20261222-k2/cases/k1.jsonl` | 原分级题逐字节复用，补齐四组，36 条中文通知另测长度 | `e82a5664fac2dff89b7321afd03c0cd3fcc653968f974a49209bdefe93e5404d` |
+| `out/v3-keep/20261222-k2/cases/contrast.jsonl` | 8 组基准句 × 2 个方向 × 3 种变化 × 2 条源句。一对共用两条候选译文 | `675a92b104a6203c18ebdb75979c5692391978475cf84d2fc9cab070fba6f276` |
+
+[生成器](../tools/short_paired_cases.py)直接读取 e1 题面及 k1 词表。1,872 条新增测量中，译文判别有 32 次设计内肯定锚句复用。[扫描记录](../reports/v3-cross-20261222-e2/audit.log)无完整题干或译文命中。数字串匹配单列，e1 中 37 条记录至少一个预期值在扫描文本中以完整子串出现。剔除后的差异见[配对表](../reports/v3-cross-20261222-e2/paired.csv)的 no_digit_hit。原题和结果均保留。
+
+### 2026-12-22 · d1 指令选择、通知事实归属与等长对照
+
+本地推理复用 05d 至 k2 的七组权重和分词器，未产生新权重。[题库生成器](../tools/short_instruction_cases.py)和[运行前协议](../reports/v3-instruction-20261222-d1/protocol-frozen.txt)固定开发数据，原始记录和独立盲测区不变。
+
+| 批次内文件 | 构成 | SHA256 |
+|---|---|---|
+| [cases/keep.jsonl](../reports/v3-instruction-20261222-d1/cases/keep.jsonl) | 96 个英文源句 × 5 个请求，另有 12 个新事件 × 2 种语言 × 2 种通知要求。七组各复用 60 条 | `7ebfcd6ebb70e099fd61941a83758328674b7c65d49ce27fbd15c8f898387849` |
+| [cases/matched.jsonl](../reports/v3-instruction-20261222-d1/cases/matched.jsonl) | 132 条历史 × 2 个目标 × 2 种语言 × 4 个问法，36 个查找表 × 2 种语言 × 3 种条件。三个 S2 各复用 1,200 条 | `7cb65862a131218f94a02f48b0b0bde7cbdbc8c8f22622722cccf04a7d2ee3d3` |
+| [inputs.sha256](../reports/v3-instruction-20261222-d1/inputs.sha256) | 原始模型、输入、生成及打分脚本、历史输出与元数据。以仓库根目录为基准 | `cbc9a8fbabe02c3a1f85367770d4e68634776d8e7fc52ea3a881dfecbe2f1501` |
+
+英译中新增 8 组词汇，各交叉否定与过去时间。保留旧集全部 40 条和 k1 原 20 条，另 4 条 k1 改正时态，仅在新批次生效。新请求与前期开发题完整会话没有非计划重复。[打包数据扫描](../reports/v3-instruction-20261222-d1/audit.log)无完整题干或完整译文重叠，101 次六位数字子串正向命中另列。基于共享源句的不同指令不独立计样本。
+
+### 2026-12-22 · d2 字段提取小试
+
+[输入](../reports/v3-instruction-20261222-d2/pilot.jsonl)由 [short_field_pilot.py](../tools/short_field_pilot.py)生成，SHA256 为 `68b930d914cba16844c5c7667c1d0fd626dfd6a201745b5a4af1c46256591657`。八个新姓名和编号各六字符、三个独立编码 token。活动事实沿用 d1 的 12 个事件，另作三问，不能计为独立新事件。168 个不同请求、七组共 1,176 条输出。已检查实际 S2 输入和旧开发集，完整题干无意外重合。[输入清单](../reports/v3-instruction-20261222-d2/inputs.sha256) · [结项](../reports/v3-instruction-20261222-d2/README.md)
+
+### 2026-12-22 · D3 既有回答的匿名复核
+
+[输入指纹](../reports/v3-review-20261222-d3/inputs.sha256)锁定 d1、d2 和盘点归档。复用 2,520 条记录，没有新增样本、模型推理或训练。保留原有截断、严格和已知错字段标签。739 条剩余行按有序消息、原始回答和停止符去重为 407 条，先封存[判定清单](../reports/v3-review-20261222-d3/review/decisions.sha256)再关联到[逐行诊断](../reports/v3-review-20261222-d3/labels.csv)。此处是助手辅助判读，旧分数不回写。代码快照和复算说明见[报告](../reports/v3-review-20261222-d3/README.md)。
+
+### 2026-12-22 · d4 同类型字段和双活动基线
+
+[题库](../reports/v3-fields-20261222-d4/cases/pilot.jsonl) SHA256 为 `06d2d06f19257a79f40bc91f311b74dd5bd7b30a2572911d69757bcb6ac07784`。8 组姓名和 8 组编号分别交叉值绑定、展示次序和目标，另含单值复制。6 对活动表交叉举办日、截止日与展示次序。896 个不同提示，按底层记录计算，重复排列不扩充独立题量。新姓名及六位编号与 S2 增补单元和 d2 小片的对应值无重复，完整用户题干未命中训练和验证段。
+
+[来源](../reports/v3-fields-20261222-d4/sources.sha256) · [模型与脚本指纹](../reports/v3-fields-20261222-d4/inputs.sha256) · [分词位置](../reports/v3-fields-20261222-d4/cases/positions.csv) · [归档](../reports/v3-fields-20261222-d4/SHA256SUMS)。沿用 A 和三个 S0 的原权重，未产生新权重。[事后前缀检查](../reports/2026-12-22-v3-fields-prefix/README.md)只读 d4，未增加生成或改变评分。
+
+### 2026-12-22 · T1–T3 助手监督与读取重放
+
+[本轮审计](../reports/v3-audit-20261222-t1/README.md)依照固定历史版本 3e0cd42 与原 v2e 构建配方重建四个二进制文件，均与旧文件相同。原 v2e 元数据中 189,976,470 为最终块尾屏蔽前计数。61,036 个回放尾和 904 个未完成助手正文尾共多计 61,940。有效标签为 189,914,530，其中对话 127,474,702，回放 62,439,828。长会话 837 条在重复写入后对应 915 块，已与原始输入及标签逐条对照。
+
+[输入指纹](../reports/v3-audit-20261222-t1/inputs.sha256) · [工具指纹](../reports/v3-audit-20261222-t1/code.sha256) · [分布与位置](../reports/v3-audit-20261222-t1/summary/positions.csv) · [采样读取](../reports/v3-audit-20261222-t1/summary/exposure.csv)。本次未向训练数据添加样本，未加载模型。抽查文本只保存于本地，公开表只列位置、标签 ID 和汇总。
+
+### 2026-12-23 · T4 共同覆盖与 F12 整句复制
+
+[T4](../reports/v3-audit-20261223-t4/README.md)使用历史版本 `3e0cd42` 的原写入器，临时重建 v2e 并记录 595,348 段会话区间。四个训练和验证文件指纹不变。S2 增补的 74,871 个单元按实际位置及标记重新检查。只公开[输入指纹](../reports/v3-audit-20261223-t4/inputs.sha256)、[工具指纹](../reports/v3-audit-20261223-t4/code.sha256)、[本地文件指纹](../reports/v3-audit-20261223-t4/local.sha256)及汇总表，训练原文与逐轮关联键保留在本地。完整重放通过。
+
+[F12](../reports/v3-keep-20261223-f12/README.md)只读取已有 [d1 归档](../reports/v3-instruction-20261222-d1/SHA256SUMS)中的 96 个英文源句及对应整句复制和英译中回答。按题池、题族及同种子作对照，保留[完整源句号](../reports/v3-keep-20261223-f12/tables/sources.csv)及[输入指纹](../reports/v3-keep-20261223-f12/inputs.sha256)。这些均为已曝光开发题。本轮未添加训练样本、生成新回答或变更发布件。

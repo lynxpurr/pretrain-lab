@@ -3,6 +3,11 @@
 For **v1.1.0 (v2e-30b)** see the [controlled comparison](#10-30b-base-controlled-comparison-2026-12-18)
 and the [verification report](../reports/2026-12-19-v110-repro.md).
 Sections 3–6 preserve the earlier 3B-base experiments and review history.
+The [December 21 sampler screen](#12-sampler-screen-2026-12-21) used the
+released model as a reference. It did not change the release.
+Sections 13–22 cover the local short-answer studies, the
+[limits of the field review](#18-coverage-of-the-field-review-2026-12-22)
+and the [copy regressions](#22-training-data-overlap-and-copy-regressions-2026-12-23).
 
 ## 1. Test sets
 
@@ -10,7 +15,8 @@ Sections 3–6 preserve the earlier 3B-base experiments and review history.
 |---|---|---|---|
 | Dev | `data/eval/tests.json` | 18 questions / 13 tags | iteration only; used during data development |
 | Holdout v2 | `data/eval/tests-holdout.json` | 30 questions | first unseen check (2026-11-20) |
-| Holdout v3 | `data/eval/tests-holdout-v3.json` | **90 questions** (30 old + 60 new) | capability acceptance (2026-11-21) |
+| Holdout v3 | `data/eval/tests-holdout-v3.json` | **90 questions** (30 old + 60 new) | original acceptance set, now used for regression |
+| Sampler screen | [cases.jsonl](../reports/v3-sampler-20261221-s42/cases.jsonl) | 192 cases | internal diagnostics, no blind acceptance |
 
 Holdout v3 includes three capability blocks:
 
@@ -18,8 +24,10 @@ Holdout v3 includes three capability blocks:
   English, and word problems.
 - **Translation: 14 questions** — both directions × three instruction
   patterns + idiom probes.
-- **Calibration: 6 questions** — future events (2044–2046) where the correct
-  behavior is to refuse to invent or to correct the premise.
+- **Calibration: 6 questions** — questions about events and outcomes in
+  different years. Some old labels reward refusing an answer that was
+  already available. Future evaluations should date each source and
+  separate announced details from unknown outcomes.
 
 Question schema:
 
@@ -314,8 +322,8 @@ chat template (`reports/2026-12-18-sft-v2e-30b.md`,
 | dev rep-4 ↓ | 0.055 | 0.105 | worse (more verbose) |
 | holdout-90 (rule-based) | 59/90 | 60/90 | **noise** (McNemar p≈1.0) |
 | dev-18 (rule-based) | 17/18 | 16/18 | noise |
-| translate block | 4/14 | **7/14** | real block-level gain |
-| calibration block | 6/6 | **4/6** | real regression |
+| translate block | 4/14 | **7/14** | +3 keyword matches |
+| calibration block | 6/6 | **4/6** | −2 keyword matches |
 | math block | 1/14 | 1/14 | flat |
 
 Reading discipline, same as §6.1: loss/PPL/rep-4 on identical data are the
@@ -323,14 +331,15 @@ robust metrics; the +1/90 holdout difference is not evidence of a
 capability jump. The block-level shifts partially cancel (translate +3,
 calibration −2).
 
-**Calibration regression.** The 3B-base v2e refused to invent future-event
-facts; the 30B model confidently fabricates them (2034 Winter Olympics →
-"北京", 2044 Summer Olympics → "东京"). Two targeted fix rounds failed and
-are kept as negative results: `v2h` exposure upweighting (over-refusal
-spillover, holdout 56/90) and `v2i` targeted contrast pairs (calibration
-5/6 but net −5 elsewhere). Conclusion: at 140M parameters, calibration
-fixes are zero-sum; no third round was attempted
-(`reports/2026-12-18-sft-v2h-30b.md`, `...-sft-v2i-30b.md`).
+**Calibration caveats.** The 30B-base model gave unsupported hosts for
+sports events. The [label review](../reports/2026-12-19-review-509dd45/README.md)
+also found a host question with an incorrect refusal target.
+The two interventions [v2h](../reports/2026-12-18-sft-v2h-30b.md) and
+[v2i](../reports/2026-12-18-sft-v2i-30b.md) missed their original criteria.
+A [sampling replay](../reports/2026-12-21-zhenlm-review/shift.txt) estimated
+that about 48% of the shared distinct user/assistant pairs appeared in full
+only in one of the two runs when comparing v2e with v2i. These comparisons
+cannot isolate the effect of calibration data or establish a capacity limit.
 
 Deployment acceptance was a 28-question blind side-by-side packet plus
 hands-on use, followed by the Q8_0 deploy switch
@@ -372,3 +381,285 @@ misrepresenting a third party. Inspect answers before drawing conclusions.
 
 Repeat with `v2j` for the earlier candidate. Both comparisons include
 the same deployed model. See [the 45 per-question results](../reports/2026-12-19-v110-repro.csv).
+
+## 12. Sampler screen (2026-12-21)
+
+The [archived comparison](../reports/v3-sampler-20261221-s42/comparison.md)
+covers the deployed reference A, whole blocks sampled with replacement B
+and shuffled whole blocks C. Training used one seed (42), the same 30B-token
+base, tokenizer, v2e mixture and 3,815-step schedule. The 192 new cases
+use six tasks in each of 32 groups. The older 18 and 90 questions retained
+their original 100-token protocol.
+
+The new screen used native greedy generation, no system message and a
+64-token limit. Strict credit requires stopping at token 0 or 2 and giving
+the complete requested answer. The format check tests the requested
+shape. The content check looks for a single expected number or checks the
+required missing-value response or JSON fields. A matching value can occur
+in a truncated response. See [the scorer](../tools/v3_eval.py).
+
+| Measure | A | B | C |
+|---|---:|---:|---:|
+| Exact and complete /192 | 0 | 0 | 0 |
+| Content rule /192 | 25 | 24 | 48 |
+| Reached length limit /192 | 135 | 154 | 139 |
+| Content match with end token /192, diagnostic | 18 | 16 | 15 |
+| SFT PPL | 4.320 | 4.306 | 4.198 |
+
+Both candidates missed the required six additional strict matches. C gained
+24 content matches on copying alone. All 30 of C's copy matches occurred in
+truncated explanations. The paired bootstrap resampled the 32 groups within
+one run. It provides no estimate of variation across training seeds or new
+templates. A zero-width interval on all-zero strict scores cannot establish
+equivalence. The [retrospective review](../reports/2026-12-21-v3-closeout/README.md)
+preserves the original scores and separates completion, copying and entity
+selection. All cases are now development material.
+
+## 13. Short-answer S2 and replication (2026-12-21)
+
+The [short-answer suite](../reports/2026-12-21-v3-short-ready/README.md)
+has 96 scenarios across eight development template families. It contains
+384 questions, separate from the earlier sampler screen. Each scenario
+has a copy question, a four-item lookup and two questions that share the
+same history. One asks for the newly assigned value, the other for an
+unchanged value. A pair earns credit only when both responses match
+exactly and terminate within 64 generated tokens. Leading zeros and case
+matter. The pilot, easier diagnostic and retention set are scored separately.
+
+| Seed 42 | Exact /384 | Pairs /96 | Changed /96 | Unchanged /96 | SFT PPL | Old rep-4 |
+|---|---:|---:|---:|---:|---:|---:|
+| Deployed A | 5 | 0 | 5 | 0 | 4.320 | 0.1059 |
+| S0 (former C) | 1 | 0 | 1 | 0 | 4.198 | 0.1061 |
+| S2 | 214 | 48 | 83 | 55 | 4.197 | 0.1295 |
+
+S2 used additional supervision inside padding. The paired comparison
+uses S0 because A also differs in its sampler. The [review](../reports/2026-12-21-s2-review/README.md)
+records one borderline long-answer pass out of 40 and zero complete
+translation passes out of 80. Those groups had zero baseline passes.
+An unchanged score at this floor cannot demonstrate preserved performance.
+The original machine verdict retains its pending flag, with the subsequent
+assistant review recorded separately. An independent human review is pending.
+
+The [supplementary checks](../reports/2026-12-21-v3-order-42/README.md)
+swap the historical values or reverse the record order. The same 96
+scenarios are used throughout. Results are separate from the selection
+criteria.
+
+## 14. Replication at seeds 43 and 44 (2026-12-22)
+
+Each new run started from the same pre-trained checkpoint and read
+250,019,840 input tokens over 3,815 steps. S0 and S2 shared the same
+permutation within each seed. The evaluation windows were held fixed
+because the trainer samples a different validation subset per seed.
+
+| Training seed | S0 → S2 both correct /96 | Paired gain, 95% interval | S0 → S2 exact /384 | S2 six correct /96 |
+|---|---:|---:|---:|---:|
+| 42, initial | 0 → 48 | +48 [22, 74] | 1 → 214 | 42 |
+| 43 | 0 → 45 | +45 [18, 73] | 1 → 193 | 39 |
+| 44 | 0 → 51 | +51 [24, 78] | 2 → 216 | 44 |
+
+All three pairs passed the [automatic checks](../reports/v3-replication-20261221-r1/decision.json).
+Each interval uses 10,000 paired resamples of template families and
+scenarios within families for a fixed seed. The 96 scenarios were reused.
+S2 solved the same 43 pairs at all three seeds, including 35 that also
+survived both history perturbations. See the [per-scenario check](../reports/2026-12-22-v3-recheck/README.md).
+
+The [subsequent review](../reports/2026-12-22-v3-replication-closeout/README.md)
+covered 480 outputs across the four new runs. Deduplication and screening
+left 56 decisions for review, including five exact matches to prior
+judgments. All four runs scored 0/40 on notices and 0/40 in each
+translation direction. These results cannot establish retention.
+Independent review is still pending. The deployed model remains v2e-30b.
+
+## 15. Matched language prompts (2026-12-22)
+
+The [first bilingual diagnostic](../reports/v3-cross-20261222-e1/README.md)
+paired languages on 132 records but assigned only one phrasing per record.
+The [follow-up](../reports/v3-cross-20261222-e2/README.md) crossed two
+histories and two final questions on every record. Holding the original
+history and update fixed, direct lookup wording improved exact matches on
+the unchanged field by 53, 22 and 60 of 132 in Chinese and 9, 17 and 13
+in English. The separate effects of wording and length remain unresolved.
+
+On the same 36 six-entry lists, keeping the target and just two distractors
+improved exact matches by 19, 5 and 8 in Chinese and 13, 2 and 14 in
+English. All truncated list answers had already diverged from the
+required string. Longer output alone could not recover those exact
+matches. These checks describe S2 on development prompts. The data from
+training and the held-back evaluation families were unchanged.
+
+## 16. Matched retention diagnostics (2026-12-22)
+
+The [graded pilot](../reports/v3-keep-20261222-k1/README.md) used three
+checkpoints, including an S0 and an S2 with different seeds. The
+[follow-up](../reports/v3-keep-20261222-k2/README.md) filled the four
+missing runs, doubled the Chinese notice budget from 128 to 256 tokens,
+and verified all 252 original prefixes. No additional notice passed in
+full. Of four automatic passes on the original budget, three failed
+review and one depended on how the registration deadline was read.
+
+When translating into Chinese, S2 reproduced the required name in 17,
+20 and 18 of 24 prompts at seeds 42, 43 and 44. S0 reproduced it in
+24 at every seed, often by echoing the source. A [retrospective check](../reports/v3-keep-20261222-k2/names.csv)
+found the same direction on the original 40 prompts. All name omissions
+retained the correct number and ended normally. This is a risk for literal
+retention. Overall translation accuracy remains unresolved.
+
+An additional check crossed two source sentences with two candidate
+translations. Credit required lower average target-token loss for the
+matching translation under **both** source sentences. Each direction
+had eight sentence families per factor. Scores were close to ceiling
+for numbers and varied more for time expressions. Candidate preference
+and free generation are reported separately. None of these exploratory
+metrics changes the replication decision.
+
+## 17. Instruction choice and matched prompt lengths (2026-12-22)
+
+The [d1 study](../reports/v3-instruction-20261222-d1/README.md) held each
+English source sentence fixed across requests for a copy, a name, a
+number and a Chinese translation. A second translation request used a
+Chinese instruction. On 32 new sentences, S2 omitted the required name
+10, 5 and 7 times in translation and 6, 2 and 7 times in copying at
+seeds 42, 43 and 44. S0 retained all names on both requests, often by
+repeating the source. No checkpoint extracted a name exactly in this
+format. All 73 deduplicated notice candidates failed the subsequent
+assistant review. Independent evaluation remains open.
+
+Section 15 compared a longer question with a shorter lookup instruction.
+When both used the same number of tokens, the direction of the Chinese
+effect varied by seed. Replacing one distractor with an equally long
+blank-field description while holding the target position fixed gave
+intervals containing zero in both languages at all three seeds. These
+findings leave the case for changing training templates unresolved.
+
+The [field pilot](../reports/v3-instruction-20261222-d2/README.md)
+matched the two possible answers in character and token length. Each
+seed saw the same eight records in three formats and two instruction
+languages. S2 returned the correct code on all 48 code requests. When
+asked for the name, it still returned the code 47, 48 and 43 times.
+A and all S0 runs had zero pairs correct. The separate event questions
+also scored zero under strict formatting. Both pilot stop conditions
+were met. These results do not measure semantic accuracy in longer prose.
+
+## 18. Coverage of the field review (2026-12-22)
+
+The [inventory](../reports/2026-12-22-v3-inventory/README.md) covers only
+name and number extraction in d1 and all field requests in d2. Of 2,520
+responses, 1,468 hit the output limit. The other 1,052 included 175 strict
+matches and 138 known wrong-field responses. The remaining 739 rows
+represent 407 distinct combinations of messages, answer and stop reason.
+They were reviewed in section 19. Repeated outputs still count in the original denominators.
+
+For a pair or triple to pass, every answer must finish. The
+[coverage table](../reports/2026-12-22-v3-inventory/coverage.csv) shows
+that S0 finished both answers in zero of the 48 d2 name/code pairs at
+each seed. It finished all three event answers in 2, 0 and 0 of 24 groups.
+Even crediting a correct value in a longer, completed reply cannot supply
+a nonzero paired baseline at every seed.
+
+## 19. Review of archived field answers (2026-12-22)
+
+The [D3 review](../reports/v3-review-20261222-d3/README.md) assigned
+one diagnosis per unique pending response before joining decisions to
+the seven checkpoints. It was an assistant review with some prior
+exposure to examples. Independent human review remains open.
+
+| Scope | Rows | Strict | Including explicit single answers | Excluding direct extracts |
+|---|---:|---:|---:|---:|
+| d1 original sentences | 560 | 3 | 15 | 10 |
+| d1 graded sentences | 336 | 6 | 12 | 8 |
+| d1 new sentences | 448 | 17 | 19 | 17 |
+| d2 names and codes | 672 | 149 | 149 | 149 |
+| d2 event facts | 504 | 0 | 16 | 2 |
+
+The final two columns are diagnostic counts across repeated observations.
+Neither gave any additional complete pairs or triples. For name requests
+in d1, 324 of 333 completed responses repeated the source or question.
+In d2, 139 of 152 completed name responses selected the code, including
+one answer with extra wording. In event questions, 18 responses gave the
+deadline for the event date and 14 made the reverse error. All truncated
+answers remain in the original denominators. See the
+[confusion table](../reports/v3-review-20261222-d3/confusion.csv) and
+[within-seed comparisons](../reports/v3-review-20261222-d3/paired.csv).
+The original replication decision and deployment remain unchanged.
+
+## 20. Same-type fields and event roles (2026-12-22)
+
+The [d4 baseline pilot](../reports/v3-fields-20261222-d4/README.md) used
+two names or two codes per table. It varied the requested role, value
+assignment and display order independently. A separate schedule asked
+for each event's date, registration deadline and capacity. The same
+eight field records and six schedule pairs recur across conditions.
+
+| Checkpoint | Ended /896 | Exact single copies /64 | Both name answers ended /64 | Both code answers ended /64 | All three event answers ended /192 |
+|---|---:|---:|---:|---:|---:|
+| A | 574 | 1 | 15 | 8 | 122 |
+| S0_42 | 33 | 0 | 0 | 0 | 2 |
+| S0_43 | 36 | 0 | 0 | 0 | 0 |
+| S0_44 | 42 | 0 | 0 | 0 | 0 |
+
+No pair or triple passed the strict checks. All six task and language
+combinations met the stopping condition. S2 was not evaluated in this
+pilot. In the separate candidate comparison, each S0 preferred both
+correct names in only one of 64 query pairs. These small, repeated
+measurements cannot establish a causal explanation for S2's omissions.
+
+A [post-hoc text check](../reports/2026-12-22-v3-fields-prefix/README.md)
+found that no two-field or schedule response began with the required
+first character after stripping whitespace. Some single copies began
+with the right value and then continued. A response may still contain
+an answer within a longer explanation. The original scores stand.
+
+## 21. Training and evaluation boundaries (2026-12-22)
+
+The [CPU audit](../reports/v3-audit-20261222-t1/README.md) compared
+the evaluation prefix against the training serializer for all 896 d4
+prompts. All matched. The stored labels also matched an independently
+reconstructed assistant mask. The 904 stored assistant bodies cut at
+the block edge lack a complete ending. A separate replay of A's random
+offsets reproduced the earlier estimate that 14.17% of dialogue labels
+were read in fragments starting inside an answer. S0 and S2 read whole
+blocks and had no additional cuts of this kind.
+
+The original data contained 74,453 complete responses of 1–16 content
+tokens. Only 3,144 consisted of a single ASCII alphanumeric string.
+All 299,484 added responses contained digits. They accounted for 80.09%
+of short responses in S2. Short responses including their end markers
+accounted for 2.00% of all S2 dialogue labels. These quantities have
+different denominators.
+
+The added responses started at zero-based block positions 128–1,020.
+The d4 prompts would start a reply at positions 18–67. Context, task,
+and value type also differ. No S2 checkpoint was evaluated in d4, so these
+counts cannot establish the cause of the d4 results.
+
+## 22. Training data overlap and copy regressions (2026-12-23)
+
+The [common support audit](../reports/v3-audit-20261223-t4/README.md)
+compared the original dialogue data with the added examples in S2.
+It reconstructed 595,348 original conversation boundaries and verified
+all four training and validation binaries. Only three original short
+answers matched the value shape, character count and BPE length of any
+addition. None contained a complete value that could have been copied
+from the earlier user messages. Adding the task requirement left no
+pairs. A comparison using these data cannot isolate the effect of
+position, context or task. The proposed inference step was stopped.
+
+The [copy review](../reports/v3-keep-20261223-f12/README.md) compared
+S2 and S0 on the same archived d1 requests, paired within each seed.
+A strict copy requires the original sentence after trimming outer
+whitespace and a normal stop. The name check uses the original
+case-sensitive substring rule. The table covers the 32 new sentences.
+
+| Seed | Correct in both | Gained | Lost | Incorrect in both | Lost a correct copy and omitted the name |
+|---|---:|---:|---:|---:|---:|
+| 42 | 19 | 7 | 6 | 0 | 6 |
+| 43 | 5 | 12 | 1 | 14 | 1 |
+| 44 | 4 | 16 | 2 | 10 | 2 |
+
+The nine losses span seven sentences in six families. Every one kept
+the number and stopped normally. Three older sentences in two families
+showed the same loss across all seeds. The [offline check](reproduction.md)
+keeps all 96 copy requests and lists the three known regressions separately.
+These are development examples. They cannot establish translation or
+long-answer retention, and the original acceptance decision stands.
