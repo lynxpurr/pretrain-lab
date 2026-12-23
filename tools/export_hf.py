@@ -39,6 +39,7 @@ def main() -> None:
                     help="safetensors dtype (fp16 is recommended for release)")
     ap.add_argument("--tie-embeddings", action="store_true",
                     help="omit lm_head.weight and set tie_word_embeddings=True (smaller file)")
+    ap.add_argument("--legacy-eos", action="store_true", help="reproduce v1.1.0 EOS metadata")
     args = ap.parse_args()
 
     dtype_map = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}
@@ -82,6 +83,8 @@ def main() -> None:
     save_file(tensors, out / "model.safetensors", metadata={"format": "pt"})
     shutil.copyfile(args.tokenizer, out / "tokenizer.json")
 
+    # Keep tokenizer.eos_token at 0. Chat supervision ends on im_end (2).
+    stop_ids = 0 if args.legacy_eos else [0, 2]
     config = {
         "architectures": ["LlamaForCausalLM"],
         "model_type": "llama",
@@ -101,7 +104,7 @@ def main() -> None:
         "use_cache": True,
         "attention_bias": False,
         "bos_token_id": 0,
-        "eos_token_id": 0,
+        "eos_token_id": stop_ids,
         "pad_token_id": 0,
     }
     (out / "config.json").write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -129,7 +132,7 @@ def main() -> None:
     (out / "special_tokens_map.json").write_text(
         json.dumps(special_map, ensure_ascii=False, indent=2), encoding="utf-8")
     gen_config = {
-        "bos_token_id": 0, "eos_token_id": 0, "pad_token_id": 0,
+        "bos_token_id": 0, "eos_token_id": stop_ids, "pad_token_id": 0,
         "max_new_tokens": 200, "do_sample": True, "temperature": 0.3, "top_p": 0.9,
         "repetition_penalty": 1.0,
     }

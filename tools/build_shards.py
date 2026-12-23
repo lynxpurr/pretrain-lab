@@ -512,10 +512,8 @@ def main() -> None:
                 "total_tokens": total,
                 "en_ratio_actual": round(en_tokens / total, 6) if total else None,
                 "by_source": {sid: counts[sid] for sid in counts}},
-        "sources": ({sid: {"format": next(s.format for s in sources if s.id == sid),
-                           "lang": source_lang[sid],
-                           "paths": next(s.paths for s in sources if s.id == sid), **s.meta}
-                     for sid in source_lang} if manifest
+        "sources": ({s.id: {"format": s.format, "lang": s.lang, "paths": s.paths, **s.meta}
+                     for s in sources} if manifest
                     else {s.id: s.paths[0] for s in sources}),
         "filters": {"min_chars": min_chars, "max_chars": max_chars,
                     "dedup": "blake2b-64 exact（跨来源共享集合）",

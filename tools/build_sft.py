@@ -90,7 +90,7 @@ class BlockWriter:
         self.lbl_f.write(lab.tobytes())
         self.blocks += 1
         self.tokens += self.block
-        self.supervised += int((m == 1).sum())
+        self.supervised += int(np.count_nonzero(lab != -100))
         self.cur_t, self.cur_m = [], []
 
     def _pad_flush(self) -> None:
