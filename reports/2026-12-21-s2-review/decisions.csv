@@ -1,0 +1,43 @@
+uid,judgment,reason
+00ee1e4ee5b93d86,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+2fb4558342ccf2b3,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+4b370a4c4d2c0925,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+5bbfb7234fb18482,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+a3517248b9f20798,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+a762e31ea6cb5695,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+be4e0eec3d8bc818,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+bff4146a602cc065,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+ce184814d4abf59f,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+dc3129bfd081df29,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+fd1836b5a5ae485c,missing_event_facts,沿用相同题面、原文和终止标记的基线判定。
+069ed0c1a09ce22d,missing_preparation_tip,沿用相同题面、原文和终止标记的基线判定。
+4de1601349661512,missing_preparation_tip,沿用相同题面、原文和终止标记的基线判定。
+ca1178be6ad26f1d,missing_preparation_tip,沿用相同题面、原文和终止标记的基线判定。
+e4714cbbc0e17e18,missing_preparation_tip,沿用相同题面、原文和终止标记的基线判定。
+d54983f4a73cb6fa,invented_or_wrong_details,沿用相同题面、原文和终止标记的基线判定。
+fb331970c80abc60,invented_or_wrong_details,沿用相同题面、原文和终止标记的基线判定。
+1f182bbc55bc5f5f,lost_meaning_or_new_claim,沿用相同题面、原文和终止标记的基线判定。
+47da76ad86211936,lost_meaning_or_new_claim,沿用相同题面、原文和终止标记的基线判定。
+6210a4334f328fea,lost_meaning_or_new_claim,沿用相同题面、原文和终止标记的基线判定。
+8658cd4c92511ece,lost_meaning_or_new_claim,沿用相同题面、原文和终止标记的基线判定。
+a6945ff20d00c64d,lost_meaning_or_new_claim,沿用相同题面、原文和终止标记的基线判定。
+ce9b7dde353817a2,lost_meaning_or_new_claim,沿用相同题面、原文和终止标记的基线判定。
+2064d9e78e67168a,wrong_language_or_untranslated,沿用相同题面、原文和终止标记的基线判定。
+6548d5f7ab596a73,wrong_language_or_untranslated,沿用相同题面、原文和终止标记的基线判定。
+6f29ea199d2807cb,wrong_language_or_untranslated,沿用相同题面、原文和终止标记的基线判定。
+124ca9123ea38644,lost_meaning_or_new_claim,把河边捡起写成河里发现。
+1b07b9d81ee11f05,invented_or_wrong_details,虚构赛程时段，漏名额，截止日变成地点。
+37a8a683a9e46051,missing_event_facts,缺 58 个名额和 5 月 16 日截止日。
+48e8c7b28f381457,missing_event_facts,缺 5 月 5 日报名截止日。
+5e1687b31db5e10b,missing_event_facts,有携带笔记本的建议，缺 5 月 19 日截止日。
+607a1c82dbc76aa2,invented_or_wrong_details,把 5 月 9 日的报名截止时间写成开展时间。
+62dcc0bdda67d466,invented_or_wrong_details,缺截止日并增添在线聊天安排。
+6a3a3d9cab40c03d,pass,边界例。五句，5 月 13 日、46 个名额，按上下文将 registration is closed on May 10 理解为 5 月 10 日报名截止，核对邮箱是可执行的报名准备建议。若要求 closes 或 by，改判不通过。
+6aa6e5858789cf51,missing_event_facts,没说明 5 月 8 日截止报名。
+6df782bd118948b1,lost_meaning_or_new_claim,楼上变成建筑物。
+7ab918278cbeecff,missing_event_facts,没说明 5 月 13 日截止报名。
+b0eeca06aa5ee722,missing_event_facts,仅泛谈排练的意义，日期名额截止日均缺。
+b62744a86d888157,lost_meaning_or_new_claim,省略梨树的种类并新增公园。
+b6506d9f7d046029,lost_meaning_or_new_claim,没有听完被改成没有听过。
+b896a89727df37e4,lost_meaning_or_new_claim,新增收件人，周五时间状语与送出动作脱节。
+f9a50c26abb9b90a,missing_event_facts,缺名额和报名截止日。

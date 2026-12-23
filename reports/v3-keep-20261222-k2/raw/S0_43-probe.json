@@ -1,0 +1,25 @@
+{
+  "model": "S0_43",
+  "sha256": "da47961a8b111b6ee3a520fcd9f225710a4005d7ba3eafeb8aef92ac590b77b9",
+  "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6",
+  "step": 3815,
+  "precision": "fp32",
+  "system": false,
+  "greedy": true,
+  "stop_ids": [
+    0,
+    2
+  ],
+  "long_limit": 256,
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "hashes": {
+    "S0_43-zh256.jsonl": "57c95676daa1fb4bfe0ac0c589fed63cccb1890dd1ac471b3bf710a27ac4f31a",
+    "S0_43-contrast.jsonl": "32e293f33e2242c09961e644a57d502a5f74e7c2ec3f4a10db7b85f4c3f6e3d6",
+    "S0_43-k1.jsonl": "fb28af41230e0ae530c20b6ed1dcb4d75f9e3b433c30cac976ef9e681457aef2",
+    "contrast.jsonl": "675a92b104a6203c18ebdb75979c5692391978475cf84d2fc9cab070fba6f276",
+    "short_retention_probe.py": "b7d6c42bea853a4c48903d71b6ca59ef47e1252096430c565377b84c92d34c31",
+    "short_report.py": "a1d6085bb8718bfa27521d1bec7f90fbcaf7cc70bbbfb4388e8db5da2368926e"
+  },
+  "seconds": 63.6
+}

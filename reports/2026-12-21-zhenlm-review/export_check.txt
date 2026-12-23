@@ -1,0 +1,9 @@
+PyTorch 2.11.0+cu128 Transformers 5.23.0 Ollama {'version': '0.40.17'}
+Params 137847552 EOS 0
+请用一句话介绍杭州。 default tokens 80 first im_end 18 paired EOS tokens 18 prefix equal True
+你叫什么名字？ default tokens 80 first im_end 23 paired EOS tokens 23 prefix equal True
+1 加 2 等于多少？只回答数字。 default tokens 80 first im_end 2 paired EOS tokens 2 prefix equal True
+zhenlm-140m-sft-v2e-30b-q8 template '<|im_start|>system\n你是一个乐于助人的中英双语 AI 助手。对于一般知识问题，请直接、简洁地回答；只有在你确实不知道或信息未公开时才说明无法确定。<|im_end|>\n<|im_start|>user\n{{ .Prompt }}<|im_end|>\n<|im_start|>assistant\n'
+1 messages. Single-system reference length 58 Ollama raw 58 Ollama chat 58
+3 messages. Single-system reference length 74 Ollama raw 74 Ollama chat 116
+5 messages. Single-system reference length 94 Ollama raw 94 Ollama chat 178

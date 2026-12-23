@@ -1,0 +1,1217 @@
+{
+  "subset": "full",
+  "per_cell": 3,
+  "seed": 20261222,
+  "records": 132,
+  "items": 1056,
+  "controls": {
+    "counts": {
+      "copy_first": 624,
+      "recent": 264,
+      "table_echo": 0,
+      "oracle": 1056
+    },
+    "pairs": {
+      "copy_first": 0,
+      "recent": 0,
+      "table_echo": 0,
+      "oracle": 264
+    },
+    "n_records": 132
+  },
+  "corpus_name_hits": {
+    "Strip": 1,
+    "银杏": 1,
+    "Line": 1
+  },
+  "plan": [
+    {
+      "record_id": "r000",
+      "cell": "k2-first-P1-d6",
+      "domain": 0,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r001",
+      "cell": "k2-first-P1-d8",
+      "domain": 1,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r002",
+      "cell": "k2-first-P2-d6",
+      "domain": 2,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r003",
+      "cell": "k2-first-P2-d8",
+      "domain": 3,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r004",
+      "cell": "k2-last-P1-d6",
+      "domain": 4,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r005",
+      "cell": "k2-last-P1-d8",
+      "domain": 5,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r006",
+      "cell": "k2-last-P2-d6",
+      "domain": 0,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r007",
+      "cell": "k2-last-P2-d8",
+      "domain": 1,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r008",
+      "cell": "k3-first-P1-d6",
+      "domain": 2,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r009",
+      "cell": "k3-first-P1-d8",
+      "domain": 3,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r010",
+      "cell": "k3-first-P2-d6",
+      "domain": 4,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r011",
+      "cell": "k3-first-P2-d8",
+      "domain": 5,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r012",
+      "cell": "k3-middle-P1-d6",
+      "domain": 0,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r013",
+      "cell": "k3-middle-P1-d8",
+      "domain": 1,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r014",
+      "cell": "k3-middle-P2-d6",
+      "domain": 2,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r015",
+      "cell": "k3-middle-P2-d8",
+      "domain": 3,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r016",
+      "cell": "k3-last-P1-d6",
+      "domain": 4,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r017",
+      "cell": "k3-last-P1-d8",
+      "domain": 5,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r018",
+      "cell": "k3-last-P2-d6",
+      "domain": 0,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r019",
+      "cell": "k3-last-P2-d8",
+      "domain": 1,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r020",
+      "cell": "k4-first-P1-d6",
+      "domain": 2,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r021",
+      "cell": "k4-first-P1-d8",
+      "domain": 3,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r022",
+      "cell": "k4-first-P2-d6",
+      "domain": 4,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r023",
+      "cell": "k4-first-P2-d8",
+      "domain": 5,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r024",
+      "cell": "k4-middle-P1-d6",
+      "domain": 0,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r025",
+      "cell": "k4-middle-P1-d8",
+      "domain": 1,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r026",
+      "cell": "k4-middle-P2-d6",
+      "domain": 2,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r027",
+      "cell": "k4-middle-P2-d8",
+      "domain": 3,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r028",
+      "cell": "k4-last-P1-d6",
+      "domain": 4,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r029",
+      "cell": "k4-last-P1-d8",
+      "domain": 5,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r030",
+      "cell": "k4-last-P2-d6",
+      "domain": 0,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r031",
+      "cell": "k4-last-P2-d8",
+      "domain": 1,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r032",
+      "cell": "k6-first-P1-d6",
+      "domain": 2,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r033",
+      "cell": "k6-first-P1-d8",
+      "domain": 3,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r034",
+      "cell": "k6-first-P2-d6",
+      "domain": 4,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r035",
+      "cell": "k6-first-P2-d8",
+      "domain": 5,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r036",
+      "cell": "k6-middle-P1-d6",
+      "domain": 0,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r037",
+      "cell": "k6-middle-P1-d8",
+      "domain": 1,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r038",
+      "cell": "k6-middle-P2-d6",
+      "domain": 2,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r039",
+      "cell": "k6-middle-P2-d8",
+      "domain": 3,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r040",
+      "cell": "k6-last-P1-d6",
+      "domain": 4,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r041",
+      "cell": "k6-last-P1-d8",
+      "domain": 5,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r042",
+      "cell": "k6-last-P2-d6",
+      "domain": 0,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r043",
+      "cell": "k6-last-P2-d8",
+      "domain": 1,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r044",
+      "cell": "k2-first-P1-d6",
+      "domain": 2,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r045",
+      "cell": "k2-first-P1-d8",
+      "domain": 3,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r046",
+      "cell": "k2-first-P2-d6",
+      "domain": 4,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r047",
+      "cell": "k2-first-P2-d8",
+      "domain": 5,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r048",
+      "cell": "k2-last-P1-d6",
+      "domain": 0,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r049",
+      "cell": "k2-last-P1-d8",
+      "domain": 1,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r050",
+      "cell": "k2-last-P2-d6",
+      "domain": 2,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r051",
+      "cell": "k2-last-P2-d8",
+      "domain": 3,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r052",
+      "cell": "k3-first-P1-d6",
+      "domain": 4,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r053",
+      "cell": "k3-first-P1-d8",
+      "domain": 5,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r054",
+      "cell": "k3-first-P2-d6",
+      "domain": 0,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r055",
+      "cell": "k3-first-P2-d8",
+      "domain": 1,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r056",
+      "cell": "k3-middle-P1-d6",
+      "domain": 2,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r057",
+      "cell": "k3-middle-P1-d8",
+      "domain": 3,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r058",
+      "cell": "k3-middle-P2-d6",
+      "domain": 4,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r059",
+      "cell": "k3-middle-P2-d8",
+      "domain": 5,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r060",
+      "cell": "k3-last-P1-d6",
+      "domain": 0,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r061",
+      "cell": "k3-last-P1-d8",
+      "domain": 1,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r062",
+      "cell": "k3-last-P2-d6",
+      "domain": 2,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r063",
+      "cell": "k3-last-P2-d8",
+      "domain": 3,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r064",
+      "cell": "k4-first-P1-d6",
+      "domain": 4,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r065",
+      "cell": "k4-first-P1-d8",
+      "domain": 5,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r066",
+      "cell": "k4-first-P2-d6",
+      "domain": 0,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r067",
+      "cell": "k4-first-P2-d8",
+      "domain": 1,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r068",
+      "cell": "k4-middle-P1-d6",
+      "domain": 2,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r069",
+      "cell": "k4-middle-P1-d8",
+      "domain": 3,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r070",
+      "cell": "k4-middle-P2-d6",
+      "domain": 4,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r071",
+      "cell": "k4-middle-P2-d8",
+      "domain": 5,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r072",
+      "cell": "k4-last-P1-d6",
+      "domain": 0,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r073",
+      "cell": "k4-last-P1-d8",
+      "domain": 1,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r074",
+      "cell": "k4-last-P2-d6",
+      "domain": 2,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r075",
+      "cell": "k4-last-P2-d8",
+      "domain": 3,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r076",
+      "cell": "k6-first-P1-d6",
+      "domain": 4,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r077",
+      "cell": "k6-first-P1-d8",
+      "domain": 5,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r078",
+      "cell": "k6-first-P2-d6",
+      "domain": 0,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r079",
+      "cell": "k6-first-P2-d8",
+      "domain": 1,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r080",
+      "cell": "k6-middle-P1-d6",
+      "domain": 2,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r081",
+      "cell": "k6-middle-P1-d8",
+      "domain": 3,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r082",
+      "cell": "k6-middle-P2-d6",
+      "domain": 4,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r083",
+      "cell": "k6-middle-P2-d8",
+      "domain": 5,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r084",
+      "cell": "k6-last-P1-d6",
+      "domain": 0,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r085",
+      "cell": "k6-last-P1-d8",
+      "domain": 1,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r086",
+      "cell": "k6-last-P2-d6",
+      "domain": 2,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r087",
+      "cell": "k6-last-P2-d8",
+      "domain": 3,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r088",
+      "cell": "k2-first-P1-d6",
+      "domain": 4,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r089",
+      "cell": "k2-first-P1-d8",
+      "domain": 5,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r090",
+      "cell": "k2-first-P2-d6",
+      "domain": 0,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r091",
+      "cell": "k2-first-P2-d8",
+      "domain": 1,
+      "k": 2,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r092",
+      "cell": "k2-last-P1-d6",
+      "domain": 2,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r093",
+      "cell": "k2-last-P1-d8",
+      "domain": 3,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r094",
+      "cell": "k2-last-P2-d6",
+      "domain": 4,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r095",
+      "cell": "k2-last-P2-d8",
+      "domain": 5,
+      "k": 2,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r096",
+      "cell": "k3-first-P1-d6",
+      "domain": 0,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r097",
+      "cell": "k3-first-P1-d8",
+      "domain": 1,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r098",
+      "cell": "k3-first-P2-d6",
+      "domain": 2,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r099",
+      "cell": "k3-first-P2-d8",
+      "domain": 3,
+      "k": 3,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r100",
+      "cell": "k3-middle-P1-d6",
+      "domain": 4,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r101",
+      "cell": "k3-middle-P1-d8",
+      "domain": 5,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r102",
+      "cell": "k3-middle-P2-d6",
+      "domain": 0,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r103",
+      "cell": "k3-middle-P2-d8",
+      "domain": 1,
+      "k": 3,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r104",
+      "cell": "k3-last-P1-d6",
+      "domain": 2,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r105",
+      "cell": "k3-last-P1-d8",
+      "domain": 3,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r106",
+      "cell": "k3-last-P2-d6",
+      "domain": 4,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r107",
+      "cell": "k3-last-P2-d8",
+      "domain": 5,
+      "k": 3,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r108",
+      "cell": "k4-first-P1-d6",
+      "domain": 0,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r109",
+      "cell": "k4-first-P1-d8",
+      "domain": 1,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r110",
+      "cell": "k4-first-P2-d6",
+      "domain": 2,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r111",
+      "cell": "k4-first-P2-d8",
+      "domain": 3,
+      "k": 4,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r112",
+      "cell": "k4-middle-P1-d6",
+      "domain": 4,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r113",
+      "cell": "k4-middle-P1-d8",
+      "domain": 5,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r114",
+      "cell": "k4-middle-P2-d6",
+      "domain": 0,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r115",
+      "cell": "k4-middle-P2-d8",
+      "domain": 1,
+      "k": 4,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r116",
+      "cell": "k4-last-P1-d6",
+      "domain": 2,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r117",
+      "cell": "k4-last-P1-d8",
+      "domain": 3,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r118",
+      "cell": "k4-last-P2-d6",
+      "domain": 4,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r119",
+      "cell": "k4-last-P2-d8",
+      "domain": 5,
+      "k": 4,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r120",
+      "cell": "k6-first-P1-d6",
+      "domain": 0,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r121",
+      "cell": "k6-first-P1-d8",
+      "domain": 1,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r122",
+      "cell": "k6-first-P2-d6",
+      "domain": 2,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r123",
+      "cell": "k6-first-P2-d8",
+      "domain": 3,
+      "k": 6,
+      "position": "first",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r124",
+      "cell": "k6-middle-P1-d6",
+      "domain": 4,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r125",
+      "cell": "k6-middle-P1-d8",
+      "domain": 5,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r126",
+      "cell": "k6-middle-P2-d6",
+      "domain": 0,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r127",
+      "cell": "k6-middle-P2-d8",
+      "domain": 1,
+      "k": 6,
+      "position": "middle",
+      "phrasing": "P2",
+      "style": "d8"
+    },
+    {
+      "record_id": "r128",
+      "cell": "k6-last-P1-d6",
+      "domain": 2,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d6"
+    },
+    {
+      "record_id": "r129",
+      "cell": "k6-last-P1-d8",
+      "domain": 3,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P1",
+      "style": "d8"
+    },
+    {
+      "record_id": "r130",
+      "cell": "k6-last-P2-d6",
+      "domain": 4,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d6"
+    },
+    {
+      "record_id": "r131",
+      "cell": "k6-last-P2-d8",
+      "domain": 5,
+      "k": 6,
+      "position": "last",
+      "phrasing": "P2",
+      "style": "d8"
+    }
+  ]
+}

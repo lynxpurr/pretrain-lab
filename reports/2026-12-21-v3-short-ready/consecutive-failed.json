@@ -1,0 +1,52 @@
+{
+  "seed": 2471021,
+  "base": {
+    "total": 828853,
+    "chat": 566965,
+    "short": 92,
+    "ratio": 0.00016226751210392175
+  },
+  "new": {
+    "total": 838548,
+    "chat": 576660,
+    "short": 9787,
+    "ratio": 0.016971872507196614
+  },
+  "pool": 501,
+  "altered": 418,
+  "attempts": 614,
+  "removed": 0,
+  "extra_labels": {
+    "lookup": 2413,
+    "changed": 2427,
+    "unchanged": 2429,
+    "copy": 2426
+  },
+  "language": {
+    "zh": 209,
+    "en": 209
+  },
+  "stratum": {
+    "other-math-6": 144,
+    "zh-math-6": 78,
+    "other-math-5": 78,
+    "zh-math-4": 9,
+    "zh-general-5": 6,
+    "zh-general-6": 14,
+    "other-general-6": 9,
+    "zh-math-5": 41,
+    "other-math-4": 17,
+    "zh-math-7": 5,
+    "other-math-7": 6,
+    "zh-general-3": 2,
+    "other-math-2": 2,
+    "other-math-3": 2,
+    "zh-math-3": 1,
+    "other-general-3": 1,
+    "other-general-1": 1,
+    "other-general-5": 2
+  },
+  "offset": 50000,
+  "short_delta": 9695,
+  "chat_fraction_delta": 0.017099820976603494
+}

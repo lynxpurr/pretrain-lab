@@ -1,0 +1,10 @@
+test_all_seeds_required (__main__.ReportTests.test_all_seeds_required) ... ok
+test_integrity (__main__.ReportTests.test_integrity) ... ok
+test_interventions (__main__.ReportTests.test_interventions) ... ok
+test_literal_diagnostic_never_changes_marks (__main__.ReportTests.test_literal_diagnostic_never_changes_marks) ... ok
+test_pairing (__main__.ReportTests.test_pairing) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK

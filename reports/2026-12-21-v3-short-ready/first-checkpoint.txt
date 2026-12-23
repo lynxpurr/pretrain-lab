@@ -1,0 +1,3 @@
+OK step 250 tokens 16384000 weights 137847552 optimizer states 114
+Full permutation and next eight blocks match: [208875, 22502, 97325, 141083, 162313, 180091, 213782, 58059]
+step 250 sha256 720213cb3fd2eb2700ee79370178326521605c804a65ecb8f16076972bbd103f

@@ -1,0 +1,21 @@
+[init] 底座 out/zhenlm-140m-30b/last.pt（step=457764）→ SFT 重新开优化器
+[sampler] shuffle seed=43 blocks=244142 draws=0
+[cfg] {"vocab_size": 32000, "n_embd": 768, "n_layer": 16, "n_head": 12, "block_size": 1024, "rope_base": 10000.0, "multiple_of": 64} bs=8×accum8×T1024 = 65,536 tok/step · total_steps=3,815
+[data] data/sft-mix-v2e train=250,001,408 tok （监督占比 75.99%，预训练混入 25%）· val=2,001,920
+[opt] lr=1.0e-04 warmup=100 cosine→10% ignore_index=-100 · notes=-
+[anchor] micro-step 1 loss 2.7267 | 监督占比 75.20% | 随机基线 ln(V)=10.3735
+step      1 | loss 2.9374 | lr 1.00e-06 | 41,064 tok/s (纯训练 41,064) | 0h00m01s
+step     20 | loss 2.7016 | lr 2.00e-05 | 52,996 tok/s (纯训练 52,237) | 0h00m25s
+step     40 | loss 2.5405 | lr 4.00e-05 | 52,993 tok/s (纯训练 52,612) | 0h00m49s
+step     60 | loss 2.4957 | lr 6.00e-05 | 53,005 tok/s (纯训练 52,743) | 0h01m14s
+step     80 | loss 2.3847 | lr 8.00e-05 | 53,005 tok/s (纯训练 52,808) | 0h01m39s
+step    100 | loss 2.3508 | lr 1.00e-04 | 52,998 tok/s (纯训练 52,846) | 0h02m04s
+step    120 | loss 2.3203 | lr 1.00e-04 | 52,998 tok/s (纯训练 52,871) | 0h02m28s
+step    140 | loss 2.3354 | lr 1.00e-04 | 52,984 tok/s (纯训练 52,887) | 0h02m53s
+step    160 | loss 2.2547 | lr 9.99e-05 | 52,993 tok/s (纯训练 52,900) | 0h03m18s
+step    180 | loss 2.2556 | lr 9.99e-05 | 52,990 tok/s (纯训练 52,910) | 0h03m42s
+step    200 | loss 2.2534 | lr 9.98e-05 | 52,977 tok/s (纯训练 52,917) | 0h04m07s
+step    220 | loss 2.2349 | lr 9.98e-05 | 52,982 tok/s (纯训练 52,923) | 0h04m32s
+step    240 | loss 2.2056 | lr 9.97e-05 | 52,980 tok/s (纯训练 52,928) | 0h04m57s
+step    250 | [val] loss 1.8316 | peak 10.51 GB | 0h05m10s
+step    250 | [ckpt] last.pt

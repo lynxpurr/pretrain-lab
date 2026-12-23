@@ -1,0 +1,10 @@
+2026-12-23T07:33:11+08:00
+Traceback (most recent call last):
+  File "tools/sft_support.py", line 222, in <module>
+    run(args.folder,args.dest)
+  File "tools/sft_support.py", line 177, in run
+    verify(rows,folder)
+  File "tools/sft_support.py", line 164, in verify
+    c["long_labels"]+c["short_labels"]+local[src]["cut_labels"]==ref[src]["labels"],
+                                       ~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'cut_labels'

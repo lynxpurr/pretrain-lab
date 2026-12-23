@@ -1,0 +1,64 @@
+{
+  "blocks": {
+    "altered": 74871,
+    "assistant_cut_tail": 904,
+    "blocks": 244142,
+    "historical_overcount": 61940,
+    "inserted": 10804030,
+    "padding_after": 21922144,
+    "padding_before": 32726174,
+    "replay_blocks": 61036,
+    "replay_labels": 62439828,
+    "unfinished_blocks": 911,
+    "zero_chat_blocks": 2
+  },
+  "prefix_issues": [],
+  "sources": {
+    "added": {
+      "assistant_checks": 293,
+      "body": 1430342,
+      "body_checks": 293,
+      "end_labels": 299484,
+      "headers": 299484,
+      "labels": 1729826,
+      "max_answer_position": 1020,
+      "min_answer_position": 128,
+      "partial": 0,
+      "prompt_checks": 293,
+      "short": 1729826,
+      "short_turns": 299484,
+      "supervised": 299484
+    },
+    "base": {
+      "assistant_checks": 838,
+      "body": 126617144,
+      "body_checks": 838,
+      "empty": 20557,
+      "end_labels": 857558,
+      "headers": 879019,
+      "labels": 127474702,
+      "max_answer_position": 1021,
+      "min_answer_position": 10,
+      "partial": 904,
+      "prompt_checks": 838,
+      "short": 854276,
+      "short_turns": 74453,
+      "supervised": 858462
+    },
+    "val": {
+      "assistant_checks": 180,
+      "body": 1416111,
+      "body_checks": 180,
+      "end_labels": 6301,
+      "headers": 6309,
+      "labels": 1422412,
+      "max_answer_position": 998,
+      "min_answer_position": 11,
+      "partial": 8,
+      "prompt_checks": 180,
+      "short": 2470,
+      "short_turns": 183,
+      "supervised": 6309
+    }
+  }
+}

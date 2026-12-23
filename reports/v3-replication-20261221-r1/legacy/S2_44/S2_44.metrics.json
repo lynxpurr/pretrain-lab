@@ -1,0 +1,17 @@
+{
+  "arm": "S2_44",
+  "step": 3815,
+  "old_ppl": 15.299011825094935,
+  "new_ppl": 18.85360317574563,
+  "sft_ppl": 4.20207907619109,
+  "strict": 12,
+  "content": 33,
+  "format": 18,
+  "copy": 9,
+  "lookup": 0,
+  "update": 3,
+  "json": 0,
+  "add": 0,
+  "evidence": 0,
+  "truncated": 134
+}

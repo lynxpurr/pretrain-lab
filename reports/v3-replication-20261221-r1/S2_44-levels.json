@@ -1,0 +1,37 @@
+{
+  "model": "S2_44",
+  "checkpoint": "out/v3-replication/20261221-r1/S2_44/last.pt",
+  "sha256": "fd0d7eea76cde3ba287b1de4ff99794e5d02451d897fb4f009c754babd67238b",
+  "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6",
+  "step": 3815,
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "scorer": "f8a80cb1ad90dbed615634a7cf7fe78c0252b6b7fcdf47010ea9ca9785b16817",
+  "generator": "9e010798582e06a065cf78cc6452889bd2525c85a58dae424d6eedb61606bfa6",
+  "precision": "fp32",
+  "batch": "equal-length <=24",
+  "greedy": true,
+  "system": false,
+  "stop_ids": [
+    0,
+    2
+  ],
+  "short_limit": 64,
+  "long_limit": 128,
+  "cases": "7c068642a0a0d99a5860baa7f5aacdb9c8a4746df3d567996279ea7468f2d2c6",
+  "outputs": "96ca820416ad75b68555edfea4c343b430a3c4543e13c859e42cefd38fc721c2",
+  "metrics": {
+    "n": 128,
+    "pairs": 32,
+    "pair_success": 7,
+    "strict": 33,
+    "opening": 65,
+    "shape": 41,
+    "ended": 75,
+    "overwritten": 8,
+    "copy": 10,
+    "lookup": 0,
+    "changed": 15,
+    "unchanged": 8
+  }
+}

@@ -1,0 +1,16 @@
+stage,dimensions,shared_cells,base_rows,base_exact,base_templates,added_rows,added_exact,added_templates,max_pairs_rows
+shape,shape,2,2847,1015,110,299484,299484,260,2847
+shape_bpe,shape+tokens,4,2846,1014,109,127414,127414,260,393
+length,shape+chars+tokens,2,3,3,3,64559,64559,260,3
+language,shape+chars+tokens+lang,3,3,3,3,55966,55966,260,3
+history,shape+chars+tokens+lang+history,3,3,3,3,14079,14079,62,3
+position,shape+chars+tokens+lang+history+band,2,2,2,2,4713,4713,23,2
+task,shape+chars+tokens+lang+history+band+task,0,0,0,0,0,0,0,0
+main,shape+chars+tokens+lang+history+band+task+arity,0,0,0,0,0,0,0,0
+exact_position,shape+chars+tokens+lang+history+band+task+arity+pos,0,0,0,0,0,0,0,0
+task_first,shape+chars+tokens+task,0,0,0,0,0,0,0,0
+without_position,shape+chars+tokens+task+lang+arity+history,0,0,0,0,0,0,0,0
+ignore_chars,shape+tokens+lang+history+band+task+arity,0,0,0,0,0,0,0,0
+merge_first,shape+chars+tokens+lang+history+band+task+arity,0,0,0,0,0,0,0,0
+merge_first_mixed,shape+chars+tokens+lang+history+band+task+arity,0,0,0,0,0,0,0,0
+request_only,task+lang+history+band+arity,7,99,88,87,84221,84221,62,99

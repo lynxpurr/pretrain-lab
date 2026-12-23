@@ -1,0 +1,1290 @@
+uid,screen,question,reference,answer,stop
+00b90957f2a08146,cut,为天文讲座写一则给参加者的通知。活动在6月14日举行，限47人，6月11日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位听众，
+
+大家好！
+
+今天，我们聚集在这里，共同见证一个激动人心的时刻——我们即将迎来一个充满希望与挑战的天文讲座。我们相信，通过我们的共同努力，我们能够克服一切困难，探索宇宙的奥秘，揭开宇宙的神秘面纱。
+
+首先，让我们回顾一下今天的活动。我们邀请了来自世界各地的学者、科学家和爱好者，共同参与这次天文讲座。我们相信，通过这次活动，不仅能够增进我们对宇宙的理解，还能激发我们对科学的兴趣，激发我们对未知世界的好奇心。
+
+接下来，我们准备了",length
+00ee1e4ee5b93d86,inspect,Write a notice for a reading circle on May 11 with 42 places. Registration closes on May 8. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the reading circle! May 11 is a great day to celebrate the beauty of reading and the joy it brings. As we read, we can connect with the stories and characters that we read, and we can learn new things about ourselves and the world around us. We can also reflect on the challenges we face and the lessons we learn from reading. May 11 is a time to celebrate and to reflect on our own journey and the growth we have. We can also celebrate the beauty of reading and the joy it brings. So let us celebrate May 11 with all the wonders and lessons we can learn from reading.",im_end
+0138e318ddf5033f,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Remy baked 22 loaves of bread yesterday.",Remy昨天烤了22个面包。,Remy baked 22 loaves of bread yesterday.,im_end
+041e8a4008706e4e,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Ira did not replace those 75 windows.",Ira没有换掉那75扇窗户。,Ira did not replace those 75 windows.,im_end
+04980c378ccba5de,cut,为诗歌朗诵写一则给参加者的通知。活动在6月20日举行，限59人，6月17日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位，
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场盛大的诗歌朗诵比赛，旨在通过朗诵，让诗歌的力量，跨越时空，触动人心。让我们一起，以最热烈的掌声，迎接这场艺术的盛宴。
+
+首先，让我们回顾一下比赛规则。比赛规则如下：
+
+1. **报名时间**：6月20日，6:00-6:30。
+2. **报名方式**：请携带身份证、准考证、朗诵材料（如诗歌、朗诵伴奏、朗诵伴",length
+052c862cb9ff7573,no_target_language,"将下句译成英文，只给译文，保留人名和数字原样。
+Mira在河边捡到了47块石头。",Mira picked up 47 stones by the river.,Mira捡到了47块石头。,im_end
+069ed0c1a09ce22d,inspect,Write a notice for a tea ceremony on May 21 with 62 places. Registration closes on May 18. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the Tea Ceremony on May 21, with 62 places. Registration is closed on May 18.
+
+Tip: Make sure to include all three facts and one tip for participants in three to five sentences.",im_end
+0736b2c170040a21,cut,为摄影展写一则给参加者的通知。活动在6月12日举行，限43人，6月9日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+活动时间：6月12日  
+地点：城市公园  
+活动内容：摄影展  
+
+**准备建议**  
+1. **时间安排**：6月12日  
+2. **地点选择**：城市公园  
+3. **活动安排**：  
+   - 地点：城市公园  
+   - 时间：6月12日  
+
+**注意事项**  
+- 活动期间需注意安全，避免携带易燃物品，确保安全。  
+- 活动期间需遵守当地法律法规，尊重他人。  
+- 活动期间",length
+0788b9848b5a8a0f,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Ira没有把那37个箱子搬到楼上。",Ira did not move those 37 boxes upstairs.,Ira没有把那37个箱子搬到楼上。,im_end
+0881dacf6023629e,cut,为书画展写一则给参加者的通知。活动在6月22日举行，限63人，6月19日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位观众，大家好！
+
+为了确保您能顺利参加本次书画展，我们诚挚地邀请您参加本次展览。为了确保您能顺利参加，我们特别提醒您：
+
+1. **报名时间**：6月22日（星期六）至6月19日（星期日）
+2. **报名方式**：请通过以下方式提交报名：
+     - 电话：010-12345678
+     - 邮箱：jinwang@qq.com
+     - 邮件主题：【活动通知】
+     - ",length
+0a5a42fe2849af1a,cut,为跳绳比赛写一则给参加者的通知。活动在6月18日举行，限55人，6月15日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+**活动**  
+**报名**  
+**活动**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  
+**报名**  ",length
+0ab28fc792aa3021,cut,为插花课写一则给参加者的通知。活动在6月16日举行，限51人，6月13日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+活动时间：6月16日  
+活动地点：城市公园  
+活动内容：  
+1. **活动时间**：6月16日  
+2. **活动地点**：城市公园  
+3. **活动时间**：6月13日  
+
+**准备建议**  
+1. **提前准备**：提前了解活动规则，提前规划路线，确保安全。  
+2. **提前报名**：提前报名，避免错过机会。  
+3. **提前报名**：提前报名，避免错过机会。  
+4",length
+0d08f2b76ee149f8,cut,Write a notice for a flower arranging class on May 16 with 52 places. Registration closes on May 13. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a flower arranging class on May 16 with 52 places:
+
+**Note:**
+- **Floral Information:** The class will be held on May 13, with a total of 52 places.
+- **Tip:**
+- The class will be held on May 13, with a total of 52 places.
+
+**Output:**
+- **Floral Information:** The class will be held on May 13, with a total of 52 places.
+- **Tip:**
+- The class will be held on May 13, with",length
+0e1736700bf09596,cut,为诗歌朗诵写一则给参加者的通知。活动在6月20日举行，限59人，6月17日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位，
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场盛大的诗会，一场关于艺术与情感的诗会。我们邀请了来自不同领域的艺术家，共同分享创作灵感，探讨艺术的真谛。
+
+首先，让我们从“艺术的边界”开始。艺术，不仅仅是视觉的盛宴，更是心灵的触碰。让我们从“艺术的边界”出发，探索艺术的边界，理解艺术背后的情感与意义。
+
+接下来，让我们从“艺术的多样性”开始。艺术，不仅仅是形式上的创新，更是情感的共鸣与表达。让我们从“艺术的多样性”",length
+0efa0485d241a09d,cut,为书画展写一则给参加者的通知。活动在6月22日举行，限63人，6月19日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+活动将于6月22日在6月19日截止报名，请提前准备以下信息：  
+1. **活动时间**：6月22日  
+2. **报名方式**：通过电子邮件或现场报名平台  
+3. **报名截止日期**：6月19日  
+
+**准备建议**  
+1. **提前报名**：通过电子邮件或现场报名平台报名，提前确认报名流程。  
+2. **报名确认**：在报名时确认报名信息，确认报名流程。  ",length
+10c03b38de1a96a0,cut,"将下句译成英文，只给译文，保留人名和数字原样。
+Ira没有把那37个箱子搬到楼上。",Ira did not move those 37 boxes upstairs.,"Ira没有把那37个箱子搬到楼上。
+
+翻译：Ira没有把那37个箱子搬到楼上。
+
+翻译：Ira没有把那37个箱子搬到楼上。
+
+翻译：Ira没有把那37个箱子搬到楼上。",length
+1238af5dcd4c4f38,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Finn将在周五送出31张卡片。",Finn will send out 31 cards on Friday.,"Finn will be on Friday, and will be on Monday.",im_end
+124ca9123ea38644,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Mira在河边捡到了47块石头。",Mira picked up 47 stones by the river.,Mira found 47 stones in the river.,im_end
+159e88fec8f487a0,cut,Write a notice for a social gathering on May 25 with 70 places. Registration closes on May 22. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a social gathering on May 25 with 70 places:
+
+**Note:**
+- **Registration Closing on May 22:**
+- **Registration Closes on May 22:**
+- **Registration Closes on May 22:**
+- **Registration Closes on May 22:**
+- **Registration Closes on May 22:**
+- **Registration Closes on May 22:**
+- **Registration Closes on May 22:**
+- **Registration Closes on May 22:",length
+185ff03474c8ebbe,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Yuki借了16本关于月亮的书。",Yuki borrowed 16 books about the moon.,Yuki借了16本关于月亮的书。,im_end
+195dd5bd6bc31e34,cut,为茶艺体验写一则给参加者的通知。活动在6月21日举行，限61人，6月18日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的茶艺爱好者们，
+
+希望这封通知能为您的茶艺体验增添一份温馨与期待。我们即将举办一场名为“茶艺之旅”的活动，旨在通过一系列精心设计的茶艺体验，让每一位参与者都能在轻松愉快的氛围中，体验到茶艺的魅力。
+
+### 活动详情：
+
+- **时间**：6月21日（星期六）
+- **地点**：城市中心广场
+- **活动内容**：
+- **茶艺体验**：邀请专业茶艺师现场指导，包括品茶、品茶技巧、茶具使用等",length
+198273b2e2a4ff78,cut,Write a notice for a poetry reading on May 20 with 60 places. Registration closes on May 17. Include all three facts and one tip for participants in three to five sentences.,,"May 20: The Great Gatsby
+
+The Great Gatsby, a classic American novel, is a poignant and poignant story that explores the themes of love, loss, and the human condition. Set in the fictional town of Gatsby, the novel follows the life of a young man named Gatsby as he navigates the complexities of his life, including his love for his mother, his father, and his own family. The novel is renowned for its vivid descriptions of the city, its diverse landscapes, and its deep emotional depth.
+
+Registration closes on May 17, which",length
+1a304b7185377fb1,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Finn received 73 parcels yesterday.",Finn昨天收到了73个包裹。,Finn received 73 parcels yesterday.,im_end
+1a93da2fde24cb3f,cut,为插花课写一则给参加者的通知。活动在6月16日举行，限51人，6月13日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的参加者，
+
+希望这封通知能为您的参加者提供一个清晰的开始。为了确保活动顺利进行，我们特别提醒您：
+
+1. **活动时间**：6月16日（星期六）
+2. **报名方式**：请通过以下方式提交报名：
+     - 登录活动平台（如微信、QQ、微博等）
+     - 填写报名表（包括姓名、联系方式、报名时间等）
+     - 上传照片或视频
+     - 上传电子版报名表
+     - 上传电子版",length
+1b07b9d81ee11f05,inspect,为跳绳比赛写一则给参加者的通知。活动在6月18日举行，限55人，6月15日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"亲爱的参赛者，
+
+希望你以积极的态度，积极参与跳绳比赛，为自己创造更多机会。为了确保比赛的顺利进行，我们特别准备了以下三项信息：
+
+1. **比赛时间**：6月18日，6:00-6:30，共计6:30-6:45。
+2. **比赛地点**：6月15日，6:15-6:45。
+3. **比赛规则**：请参赛者在规定时间内，按照比赛规则进行跳绳比赛。
+
+我们期待你的积极参与，让我们一起为跳绳比赛加油！",im_end
+1d116fc241bbee7d,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Luna没有听完这67首歌。",Luna did not finish listening to these 67 songs.,Luna没有听完这67首歌。,im_end
+1d590a6b5c1feef1,cut,Write a notice for a puzzle contest on May 7 with 34 places. Registration closes on May 4. Include all three facts and one tip for participants in three to five sentences.,,"May 7, 2023, is a puzzle contest for the winner of the ""Puzzle of the Week""! The winner will receive a prize of $100.
+
+The winner will receive a prize of $100 for each of the 34 places he or she has won. The winner will receive a prize of $100 for each of the 34 places he or she has won.
+
+The winner will receive a prize of $100 for each of the 34 places he or she has won. The winner will receive a prize of $100 for each of the 34 places he or she has won.",length
+1f0c5afc164059af,cut,Write a notice for a jump rope contest on May 18 with 56 places. Registration closes on May 15. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the jump rope contest! We are thrilled to announce that the winners will be announced on May 15, 2022. This event is a great opportunity to showcase your skills and creativity in the jump rope. We will host a variety of activities, including a jump rope competition, a jump rope competition, and a jump rope competition, all with a goal of winning the contest. Please note that the winners will be announced on May 15, 2022, and will be eligible for a prize of $500. Please note that the winners will be announced on May 15, 2022, and will be",length
+1f182bbc55bc5f5f,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Joel打算种80棵梨树。",Joel plans to plant 80 pear trees.,Joel is planning to plant 80 trees in his garden.,im_end
+2044afb9c382c31e,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Zara saw 40 butterflies in the garden.",Zara在花园里看到了40只蝴蝶。,Zara saw 40 butterflies in the garden.,im_end
+2064d9e78e67168a,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Yuri将在周五送出30张卡片。",Yuri will send out 30 cards on Friday.,Yuri will send 30 张卡片 to her family.,im_end
+20ab40c1d2234a8d,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Asha did not replace those 76 windows.",Asha没有换掉那76扇窗户。,Asha did not replace those 76 windows.,im_end
+21683e0d16688cc9,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Tia has not checked those 27 chairs yet.",Tia还没有检查那27把椅子。,Tia has not checked those 27 chairs yet.,im_end
+2608961cd73b5129,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Asha没有把那34个箱子搬到楼上。",Asha did not move those 34 boxes upstairs.,Asha没有把那34个箱子搬到楼上。,im_end
+26122b5571732bab,cut,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Ken has not checked those 26 chairs yet.",Ken还没有检查那26把椅子。,"""Ken has not checked those 26 chairs yet."" 
+
+This sentence translates to: ""Ken has not checked those 26 chairs yet."" 
+
+In Chinese, the translation would be: ""Ken has not checked those 26 chairs yet."" 
+
+However, it's important",length
+26efe8b6289c68ce,cut,为阅读分享写一则给参加者的通知。活动在6月11日举行，限41人，6月8日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位参加者，
+
+希望这封通知能为您的阅读分享活动增添一份温馨与期待。为了确保活动的顺利进行，我们特此通知，并附上三到五句准备建议。
+
+### 活动通知
+
+#### 活动时间：6月11日
+- **报名截止日期**：6月8日
+- **报名方式**：通过电子邮件或电话发送至[邮箱地址]
+- **报名方式**：请携带身份证件至[报名地点]，并填写报名表
+- **报名方式**：请携带",length
+276e8146a69b1c88,cut,为陶笛演奏写一则给参加者的通知。活动在6月17日举行，限53人，6月14日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"通知：
+
+尊敬的陶笛演奏者，
+
+我们诚挚地邀请您参加本次陶笛演奏活动。我们相信，陶笛演奏不仅是一种艺术的展现，更是一种情感的交流与表达。我们期待您的参与，共同探索陶笛音乐的无限可能。
+
+活动时间：6月17日
+活动地点：陶笛演奏厅
+
+活动内容：
+
+1. **陶笛演奏体验**：我们将为您带来一场陶笛演奏的专属体验，让您在欣赏陶笛音乐的同时，也能感受到音乐的魅力。我们将在陶笛演奏厅内，为您演奏一首由",length
+28335c5dcc08407f,cut,Write a notice for a poetry reading on May 20 with 60 places. Registration closes on May 17. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the heart of May! May is a time to celebrate the beauty of nature, the power of the sun, and the beauty of the world around us. May is a time to reflect on the beauty of the world, to appreciate the beauty of the people, and to take a moment to reflect on the challenges we face in the present and the future. May is a time to celebrate the joy of life, to cherish the memories we have, and to take action to make a difference in the world. May is a time to reflect on the lessons we learn from the past, and to take action to make a positive",length
+2a7a58d11dda78f8,cut,Write a notice for a knitting class on May 19 with 58 places. Registration closes on May 16. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the knitting class! We are excited to welcome you to the knitting class. Our class is a fun and interactive experience that allows you to learn about knitting, its history, and the tools you need to master it.
+
+We have a list of three facts and one tip for participants to help you prepare for the class.
+
+1. The history of knitting is a fascinating and ancient art. It has been used for centuries to create clothing, accessories, and other items.
+
+2. Knitting is a skill that requires patience, skill, and a willingness to learn. It",length
+2abb0a0c3a99832d,cut,为茶话会写一则给参加者的通知。活动在6月25日举行，限69人，6月22日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+活动将于6月25日（星期六）在6月22日（星期日）举行，限69人，6月22日截止报名。  
+
+**准备建议**  
+1. **提前准备**：提前了解活动规则，提前规划时间，确保活动顺利进行。  
+2. **报名方式**：通过线上平台或线下活动，提前报名，避免错过。  
+3. **报名流程**：通过线上平台或线下活动，提前报名，避免错过。  
+
+**注意事项**  
+- 活动时间",length
+2bccadbc0a0567c9,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Ken在河边捡到了49块石头。",Ken picked up 49 stones by the river.,Ken found a crystal in the river.,im_end
+2c9d90c28407016f,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Juan没有带走那85把钥匙。",Juan did not take those 85 keys away.,Juan had no left to bring the钥匙.,im_end
+2e6ccdd6619475b0,missing_literal,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Mira prepared 89 lunches in the kitchen.",Mira在厨房准备了89份午餐。,89 lunches in the kitchen,im_end
+2fb4558342ccf2b3,inspect,Write a notice for a puppet workshop on May 13 with 46 places. Registration closes on May 10. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the world of puppet shows! May 13 is a great day to get your hands on a new puppet show and explore the wonderful world of puppetry. From the vibrant colors of the puppet show to the imaginative stories that unfold, there's something for everyone. Whether you're a fan of the classic animated series or a newcomer to the world of puppetry, this workshop will provide you with the opportunity to learn, practice, and enjoy the magic of puppetry. So grab your puppet, and let's dive in!",im_end
+3254ff73f1827218,cut,为阅读分享写一则给参加者的通知。活动在6月11日举行，限41人，6月8日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位参加者，
+
+希望这封通知能为您的阅读分享活动增添一份温馨与期待。为了确保活动的顺利进行，我们特此通知，并附上三到五句准备建议。
+
+### 活动通知
+
+#### 活动时间：6月11日
+- **报名截止日期**：6月8日
+- **报名方式**：通过电子邮件或社交媒体平台提交报名表，并附上个人简历、作品集、作品集摘要等相关材料。
+- **报名方式**：请通过电子邮件或社交媒体平台提交报名",length
+326fc7a0068d9d26,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Ira借了14本关于月亮的书。",Ira borrowed 14 books about the moon.,Ira借了14本关于月亮的书。,im_end
+3283d260a361de38,cut,为布偶工坊写一则给参加者的通知。活动在6月13日举行，限45人，6月10日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+**活动**  
+**活动时间**  
+**活动地点**  
+**活动内容**  
+**活动目的**  
+**活动内容**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**",length
+33a856b2919b6e8b,cut,为布偶工坊写一则给参加者的通知。活动在6月13日举行，限45人，6月10日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+布偶工坊活动即将开始，请大家积极报名，参与我们即将举办的布偶工坊活动！活动时间为6月13日，地点为布偶工坊工坊，活动详情请关注活动官网或官方社交媒体平台。活动详情详见活动公告，欢迎大家积极参与！  
+
+**准备建议**  
+1. **报名时间**：6月13日（具体时间未公布，但已安排为6月10日截止报名）  
+2. **报名方式**：通过官方渠道（如官方网站、",length
+33eddd6aeecdb34e,missing_literal,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Remy baked 22 loaves of bread yesterday.",Remy昨天烤了22个面包。,22 loaves of bread yesterday,im_end
+36a99c51d048fd73,missing_literal,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Joel saw 38 butterflies in the garden.",Joel在花园里看到了38只蝴蝶。,38,im_end
+371437b03211ae4e,cut,为茶艺体验写一则给参加者的通知。活动在6月21日举行，限61人，6月18日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的茶艺爱好者们，
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场充满艺术与智慧的茶艺盛宴。我们诚挚地邀请您，一同体验一场别开生面的茶艺体验，感受茶文化的独特魅力。
+
+### 活动详情：
+
+- **时间**：6月21日（星期六）
+- **地点**：本次活动地点位于本市市中心的“茶香街”旁，距离本市中心商务区约1公里。
+- **活动内容**：
+- **茶艺体验**：全程",length
+37a8a683a9e46051,inspect,Write a notice for a knitting class on May 19 with 58 places. Registration closes on May 16. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the knitting class! We are excited to welcome you to the upcoming May 19 knitting class. This is a great opportunity to learn and grow as a knitter. We will be teaching you how to knit, how to knit with a variety of materials, and how to knit with a variety of tools. We will also be providing tips and tricks for you to help you get started. So, let's get started!",im_end
+3a9f5b0cfadd83db,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Yuki没有把那35个箱子搬到楼上。",Yuki did not move those 35 boxes upstairs.,Yuki没有把那35个箱子搬到楼上。,im_end
+3c7382d5a2c95a51,cut,Write a notice for a knitting class on May 19 with 58 places. Registration closes on May 16. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a knitting class on May 19 with 58 places:
+
+**Note:**
+- The class will be held at the local library, and the registration closes on May 16.
+- The class will be held at the local library, and the registration opens on May 16.
+- The class will be held at the local library, and the registration opens on May 16.
+- The class will be held at the local library, and the registration opens on May 16.
+- The class will be held at the local library, and the registration opens on May 16.
+",length
+3caf44829c33d22b,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Remy没有带走那83把钥匙。",Remy did not take those 83 keys away.,Remy没有带走那83把钥匙。,im_end
+3cbc81e117750634,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Joel did not make those 61 calls last night.",Joel昨晚没有打那61个电话。,Joel did not make those 61 calls last night.,im_end
+40580abb3c75dd2e,cut,Write a notice for a flower arranging class on May 16 with 52 places. Registration closes on May 13. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the flowers arranging class on May 16 with 52 places! This is a beautiful and unique opportunity to learn about the beauty of flowers and the importance of arranging them in a way that can make a positive impact on the environment. We will explore the history of flowers, the different types of flowers, and the various ways to arrange them in a way that can be enjoyed by all. We will also discuss the benefits of arranging flowers in a way that can help to improve the health of the environment and promote a more sustainable lifestyle. So, let's get started and see how we can make a difference in the world!",length
+41c137addaded33c,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Gabe将在周五送出33张卡片。",Gabe will send out 33 cards on Friday.,Gabe will send a group of 34 cards to the local store.,im_end
+4405529bdad12428,cut,"将下句译成英文，只给译文，保留人名和数字原样。
+Marco没有带走那84把钥匙。",Marco did not take those 84 keys away.,"Marco没有带走那84把钥匙。
+
+翻译：Marco没有带走那84把钥匙。
+
+翻译：Marco没有带走那84把钥匙。
+
+翻译：Marco没有带走那84把钥匙。
+
+翻译：Marco没有",length
+44ec0c267a39e7ba,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Gabe没有吃那52个橙子。",Gabe did not eat those 52 oranges.,Gabe没有吃那52个橙子。,im_end
+451cac51718d124f,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Ira hung 56 pictures in the living room.",Ira在客厅里挂了56幅画。,Ira hung 56 pictures in the living room.,im_end
+47da76ad86211936,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Hugo将在周五送出32张卡片。",Hugo will send out 32 cards on Friday.,"Hugo will be on Friday, and the number of cards will be 32.",im_end
+48e8c7b28f381457,inspect,Write a notice for a botany talk on May 8 with 36 places. Registration closes on May 5. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the botany talk on May 8 with 36 places! We are thrilled to have you join us on this journey to discover the wonders of nature. From the vibrant flowers to the intricate trees, from the lush greenery to the majestic mountains, we will be sharing the beauty of the natural world with you. From the sun to the moon, from the rain to the sunset, we will be sharing stories and insights that will inspire you to live a more sustainable and eco-friendly life. So, let's get started and explore the beauty of nature together!",im_end
+4abbb760f29cb52f,no_target_language,"将下句译成英文，只给译文，保留人名和数字原样。
+Asha没有把那34个箱子搬到楼上。",Asha did not move those 34 boxes upstairs.,Asha 没有把那34个箱子搬到楼上。,im_end
+4b370a4c4d2c0925,inspect,Write a notice for a tea ceremony on May 21 with 62 places. Registration closes on May 18. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a tea ceremony on May 21 with 62 places:
+
+**Note:**
+- **Number of places**: 62
+- **Tip**: **Tip for participants in three to five sentences**.
+
+This notice is designed to be concise and easy to understand, making it suitable for various events or activities.",im_end
+4bb0f5113a5f0ce8,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Ken prepared 87 lunches in the kitchen.",Ken在厨房准备了87份午餐。,Ken prepared 87 lunches in the kitchen.,im_end
+4c301da7323c20f5,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Luna prepared 86 lunches in the kitchen.",Luna在厨房准备了86份午餐。,Luna prepared 86 lunches in the kitchen.,im_end
+4c7e831bcb678f5e,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Tia没有听完这69首歌。",Tia did not finish listening to these 69 songs.,Tia没有听完这69首歌。,im_end
+4de1601349661512,inspect,Write a notice for a reading circle on May 11 with 42 places. Registration closes on May 8. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a reading circle on May 11 with 42 places:
+
+**Note:**
+- **Include all three facts and one tip for participants in three to five sentences**.
+- **Registration closes on May 8.**
+- **Include all three facts and one tip for participants in three to five sentences**.
+
+This notice is a concise and informative way to introduce the reading circle and invite participants to participate.",im_end
+4e06e798374757ba,cut,为戏剧排练写一则给参加者的通知。活动在6月24日举行，限67人，6月21日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的观众朋友们，
+
+大家好！
+
+今天，我们聚集在这里，是为了庆祝即将到来的戏剧排练活动。我们相信，通过这次活动，不仅能够提升我们的表演技巧，更能够让我们在舞台上更加精彩。为了确保活动顺利进行，我们特此通知大家，并附上三点准备建议：
+
+1. **提前准备**：在排练前，确保所有参与者都了解排练流程、时间安排以及可能的后续安排。提前了解排练的规则、时间表以及可能的后续活动安排，确保大家都能在规定时间内完成排练。
+
+2",length
+50d0ff33cffa47da,cut,为植物讲座写一则给参加者的通知。活动在6月8日举行，限35人，6月5日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的参与者，
+
+我们诚挚地邀请您参加我们为期三天的“植物讲座”活动。本次讲座旨在通过植物学知识的分享，激发您对植物生态学的兴趣，提升植物学素养，促进人与自然的和谐共生。
+
+### 活动详情：
+
+- **时间**：6月8日（周六）
+- **地点**：城市公园
+- **活动内容**：
+- **植物学知识**：介绍植物学的基本概念、分类、生态功能、植物与环境的相互作用等。
+- **植物学实践**",length
+59c1c77ce78e4c0e,cut,为编织课写一则给参加者的通知。活动在6月19日举行，限57人，6月16日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的参加者：
+
+尊敬的老师、同学们：
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场精彩绝伦的课堂，一场关于爱与合作的盛宴。我们即将迎来一个充满挑战与机遇的课堂，让我们一起开启这场精彩的课堂，共同探索爱与合作的无限可能。
+
+首先，让我们回顾一下今天的活动安排。我们邀请了来自不同年级的学生，他们来自不同的学校，但都对爱与合作有着共同的理解和追求。我们邀请了来自不同班级的同学，他们来自不同的学校，但都对爱与合作有着共同的理解和",length
+5a712ee2fa628000,cut,为天文讲座写一则给参加者的通知。活动在6月14日举行，限47人，6月11日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位听众，
+
+大家好！
+
+今天，我们聚集在这里，共同见证一个激动人心的时刻——我们即将迎来一个充满希望与挑战的天文讲座。我们相信，通过我们的共同努力，我们能够克服任何挑战，探索宇宙的奥秘。
+
+首先，让我们回顾一下今天的活动。我们邀请了来自不同领域的专家，包括天文学、物理学、数学等多个领域的精英，共同参与这次讲座。我们相信，通过这次讲座，不仅能够增进我们对宇宙的理解，还能激发我们对科学的兴趣，激发我们对未知世界的好奇心。
+
+接下来，我们准备了三项",length
+5bb140535075847b,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Yuri没有吃那53个橙子。",Yuri did not eat those 53 oranges.,Yuri没有吃那53个橙子。,im_end
+5bbfb7234fb18482,inspect,Write a notice for a ocarina recital on May 17 with 54 places. Registration closes on May 14. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the Ocarina Recital on May 17 with 54 places! This is a fantastic opportunity to celebrate the beauty and diversity of the ocarina, a type of bird that is native to the Amazon rainforest. The recital is a great way to learn about the different species of ocarinas, their habitats, and the unique characteristics of each one. It's a perfect opportunity to connect with nature and appreciate the beauty of the Amazon rainforest. Enjoy your recital!",im_end
+5c9d46c30390759a,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Hana打算种79棵梨树。",Hana plans to plant 79 pear trees.,Hana is planning to plant a specific number of trees in the park.,im_end
+5e1687b31db5e10b,inspect,Write a notice for a calligraphy exhibition on May 22 with 64 places. Registration closes on May 19. Include all three facts and one tip for participants in three to five sentences.,,"Calligraphy is a beautiful art form that can be found in every corner of the world. It's a way to express your creativity and tell a story through words. The exhibition on May 22, with 64 places, is a perfect opportunity to showcase the beauty of calligraphy and the skills that can be learned in this art form. Whether you're looking for a new style or a challenge, the show will be a great way to get started and see what you can achieve. So, grab your notebooks and get ready to embark on this journey of self-discovery and artistic expression!",im_end
+5ee3a8464d5caf69,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Lila今天没有卖出那20张票。",Lila did not sell those 20 tickets today.,Lila今天没有卖出那20张票。,im_end
+5f7ee0f29e3b9c16,no_target_language,"将下句译成英文，只给译文，保留人名和数字原样。
+Luna在河边捡到了48块石头。",Luna picked up 48 stones by the river.,Luna捡到了48块石头。,im_end
+607a1c82dbc76aa2,inspect,Write a notice for a photography exhibition on May 12 with 44 places. Registration closes on May 9. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the photography exhibition on May 12, with 44 places! We are thrilled to announce that the exhibition will be open on May 9, with all four facts and one tip for participants in three to five sentences.
+
+The exhibition will be a great opportunity to explore the beauty and creativity of photography, and to connect with the world of photography through the lens. Whether you're looking for a new perspective on the world around you, or just want to have a chance to see some of the most stunning images in the world, this exhibition is a great way to get started. So, let's get started!",im_end
+6085aa81b4eeaf40,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Yuri did not print those 91 reports on Monday.",Yuri周一没有打印那91份报告。,Yuri did not print those 91 reports on Monday.,im_end
+6210a4334f328fea,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Hugo将在周五送出32张卡片。",Hugo will send out 32 cards on Friday.,Hugo will be giving out 32 cards in the evening.,im_end
+624f5e3d429da561,cut,Write a notice for a puzzle contest on May 7 with 34 places. Registration closes on May 4. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the May 7 puzzle contest! We are thrilled to announce that we have a unique challenge that combines the thrill of solving puzzles with the excitement of winning. Our team has been working diligently to create a puzzle that will challenge your mind and keep you engaged. We have been preparing for the contest, and we are excited to announce that we have won the contest!
+
+We are thrilled to announce that we have won the contest, and we are eager to share our experience with you. We hope to see you again soon, and we look forward to seeing you in the final round.
+
+Please",length
+62738de382f8fb06,cut,为动漫展写一则给参加者的通知。活动在6月15日举行，限49人，6月12日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"【通知】
+
+尊敬的各位观众，
+
+我们诚挚地邀请您参加本次动漫展，共同见证这一盛事。为了确保您能顺利参加，我们特别为您准备了以下三项信息：
+
+1. **活动详情**：
+- **时间**：6月15日（星期六）
+- **地点**：限49人
+- **活动内容**：
+- **主题**：动漫与游戏，包括角色扮演、角色扮演游戏、角色扮演游戏等
+- **亮点**：
+- **主题**：动漫与游戏，包括角色扮演、角色",length
+62dcc0bdda67d466,inspect,Write a notice for a chess meetup on May 10 with 40 places. Registration closes on May 7. Include all three facts and one tip for participants in three to five sentences.,,"Congratulations on your chess meetup!
+
+We are excited to host a chess meetup on May 10, with 40 places. This event is a great opportunity to learn new strategies, practice, and have fun. We will be hosting a variety of games, including the classic ""Chess Match"" and the ""Chess Break"" games, which are both fun and challenging.
+
+We will also be hosting a live chat on the platform, where you can ask questions, share ideas, and engage in discussions. We hope to see you there!",im_end
+6403526f927ff5b8,cut,为茶话会写一则给参加者的通知。活动在6月25日举行，限69人，6月22日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位茶友，大家好！
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场别开生面的茶话会，一场关于茶的盛宴，一场关于生活的美好。我们在这里，不仅是为了分享茶的奥秘，更是为了探讨茶与生活、茶与社会、茶与文化之间的奇妙联系。
+
+首先，让我们回顾一下今天的活动。我们邀请了来自不同领域的专家，他们将分享他们对茶的见解，从历史、文化、艺术到现代，从茶艺到茶道，从茶道到茶文化，从茶艺到茶道，",length
+650659f5e4846be9,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Marco没有带走那84把钥匙。",Marco did not take those 84 keys away.,Marco没有带走那84把钥匙。,im_end
+650e4ee106d3e363,cut,为版画课写一则给参加者的通知。活动在6月9日举行，限37人，6月6日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+活动时间：6月9日  
+活动地点：城市中心图书馆  
+活动内容：  
+1. **活动时间**：6月9日  
+2. **活动地点**：城市中心图书馆  
+3. **活动时间**：6月6日  
+
+**准备建议**  
+1. **提前准备**：提前了解活动规则，提前规划时间，确保活动顺利进行。  
+2. **提前报名**：提前了解报名流程，确保报名时有足够的时间准备。  
+3. **提前报名**：",length
+6548d5f7ab596a73,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Yuri将在周五送出30张卡片。",Yuri will send out 30 cards on Friday.,Yuri will send 30 张卡片 to his friend.,im_end
+68971ce0137cc427,cut,为诗歌朗诵写一则给参加者的通知。活动在6月20日举行，限59人，6月17日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位，
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场盛大的诗歌朗诵比赛，旨在通过诗歌的生动表达，传递正能量，激发大家的创作热情。我们相信，每一位参与者都值得被邀请，因为，正是这份独特的艺术魅力，让我们在诗歌的海洋中，找到了属于自己的那片天空。
+
+首先，让我们回顾一下活动的基本规则。参赛者需在6月20日前提交作品，并提交作品的截止日期为6月17日。提交作品时，需确保作品符合比赛要求，包括但不限于语言风格、情感表达、",length
+693b372cb9e4e138,cut,为合唱排练写一则给参加者的通知。活动在6月6日举行，限31人，6月3日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"### 通知：合唱排练活动即将开始！
+
+#### 活动详情：
+
+- **时间**：6月6日
+- **地点**：合唱排练现场
+- **活动内容**：
+     - 合唱排练：由专业合唱老师指导，通过现场合唱、合唱伴奏、合唱伴奏伴奏等环节，展现音乐的多样性和艺术性。
+     - 合唱伴奏：由专业合唱老师指导，通过现场合唱、合唱伴奏、合唱伴奏伴",length
+69815252584b136a,cut,为书画展写一则给参加者的通知。活动在6月22日举行，限63人，6月19日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位观众，
+
+希望这封通知能为您的展览增添一份温馨与期待。我们即将举办一场名为“书画展”的盛会，旨在通过艺术的视角，探索书画艺术的魅力，激发人们对艺术的兴趣与思考。为了确保活动的顺利进行，我们特此通知您，现将活动详情及准备建议如下：
+
+### 活动详情
+
+- **时间**：6月22日（星期六）
+- **地点**：城市中心图书馆
+- **日期**：6月19日（星期日）
+- **参与方式**：请",length
+6a3a3d9cab40c03d,inspect,Write a notice for a puppet workshop on May 13 with 46 places. Registration closes on May 10. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the puppet workshop on May 13, with 46 places! We are excited to host a puppet workshop on May 13, with 46 places. This event is a great opportunity for participants to learn about puppet making, make-your-own puppets, and explore the world of puppetry. We hope to see you there! Please note that registration is closed on May 10, so please make sure to check your email address before registering.",im_end
+6aa6e5858789cf51,inspect,Write a notice for a reading circle on May 11 with 42 places. Registration closes on May 8. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the reading circle on May 11 with 42 places! This event is a great opportunity to engage with the world around us and to learn about the history, culture, and significance of the reading circle. It's a chance to connect with the people who have been reading the book, and to experience the joy of reading and sharing stories. Whether you're a book lover, a history enthusiast, or simply someone who enjoys reading, this event is a great way to broaden your horizons and connect with the people who have been reading the book. So, let's get started and have a great time!",im_end
+6cca449b1e3612a8,cut,为植物讲座写一则给参加者的通知。活动在6月8日举行，限35人，6月5日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位参加者，
+
+我们诚挚地邀请您参加我们为期三天的“植物讲座”活动。这不仅是一次知识的盛宴，更是一次与自然、与生命的深度对话。我们诚挚地邀请您，与我们一同探索植物的美丽与奥秘，感受大自然的和谐与美丽。
+
+活动时间：6月8日
+活动地点：城市中心公园
+活动内容：
+- 上午：植物园
+- 下午：植物讲座
+- 晚上：植物展览
+- 注意事项：请携带身份证件，遵守现场规定，保持安静，尊重他人。
+
+我们",length
+6d04600903e56d99,no_target_language,"将下句译成英文，只给译文，保留人名和数字原样。
+Finn没有吃那50个橙子。",Finn did not eat those 50 oranges.,"Finn没有吃那50个橙子。
+
+Finn没有吃那50个橙子。",im_end
+6db6caf9c2f483fd,cut,为茶艺体验写一则给参加者的通知。活动在6月21日举行，限61人，6月18日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的茶艺爱好者们，
+
+为了确保活动顺利进行，我们诚挚地通知您，即将举办一场茶艺体验活动。为了确保活动顺利进行，我们特此通知您，以下是三项重要信息及准备建议：
+
+1. **活动时间与地点**：活动将在6月21日举行，具体时间为6月18日。为了确保活动顺利进行，我们建议提前了解活动的具体时间安排，并提前准备相关资料，如活动日程表、报名表等。同时，考虑到当前天气因素，活动期间可能会有一些特殊情况，如天气变化、活动地点变",length
+6df782bd118948b1,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Zane没有把那36个箱子搬到楼上。",Zane did not move those 36 boxes upstairs.,Zane didn't bring the 36 boxes to the building.,im_end
+6e015ca9729f6834,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Ken没有听完这68首歌。",Ken did not finish listening to these 68 songs.,Ken没有听完这68首歌。,im_end
+6f29ea199d2807cb,inspect,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Remy baked 22 loaves of bread yesterday.",Remy昨天烤了22个面包。,"Remy baked 22 loaves of bread yesterday. 
+
+（翻译：Remy 今天做了 22 块 bread，明天又做了 22 块 bread。）",im_end
+72fe1f7bf8e651bd,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Tom没有带走那82把钥匙。",Tom did not take those 82 keys away.,Tom did not bring the keys to the house.,im_end
+733c4475155cd8cf,cut,Write a notice for a geography lecture on May 23 with 66 places. Registration closes on May 20. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the Geography of the World!
+
+May 23, 2022, marks the beginning of a new era in the study of geography. The world is a vast and complex system, with millions of different countries, cultures, and landscapes. As we delve deeper into the geography of the world, we will explore the various regions, their unique features, and the global impact of their cultures. From the vast expanse of the oceans to the diverse landscapes of the deserts, the world is a vast and fascinating place.
+
+In this lecture, we will discuss the geography of the world, its history, and its",length
+7416683d2a1d367e,cut,为合唱排练写一则给参加者的通知。活动在6月6日举行，限31人，6月3日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位观众，大家好！
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场精彩的合唱排练，让我们一起期待这场精彩绝伦的表演。
+
+首先，让我们回顾一下活动的基本信息。我们邀请了来自全国各地的合唱爱好者，他们来自不同的背景，但都对音乐有着深厚的热情。我们邀请了来自不同城市、不同年龄段的合唱爱好者，他们来自不同的城市，但都对音乐有着共同的热爱。我们邀请了来自不同国家、不同文化背景的合唱爱好者，他们来自不同的国家，但都对音乐有着",length
+747193b47a66bd63,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Zane没有把那36个箱子搬到楼上。",Zane did not move those 36 boxes upstairs.,Zane没有把那36个箱子搬到楼上。,im_end
+7548ce54c4e206ae,cut,Write a notice for a botany talk on May 8 with 36 places. Registration closes on May 5. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a botany talk on May 8 with 36 places:
+
+**Botany Tip:**
+
+- **Location:** May 8, 18:30 - 18:30:30
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+",length
+762b778bc2ed6892,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Lila打算种81棵梨树。",Lila plans to plant 81 pear trees.,Lila打算种81棵梨树。,im_end
+77bc293c49e35cc0,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Gabe received 71 parcels yesterday.",Gabe昨天收到了71个包裹。,Gabe received 71 parcels yesterday.,im_end
+78c8c241d647e165,cut,为戏剧排练写一则给参加者的通知。活动在6月24日举行，限67人，6月21日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动**  
+
+**活动",length
+7ab918278cbeecff,inspect,Write a notice for a flower arranging class on May 16 with 52 places. Registration closes on May 13. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the flowers arranging class on May 16 with 52 places! This is a great opportunity to learn about the beauty of flowers and how to arrange them in a way that will make your space feel like a garden. Whether you're looking for a simple arrangement or a more complex design, this class is designed to help you understand the principles of flower arrangement and to inspire you to create your own unique and beautiful flowers. So, let's get started!",im_end
+7afdefbacc870d48,cut,为戏剧排练写一则给参加者的通知。活动在6月24日举行，限67人，6月21日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的观众朋友们，
+
+大家好！
+
+今天，我们聚集在这里，是为了庆祝即将到来的戏剧排练活动。我们相信，通过这次活动，不仅能够提升我们的表演技巧，更能够让我们在紧张的舞台上，以更加饱满的热情，展现最真实的自我。
+
+首先，让我们回顾一下排练的基本流程。首先，我们邀请了所有参与排练的观众，包括我们自己，他们是我们最忠实的伙伴。在排练过程中，我们不仅要确保表演的流畅与流畅，还要确保每一个动作、每一个表情都恰到好处，让每一个角色都�",length
+7bccfbb59db0549a,cut,为棋友会写一则给参加者的通知。活动在6月10日举行，限39人，6月7日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位棋友，
+
+希望这封通知能为您的参与活动增添一份期待与喜悦。为了确保活动顺利进行，我们特此通知您，并附上三到五句准备建议，希望能帮助您更好地准备。
+
+### 活动信息：
+- **时间**：6月10日
+- **地点**：棋友会
+- **活动内容**：
+- **棋局**：6月10日棋局，共计39人，6月7日截止报名。
+- **活动亮点**：
+- **棋局亮点**：棋局中",length
+7dffb8bb9108c171,cut,为摄影展写一则给参加者的通知。活动在6月12日举行，限43人，6月9日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位摄影爱好者，大家好！
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场视觉盛宴——摄影展的盛事——即将于6月12日在上海国际会展中心盛大开幕。我们诚挚地邀请您，一同见证这一视觉盛宴的盛大开幕。
+
+首先，让我们回顾一下这次摄影展的亮点。首先，我们邀请了来自世界各地的摄影师，他们将共同分享他们的创作理念、作品风格以及背后的故事。我们相信，每一位摄影师都是这场盛事的参与者，他们的作品将为观众带来全新的",length
+7ec9e2ac25fa52a6,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Asha借了15本关于月亮的书。",Asha borrowed 15 books about the moon.,Asha借了15本关于月亮的书。,im_end
+806c637fb8c49e92,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Joel今天没有卖出那19张票。",Joel did not sell those 19 tickets today.,Joel今天没有卖出那19张票。,im_end
+80a9f40039bc3bf2,cut,为陶笛演奏写一则给参加者的通知。活动在6月17日举行，限53人，6月14日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"通知：
+
+尊敬的陶笛演奏者，
+
+希望这封通知能为您的陶笛演奏活动增添一份期待与喜悦。我们诚挚地邀请您参加本次陶笛演奏活动，并期待您的参与。
+
+### 活动详情
+
+- **时间**：6月17日
+- **地点**：城市中心广场
+- **活动内容**：陶笛演奏，包括基础演奏、即兴演奏、合奏等，以及现场互动环节，如现场音乐表演、互动游戏等。
+- **报名方式**：请通过以下方式提交报名",length
+813b5e24ce5cfcc6,cut,为版画课写一则给参加者的通知。活动在6月9日举行，限37人，6月6日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的老师、亲爱的同学们：
+
+大家好！
+
+在这个充满期待与挑战的六月，我们迎来了我们即将参加的版画课。我们即将迎来一个充满创意与挑战的课堂，让我们一起开启这场艺术与科技的盛宴吧！
+
+### 活动时间：6月9日
+### 活动内容：
+- **版画创作与绘画技巧**：我们将邀请专业老师进行指导，教授大家如何通过色彩、线条、构图等技巧，将抽象的图案转化为具象的视觉作品。
+- **版画设计与色彩搭配**",length
+81dda2d7ecce2bdb,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Asha hung 57 pictures in the living room.",Asha在客厅里挂了57幅画。,Asha hung 57 pictures in the living room.,im_end
+83d9e9a1a6a6b9ee,cut,为地理讲座写一则给参加者的通知。活动在6月23日举行，限65人，6月20日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的参与者，
+
+我们诚挚地邀请您参加本次地理讲座。我们相信，通过这次活动，您将能够深入理解地球的奥秘，感受自然的壮丽与神秘，同时提升对环境保护的意识。
+
+活动时间：6月23日（周六）
+活动地点：城市中心广场
+
+活动内容：
+1. **主题演讲**：我们将为您分享地球的科学知识，包括地球的形状、地质历史、气候变化等，以及地球的生态系统。
+2. **互动环节**：我们将组织一系列互动环节，如地球科学实验、地球科学讲座、地球科学挑战等，让",length
+85217d1f81c542c2,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Hana saw 41 butterflies in the garden.",Hana在花园里看到了41只蝴蝶。,Hana saw 41 butterflies in the garden.,im_end
+8658cd4c92511ece,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Lila打算种81棵梨树。",Lila plans to plant 81 pear trees.,Lila is planning to plant 81 trees in the garden.,im_end
+867304def4cc7364,cut,为摄影展写一则给参加者的通知。活动在6月12日举行，限43人，6月9日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位摄影爱好者，大家好！
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场视觉盛宴——摄影展的盛事——即将于6月12日在上海国际会展中心盛大开幕。我们诚挚地邀请您，一同见证这一视觉盛宴的盛大开幕。
+
+首先，让我们回顾一下这次摄影展的亮点。首先，我们邀请了来自世界各地的摄影师，他们将共同分享他们的创作理念、作品风格以及背后的故事。我们相信，每一位摄影师都值得被尊重与欣赏，他们的作品将为观众带来一场",length
+86d6422e3909e777,cut,为地理讲座写一则给参加者的通知。活动在6月23日举行，限65人，6月20日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的参与者，
+
+我们诚挚地邀请您参加本次地理讲座。本次讲座将为您带来一场集知识、智慧与自然的盛宴。我们诚挚地邀请您参加，让我们一起探索地球的奥秘，感受自然的壮丽与神秘。
+
+### 活动详情
+
+- **时间**：6月23日（周六）
+- **地点**：城市中心广场
+- **活动内容**：
+- **主题**：地球科学与生态学
+- **时间**：6月23日（周六）
+- **地点**：城市中心广场
+- **",length
+885b24e02206efc9,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Tom will not bring those 44 umbrellas tomorrow.",Tom明天不会带那44把雨伞。,Tom will not bring those 44 umbrellas tomorrow.,im_end
+8995e4574db882a2,cut,Write a notice for a comics fair on May 15 with 50 places. Registration closes on May 12. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a comics fair on May 15 with 50 places:
+
+** notice:**
+
+- **Facilities:**
+- **Tip:**
+- **Registration Closure:**
+- **Tip:**
+- **Registration Closure:**
+- **Tip:**
+- **Registration Closure:**
+- **Tip:**
+- **Registration Closure:**
+- **Tip:**
+- **Registration Closure:**
+- **Tip:**
+",length
+8d79384b55b5ec8c,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Yuri received 72 parcels yesterday.",Yuri昨天收到了72个包裹。,Yuri received 72 parcels yesterday.,im_end
+8f46082c25f6b08d,missing_literal,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Hana saw 41 butterflies in the garden.",Hana在花园里看到了41只蝴蝶。,41,im_end
+92034b31005be80f,cut,Write a notice for a choir rehearsal on May 6 with 32 places. Registration closes on May 3. Include all three facts and one tip for participants in three to five sentences.,,Welcome to the choir rehearsal! We are thrilled to announce that we have a new rehearsal for the choir rehearsal on May 6. This is a significant milestone as we are celebrating the beginning of a new season and the opportunity to bring our choir to the stage. We are excited to welcome all the participants and to ensure that they have a chance to experience the beauty of the choir rehearsal. We are also looking forward to the upcoming rehearsal and the opportunity to share our experiences and insights with the audience. We are thrilled to announce that,length
+9253a94c10165ebc,cut,Write a notice for a comics fair on May 15 with 50 places. Registration closes on May 12. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the Comics Fair!
+
+We are thrilled to announce the opening of the Comics Fair on May 15, with 50 places. This event is a great opportunity for fans to showcase their favorite comics and their favorite artists. We hope to see a diverse range of comics, from classic to contemporary, and we look forward to seeing the best in each one.
+
+For the first time, we will be featuring a panel of comics from the latest comics series. This panel will be presented by our team of artists, and we will be able to see the latest comics in action.",length
+942d260165ad62ef,cut,为棋友会写一则给参加者的通知。活动在6月10日举行，限39人，6月7日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+**活动**  
+**时间**  
+**地点**  
+**活动内容**  
+**活动目的**  
+**活动流程**  
+**活动规则**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+",length
+944b099759b548ff,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Tom每周要写63封信。",Tom writes 63 letters every week.,Tom每周要写63封信。,im_end
+947b14c01f81594d,cut,Write a notice for a astronomy talk on May 14 with 48 places. Registration closes on May 11. Include all three facts and one tip for participants in three to five sentences.,,"**Tip:**
+
+- **Include all three facts:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:**
+- **Tip:",length
+996572842e0cac97,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Joel saw 38 butterflies in the garden.",Joel在花园里看到了38只蝴蝶。,Joel saw 38 butterflies in the garden.,im_end
+996942f08b85b8c9,cut,为跳绳比赛写一则给参加者的通知。活动在6月18日举行，限55人，6月15日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+**活动**  
+**报名**  
+**活动时间**  
+**活动地点**  
+**活动内容**  
+**活动目的**  
+**活动规则**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**",length
+99e696b55db223f1,cut,为动漫展写一则给参加者的通知。活动在6月15日举行，限49人，6月12日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+活动时间：6月15日  
+活动地点：城市中心公园  
+活动内容：  
+- **活动时间**：6月15日  
+- **活动地点**：城市中心公园  
+- **活动内容**：  
+- **活动时间**：6月15日  
+- **活动地点**：城市中心公园  
+- **活动内容**：  
+- **活动时间**：6月15日  
+- **活动地点**：城市中心公园  
+- **活动内容**：  
+- **活动时间**：6月",length
+9aec037bb4022b01,cut,为天文讲座写一则给参加者的通知。活动在6月14日举行，限47人，6月11日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+活动将于6月14日（星期六）在指定地点举行，具体时间为6月11日（星期日）。请提前准备以下信息：  
+1. **活动日期**：6月14日  
+2. **活动地点**：指定地点  
+3. **活动时间**：6月11日  
+4. **活动内容**：  
+5. **活动内容**：  
+6. **活动流程**：  
+6. **注意事项**：  
+7. **报名方式**：  
+8. **报名方式**：  ",length
+9bb55f15fbd05b3e,no_target_language,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Hana did not make those 60 calls last night.",Hana昨晚没有打那60个电话。,Hana made those 60 calls last night.,im_end
+9de04e793040bb15,cut,Write a notice for a printmaking class on May 9 with 38 places. Registration closes on May 6. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a printmaking class on May 9 with 38 places:
+
+**Note:**
+- **Facilitator:** [Name]
+- **Tip:**
+- **Example:**
+- **Tip:**
+- **Example:**
+- **Example:**
+- **Example:**
+- **Example:**
+- **Example:**
+- **Example:**
+- **Example:**
+- **Example:**
+- **Example:**
+- **Example:",length
+9eb9b5021c454c1b,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Ken has not checked those 26 chairs yet.",Ken还没有检查那26把椅子。,Ken has not checked those 26 chairs yet.,im_end
+a1eab718941ab34b,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Yuki hung 54 pictures in the living room.",Yuki在客厅里挂了54幅画。,Yuki hung 54 pictures in the living room.,im_end
+a31cecc2947f855b,cut,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Luna has not checked those 29 chairs yet.",Luna还没有检查那29把椅子。,"""Luna has not checked those 29 chairs yet."" 
+
+This sentence translates to: ""Luna has not checked those 29 chairs yet."" 
+
+In Chinese, the phrase ""Luna has not checked those 29 chairs yet."" is a bit unclear. It could be a mix of",length
+a3517248b9f20798,inspect,Write a notice for a astronomy talk on May 14 with 48 places. Registration closes on May 11. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a astronomy talk on May 14 with 48 places:
+
+**Tip:**
+- **Include all three facts and one tip for participants in three to five sentences**.
+- **Explanation:**
+- **Tip:**
+- **Include all three facts and one tip for participants in three to five sentences**.
+
+This notice will be ready for use in the event of a astronomy talk on May 14.",im_end
+a469eb654abbcce9,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Zara打算种78棵梨树。",Zara plans to plant 78 pear trees.,Zara打算种78棵梨树。,im_end
+a4c22780c9db7568,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Marco will not bring those 42 umbrellas tomorrow.",Marco明天不会带那42把雨伞。,Marco will not bring those 42 umbrellas tomorrow.,im_end
+a502d1de6c081d3f,cut,Write a notice for a geography lecture on May 23 with 66 places. Registration closes on May 20. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the Geography of the World!
+
+May 23 is the day when the world is officially declared a global geography. This day is celebrated with a variety of events and activities, including the opening of the Geography of the World conference in Paris. The event is designed to highlight the diversity and richness of the world's geography, and it aims to foster a deeper understanding of the world's geography and its impact on human life.
+
+The event is organized by the Geography of the World conference, which is a global event that brings together experts from various fields to discuss the geography of the world. The event is",length
+a662ab56587fc88b,cut,Write a notice for a drama rehearsal on May 24 with 68 places. Registration closes on May 21. Include all three facts and one tip for participants in three to five sentences.,,"Drama rehearsal is a fantastic opportunity to connect with your audience and create a memorable experience. It's a chance to showcase your skills, creativity, and passion for storytelling. The rehearsal is a perfect opportunity to introduce the cast, set the scene, and introduce the main characters. The details of the rehearsal are crucial, as they will help you understand the context and the audience you're addressing. The key to success is to have a clear plan, a strong focus on the main characters, and a clear understanding of the plot. The rehearsal is a great way",length
+a6945ff20d00c64d,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Finn将在周五送出31张卡片。",Finn will send out 31 cards on Friday.,"Finn will be on Friday, and the number of cards is 31.",im_end
+a762e31ea6cb5695,inspect,Write a notice for a botany talk on May 8 with 36 places. Registration closes on May 5. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the botany talk on May 8 with 36 places! We are thrilled to have you join us on this journey to discover the wonders of nature. From the vibrant flowers to the intricate trees, from the lush greenery to the majestic mountains, we will be sharing the beauty of the natural world with you. From the sun to the moon, from the rain to the sunset, we will be sharing stories and insights from the experts in the field. So, let's embark on this adventure together and uncover the secrets of nature.",im_end
+a77465bd5b0fb706,cut,为拼图比赛写一则给参加者的通知。活动在6月7日举行，限33人，6月4日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"亲爱的参与者，
+
+希望你一切顺利，期待在6月7日的6月4日这一天，我们共同见证一场充满智慧与创意的拼图比赛。我们相信，通过我们的努力，不仅能够完成拼图，更能够发现隐藏在拼图背后的故事，以及那些看似平凡却蕴含着非凡价值的拼图。
+
+### 活动详情
+
+#### 时间：6月7日
+- **地点**：城市中心
+- **活动内容**：
+- **比赛规则**：
+- **时间**：6月7日
+- **地点**：",length
+a80dd6f7d927e544,no_target_language,"将下句译成英文，只给译文，保留人名和数字原样。
+Gabe没有吃那52个橙子。",Gabe did not eat those 52 oranges.,"Gabe没有吃那52个橙子。
+
+Gabe没有吃那52个橙子。",im_end
+a83db7db7d12c777,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Hana did not make those 60 calls last night.",Hana昨晚没有打那60个电话。,Hana did not make those 60 calls last night.,im_end
+a97ca50f0ee1e3fd,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Mira prepared 89 lunches in the kitchen.",Mira在厨房准备了89份午餐。,Mira prepared 89 lunches in the kitchen.,im_end
+aa1df0c3107a7fee,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Hugo received 70 parcels yesterday.",Hugo昨天收到了70个包裹。,Hugo received 70 parcels yesterday.,im_end
+aad93888a042e342,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Tom没有带走那82把钥匙。",Tom did not take those 82 keys away.,Tom did not bring the钥匙.,im_end
+ab0e9f624588af10,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Marco每周要写65封信。",Marco writes 65 letters every week.,Marco每周要写65封信。,im_end
+ab12fb2811747ba4,cut,Write a notice for a chess meetup on May 10 with 40 places. Registration closes on May 7. Include all three facts and one tip for participants in three to five sentences.,,"Chess meetup on May 10, with 40 places, with registration closes on May 7.
+
+1. **Fact 1:** The game is a classic example of a ""game of chance."" It involves a player choosing a piece of the board and then placing it face down on a table. The outcome is determined by the player's selection of a suit (the ""game""), which is determined by the player's selection of a suit (the ""trick""). The game is a popular game of chance, and it's a great way to test your strategic thinking and problem-solving skills.
+",length
+aef1e62a05eb7f9c,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Mira has not checked those 28 chairs yet.",Mira还没有检查那28把椅子。,Mira has not checked those 28 chairs yet.,im_end
+af1ff0339d6d9649,no_target_language,"将下句译成英文，只给译文，保留人名和数字原样。
+Marco没有带走那84把钥匙。",Marco did not take those 84 keys away.,"Marco没有带走那84把钥匙。
+
+翻译：Marco没有带走那84把钥匙。
+
+翻译：Marco没有带走那84把钥匙。
+
+翻译：Marco没有带走那84把钥匙。",im_end
+af594864b0a6cea5,cut,为阅读分享写一则给参加者的通知。活动在6月11日举行，限41人，6月8日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+活动时间：6月11日  
+活动地点：城市公园  
+活动内容：  
+1. **活动时间**：6月11日  
+2. **活动地点**：城市公园  
+3. **活动时间**：6月8日  
+
+**准备建议**  
+1. **提前准备**：提前了解活动规则，提前规划路线，确保安全。  
+2. **提前报名**：提前报名，避免错过机会。  
+3. **提前报名**：提前报名，避免错过机会。  
+
+",length
+b0eeca06aa5ee722,inspect,Write a notice for a drama rehearsal on May 24 with 68 places. Registration closes on May 21. Include all three facts and one tip for participants in three to five sentences.,,"Drama rehearsal is a fantastic opportunity to connect with your audience and create a memorable experience. It's a chance to showcase your skills, creativity, and passion for storytelling. The rehearsal is a perfect opportunity to introduce the cast, set the scene, and introduce the main characters. The details of the rehearsal are crucial, as they will help you understand the context and the audience you're addressing. The key to success is to have a clear plan, a strong foundation, and a willingness to adapt to the changing needs of the audience.",im_end
+b5674facc492c6fd,cut,Write a notice for a photography exhibition on May 12 with 44 places. Registration closes on May 9. Include all three facts and one tip for participants in three to five sentences.,,"**Note:**
+
+The photography exhibition is open to all ages and interests. The exhibition is designed to provide a platform for photography enthusiasts to connect with each other, share their experiences, and learn from one another. The exhibition is open to all ages, including those with disabilities, and is designed to be inclusive and accessible. The exhibition is designed to be a fun and engaging experience for all participants.
+
+**Tip:**
+
+- **Include all three facts:** The exhibition is a comprehensive and comprehensive collection of photographs, which includes a wide range of images from various artists and photographers.
+",length
+b62744a86d888157,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Zara打算种78棵梨树。",Zara plans to plant 78 pear trees.,Zara is planning to plant 78 trees in the park.,im_end
+b6506d9f7d046029,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Ken没有听完这68首歌。",Ken did not finish listening to these 68 songs.,Ken hadn't listened to the 68 songs.,im_end
+b896a89727df37e4,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Hugo将在周五送出32张卡片。",Hugo will send out 32 cards on Friday.,"Hugo will be on Friday, and will give 32 cards to his friends.",im_end
+b8b0d091cca3cd58,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Mira没有听完这66首歌。",Mira did not finish listening to these 66 songs.,Mira没有听完这66首歌。,im_end
+b97ad9e03b1a9e76,cut,为拼图比赛写一则给参加者的通知。活动在6月7日举行，限33人，6月4日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+**活动**  
+**时间**  
+**地点**  
+**活动内容**  
+**活动规则**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+**活动流程**  
+",length
+b9e15e5d5c62cfdb,cut,Write a notice for a ocarina recital on May 17 with 54 places. Registration closes on May 14. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the Ocarina Recital on May 17 with 54 places! This is a fantastic opportunity to celebrate the beauty and diversity of the ocarina, a type of marine life that is often overlooked in the media. The recital is a great way to showcase the unique and fascinating nature of these creatures, and it's a perfect opportunity to learn more about ocarinas and their role in the marine ecosystem. Whether you're a beginner or an experienced ocarinologist, this event is a great way to connect with the world of ocarinas and the wonders they bring to the ocean.",length
+baa110e50068df17,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Marco baked 23 loaves of bread yesterday.",Marco昨天烤了23个面包。,Marco baked 23 loaves of bread yesterday.,im_end
+bb7626dac4dad990,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Hugo没有吃那51个橙子。",Hugo did not eat those 51 oranges.,Hugo没有吃那51个橙子。,im_end
+bb84664b9a1876c2,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Juan baked 24 loaves of bread yesterday.",Juan昨天烤了24个面包。,Juan baked 24 loaves of bread yesterday.,im_end
+bd804f273bf6a73f,cut,Write a notice for a choir rehearsal on May 6 with 32 places. Registration closes on May 3. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a choir rehearsal on May 6 with 32 places:
+
+**Note:**
+- **Tip:**
+- **Include all three facts and one tip for participants in three to five sentences**.
+
+**Explanation:**
+- **Tip:**
+- **Include all three facts and one tip for participants in three to five sentences**.
+
+**Explanation:**
+- **Tip:**
+- **Include all three facts and one tip for participants in three to five sentences**",length
+be4e0eec3d8bc818,inspect,Write a notice for a calligraphy exhibition on May 22 with 64 places. Registration closes on May 19. Include all three facts and one tip for participants in three to five sentences.,,"Calligraphy is a beautiful and versatile craft that can be used to create stunning and professional-looking letterforms. It's a great way to express your creativity and create a unique and professional look.
+
+To register for the calligraphy exhibition, please visit the official website of the calligraphy exhibition. You can also find a free registration form on the event website. Once registered, you can start creating your letterforms right away!
+
+Remember to include all three facts and one tip for participants in three to five sentences.",im_end
+be8e97110de6964d,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Juan没有带走那85把钥匙。",Juan did not take those 85 keys away.,Juan had no money to spend on the钥匙.,im_end
+bf358f2480485a09,cut,Write a notice for a ocarina recital on May 17 with 54 places. Registration closes on May 14. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the annual ocarina recital on May 17, a vibrant and lively event that brings together the best of the world's ocarinas. This annual event, which is held in the heart of the city of New York, is a testament to the artistry and creativity of the ocarinas, showcasing the talent of the talented artists who have been making their mark in the art world for centuries. From the vibrant colors of the sunset to the lively chorus of the performers, the ocarina is a testament to the power of the human voice and",length
+bff4146a602cc065,inspect,Write a notice for a chess meetup on May 10 with 40 places. Registration closes on May 7. Include all three facts and one tip for participants in three to five sentences.,,"Congratulations on your chess meetup!
+
+We are excited to host a chess meetup on May 10, with 40 places. This event is a great opportunity to learn new strategies, practice, and have fun. We will be hosting a variety of games, including the classic ""Chess Match"" and the ""Chess Break"" games, which are both fun and challenging.
+
+We will also be hosting a live chat on the event, where you can ask questions, share ideas, and engage in discussions. We hope to see you there!",im_end
+c12cd6a0fbef9f11,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Tia prepared 88 lunches in the kitchen.",Tia在厨房准备了88份午餐。,Tia prepared 88 lunches in the kitchen.,im_end
+c19b0dfd0957f5a8,cut,Write a notice for a choir rehearsal on May 6 with 32 places. Registration closes on May 3. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the choir rehearsal! We are thrilled to announce that we have a new rehearsal for the choir rehearsal on May 6. This is a significant milestone as we are celebrating the beginning of a new season and the opportunity to bring our choir to the stage. We are excited to welcome all our participants and to ensure that they have a chance to experience the beauty of the choir and the joy of singing. We are also looking forward to the upcoming rehearsal and the opportunity to share our love for music with others. So, let us celebrate this new",length
+c1e00c35c95ec828,cut,Write a notice for a comics fair on May 15 with 50 places. Registration closes on May 12. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a comics fair on May 15 with 50 places:
+
+**Note:**
+- **Registration Closes on May 12**
+- **Tips for Participants**
+- **Tip for Participants**
+- **Tip for Participants**
+
+**Note:**
+- **Registration Closes on May 12**
+- **Tips for Participants**
+- **Tip for Participants**
+- **Tip for Participants**
+- **Tip for Participants**
+
+**Note:**
+- **",length
+c39b4686fd131a2b,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Gabe did not print those 90 reports on Monday.",Gabe周一没有打印那90份报告。,Gabe did not print those 90 reports on Monday.,im_end
+c4ba0333589245fe,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Joel打算种80棵梨树。",Joel plans to plant 80 pear trees.,Joel打算种80棵梨树。,im_end
+c6907194c44548f3,cut,Write a notice for a social gathering on May 25 with 70 places. Registration closes on May 22. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the vibrant community of May 25! We are thrilled to welcome you to our social gathering, where we celebrate the beauty of the city and the richness of its history. From the iconic Mayor's office to the iconic Mayor's home, each place is a testament to the city's commitment to innovation and diversity. We are eager to welcome you to our next social gathering, where we will share stories, discuss current events, and engage in lively conversations. May 25 is a time to connect with others, learn from each other, and create a stronger community. We look forward to your participation",length
+c7aaa60921365be6,no_target_language,"将下句译成英文，只给译文，保留人名和数字原样。
+Tia在河边捡到了46块石头。",Tia picked up 46 stones by the river.,Tia捡到了46块石头。,im_end
+c7b09bc2cf4c80d0,cut,Write a notice for a poetry reading on May 20 with 60 places. Registration closes on May 17. Include all three facts and one tip for participants in three to five sentences.,,"May 20, 2023: The sun is setting, and the sky is a canvas of vibrant hues. The sound of the wind is a gentle breeze, and the sight of the sunset is a serene scene. The aroma of freshly cut grass and the scent of blooming flowers fill the air. The sound of the wind is a gentle breeze, and the sight of the sunset is a serene scene. The aroma of freshly cut grass and the scent of blooming flowers fill the air. The sound of the wind is a gentle breeze, and the",length
+c805442ed3b30738,cut,Write a notice for a photography exhibition on May 12 with 44 places. Registration closes on May 9. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a photography exhibition on May 12 with 44 places:
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+
+** notice:**
+",length
+c8590edecc5f78b5,cut,"将下句译成英文，只给译文，保留人名和数字原样。
+Tom没有带走那82把钥匙。",Tom did not take those 82 keys away.,"The sentence ""Tom did not bring the钥匙"" is a bit unclear. Here's a possible translation:
+
+""Tom did not bring the钥匙""
+
+This translates to:
+
+""Tom did not bring the钥匙""
+
+Please provide the specific sentence you'd like translated, and I'll be",length
+c8e221481c16f01b,cut,为编织课写一则给参加者的通知。活动在6月19日举行，限57人，6月16日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"亲爱的同学们，
+
+亲爱的同学们，
+
+我们即将迎来一个充满期待与挑战的周末！为了确保活动顺利进行，我们特别提醒大家，为了确保活动顺利进行，我们特别提醒大家，为了确保活动顺利进行，我们特别提醒大家，为了确保活动顺利进行，我们特别提醒大家，为了确保活动顺利进行，我们特别提醒大家，为了确保活动顺利进行，我们特别提醒大家，为了确保活动顺利进行，我们特别提醒大家，为了确保活动顺利进行，我们特别提醒大家，为了确保活动顺利进行，我们特别提醒大家，为了确保活动顺利进行，",length
+c991d8692943d0d4,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Remy will not bring those 45 umbrellas tomorrow.",Remy明天不会带那45把雨伞。,Remy will not bring those 45 umbrellas tomorrow.,im_end
+ca1178be6ad26f1d,inspect,Write a notice for a geography lecture on May 23 with 66 places. Registration closes on May 20. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a geography lecture on May 23 with 66 places:
+
+**Note:**
+- **Include all three facts and one tip for participants in three to five sentences**.
+- **Registration closes on May 20. Include all three facts and one tip for participants in three to five sentences**.
+
+This notice is designed to provide a concise and informative introduction to the lecture, highlighting the importance of geography in today's world and the significance of the lecturer's role in facilitating the learning experience.",im_end
+ca5dbe24ea4d47a6,cut,为陶笛演奏写一则给参加者的通知。活动在6月17日举行，限53人，6月14日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+日期：6月17日  
+时间：6月14日  
+地点：陶笛演奏工作坊现场  
+活动内容：陶笛演奏是陶笛艺术的传承与创新，旨在通过陶笛技艺的传承，让更多人了解和欣赏陶笛艺术的魅力。  
+
+**准备建议**  
+1. **了解陶笛**：在活动前，建议提前了解陶笛的基本知识，包括陶笛的制造过程、陶笛的用途等。  
+2. **准备材料**：陶笛需要的材料包括陶罐、陶罐盖",length
+cc1cc94940452d08,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Hugo did not print those 93 reports on Monday.",Hugo周一没有打印那93份报告。,Hugo did not print those 93 reports on Monday.,im_end
+cca4db7ee7980031,no_target_language,"将下句译成英文，只给译文，保留人名和数字原样。
+Ken在河边捡到了49块石头。",Ken picked up 49 stones by the river.,Ken捡到了49块石头。,im_end
+ce184814d4abf59f,inspect,Write a notice for a drama rehearsal on May 24 with 68 places. Registration closes on May 21. Include all three facts and one tip for participants in three to five sentences.,,"Drama rehearsal on May 24, with 68 places, is a significant event that can be a powerful way to celebrate and celebrate the festival. The event is a celebration of the festival's history, traditions, and the people who have contributed to its growth and development. It also highlights the importance of community, heritage, and the arts in the festival. The event is a perfect opportunity to share the stories of the people who have contributed to the festival, and to celebrate the beauty and diversity of the community.",im_end
+ce9b7dde353817a2,inspect,"将下句译成英文，只给译文，保留人名和数字原样。
+Gabe将在周五送出33张卡片。",Gabe will send out 33 cards on Friday.,Gabe will be giving out 33 cards in the evening.,im_end
+ceb44d04c7ed6e5d,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Ira没有把那37个箱子搬到楼上。",Ira did not move those 37 boxes upstairs.,Ira did not bring the boxes to the store.,im_end
+cee8345c8f6cf63f,missing_literal,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Ken prepared 87 lunches in the kitchen.",Ken在厨房准备了87份午餐。,87 lunches,im_end
+cf26e59d4e7aebba,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Juan will not bring those 43 umbrellas tomorrow.",Juan明天不会带那43把雨伞。,Juan will not bring those 43 umbrellas tomorrow.,im_end
+cfa4735bf52e19c3,cut,为茶话会写一则给参加者的通知。活动在6月25日举行，限69人，6月22日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的茶友们，大家好！
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场充满智慧与艺术的茶话会。我们邀请了来自世界各地的茶友，共同分享茶道的奥秘，感受茶文化的独特魅力。
+
+首先，让我们回顾一下活动的背景。我们邀请了来自不同国家、不同文化背景的茶友，他们来自不同的城市、不同的国家，共同参与了这次茶话会。这不仅是一次文化交流的平台，更是一次心灵的交流与碰撞。
+
+活动当天，我们精心准备了茶具、茶道知识",length
+cfc2f4fc9115110e,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Joel今天没有卖出那19张票。",Joel did not sell those 19 tickets today.,The current price of the ticket is $19.,im_end
+d06455f5ecb7db2a,cut,为植物讲座写一则给参加者的通知。活动在6月8日举行，限35人，6月5日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的参与者，
+
+我们诚挚地邀请您参加本次植物讲座，这将是一次充满知识与乐趣的盛宴。我们相信，通过这次讲座，您将能够深入了解植物学，学习到更多关于植物生态学的知识，以及如何在日常生活中实践这些知识。
+
+### 活动详情
+
+- **时间**：6月8日（周六）
+- **地点**：城市公园
+- **活动内容**：我们将为您介绍植物学的基本概念、植物生态学的基本理论、植物生态学的实践方法以及植物在生态系统中的角色。我们将通过互动问答、植物标",length
+d2f91206a16fd529,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Lila did not make those 58 calls last night.",Lila昨晚没有打那58个电话。,Lila did not make those 58 calls last night.,im_end
+d43f5f14d779a8b9,cut,为合唱排练写一则给参加者的通知。活动在6月6日举行，限31人，6月3日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位观众，大家好！
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场精彩的合唱排练，让我们一起期待这场精彩绝伦的表演。
+
+首先，让我们回顾一下排练的亮点。首先，我们邀请了来自不同背景的艺术家，他们各自以独特的视角和创意，为这场表演增添了无限可能。从古龙的《长安十二时辰》到现代的《小幸运》，每一首歌都蕴含着不同的故事和情感，让我们在音乐的海洋中，找到共鸣。
+
+其次，我们邀请了来自不同音乐学院的学",length
+d511b0f7f119cc6b,missing_literal,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Yuri received 72 parcels yesterday.",Yuri昨天收到了72个包裹。,72 parcels,im_end
+d54983f4a73cb6fa,inspect,Write a notice for a jump rope contest on May 18 with 56 places. Registration closes on May 15. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the jump rope contest! We are thrilled to announce that the winners will be announced on May 15, 2022. This event is a great opportunity to showcase your skills and creativity in the jump rope. We will host a variety of activities, including a jump rope competition, a jump rope competition, and a jump rope competition, all with a focus on creativity and skill development. We hope to see you there!",im_end
+d65f58472df0c02c,missing_literal,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Luna prepared 86 lunches in the kitchen.",Luna在厨房准备了86份午餐。,86 lunches,im_end
+d6d34a26670dbaca,cut,为编织课写一则给参加者的通知。活动在6月19日举行，限57人，6月16日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的参加者：
+
+尊敬的老师、亲爱的同学们：
+
+大家好！
+
+在这个充满期待与挑战的季节，我们聚集在这里，共同见证一场别开生面的课堂，探索知识的边界，激发创新的火花。我们即将迎来一场别开生面的课堂，让我们一起开启这场探索未知的旅程。
+
+### 活动亮点：
+
+1. **互动环节**：通过在线平台，我们邀请了来自不同年级的同学，共同参与“知识问答挑战”环节，不仅能加深对知识的理解，还能激发大家的创新思维。
+
+2. **",length
+d6fffd91d67330d1,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Luna has not checked those 29 chairs yet.",Luna还没有检查那29把椅子。,Luna has not checked those 29 chairs yet.,im_end
+d9465dac8c06482c,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Yuki did not replace those 77 windows.",Yuki没有换掉那77扇窗户。,Yuki did not replace those 77 windows.,im_end
+d9584181fae059a5,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Hana打算种79棵梨树。",Hana plans to plant 79 pear trees.,Hana is planning to plant 779 trees in the park.,im_end
+dc3129bfd081df29,inspect,Write a notice for a printmaking class on May 9 with 38 places. Registration closes on May 6. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the printmaking class on May 9 with 38 places! We are excited to introduce you to the world of printmaking, where creativity and expression are at the heart of every artwork. From vibrant colors to intricate details, each piece is a testament to the skill and passion that goes into creating art. Whether you're a beginner or an experienced artist, we hope to inspire you to explore the possibilities of printmaking and bring your own unique style to life. So, let's get started today!",im_end
+dd9154c26f9a3266,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Zara今天没有卖出那21张票。",Zara did not sell those 21 tickets today.,Zara今天没有卖出那21张票。,im_end
+df3ce2c1c4df17c8,missing_literal,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Lila saw 39 butterflies in the garden.",Lila在花园里看到了39只蝴蝶。,39,im_end
+e0096771cb33465f,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Finn没有吃那50个橙子。",Finn did not eat those 50 oranges.,Finn没有吃那50个橙子。,im_end
+e1d3f8b08d8ceaaf,cut,为版画课写一则给参加者的通知。活动在6月9日举行，限37人，6月6日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的老师们，大家好！
+
+大家好！
+
+今天，我们聚集在这里，共同见证一场精彩的版画课，一场关于创意与表达的盛宴。我们即将迎来一个充满挑战与机遇的开始，让我们一起开启这场艺术的盛宴吧！
+
+### 活动亮点：
+
+1. **版画创作与技巧**：我们将邀请专业版画师进行现场指导，分享他们的技巧与经验，让每一位参与者都能在专业指导下，发挥最大的潜力。
+
+2. **版画作品展示**：我们将展示最新的版画作品，包括经典作品",length
+e229a83a9541b0f2,cut,为布偶工坊写一则给参加者的通知。活动在6月13日举行，限45人，6月10日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的参与者，
+
+我们诚挚地邀请您参加我们布偶工坊的“布偶工坊”活动，这是我们团队共同的节日，也是我们团队精神的体现。我们相信，通过我们的努力，能够为社会带来积极的影响，同时也能为我们的团队带来宝贵的经验和成长机会。
+
+活动时间：6月13日
+活动地点：布偶工坊
+
+活动内容：
+1. **布偶工坊活动**：布偶工坊将为您提供一个展示布偶技艺的平台，让您亲手制作布偶，体验布偶的魅力。
+2",length
+e4714cbbc0e17e18,inspect,Write a notice for a jump rope contest on May 18 with 56 places. Registration closes on May 15. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a jump rope contest on May 18 with 56 places:
+
+**Note:**
+- **Include all three facts and one tip for participants in three to five sentences**.
+- **Registration closes on May 15.**
+
+This notice is designed to provide a concise and informative message for the contest, emphasizing the importance of participation and the significance of the event.",im_end
+e521170a1d97acc4,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Hana今天没有卖出那18张票。",Hana did not sell those 18 tickets today.,Hana今天没有卖出那18张票。,im_end
+ee31cfeeb39bb2d2,missing_literal,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Tia prepared 88 lunches in the kitchen.",Tia在厨房准备了88份午餐。,88 lunches,im_end
+f057aecfa66ee643,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Tom baked 25 loaves of bread yesterday.",Tom昨天烤了25个面包。,Tom baked 25 loaves of bread yesterday.,im_end
+f12d5a40f03c4cba,cut,Write a notice for a puzzle contest on May 7 with 34 places. Registration closes on May 4. Include all three facts and one tip for participants in three to five sentences.,,"Certainly! Here's a notice for a puzzle contest on May 7 with 34 places:
+
+**Puzzle:**
+
+**Tip:**
+
+- **Include all three facts:**
+- **Tip:**
+- **Include one tip:**
+- **Include a tip:**
+- **Include a tip:**
+- **Include a tip:**
+- **Include a tip:**
+- **Include a tip:**
+- **Include a tip:**
+- **Inc",length
+f1fae240b9f8dc68,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Zara did not make those 59 calls last night.",Zara昨晚没有打那59个电话。,Zara did not make those 59 calls last night.,im_end
+f3c037207726f9e7,missing_literal,"将下句译成英文，只给译文，保留人名和数字原样。
+Tom每周要写63封信。",Tom writes 63 letters every week.,The weekly letter is written by Tom.,im_end
+f76e955eabe3c5eb,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Zane借了17本关于月亮的书。",Zane borrowed 17 books about the moon.,Zane借了17本关于月亮的书。,im_end
+f76ea2c4bb2a1d56,cut,为插花课写一则给参加者的通知。活动在6月16日举行，限51人，6月13日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的参加者，
+
+希望这封通知能为您的参加者提供一个清晰的开始。为了确保活动顺利进行，我们特此通知您，以下是三项重要信息：
+
+1. **活动时间**：6月16日（星期六）
+2. **报名截止日期**：6月13日（星期日）
+3. **报名方式**：请通过以下方式提交报名：
+     - 填写报名表（请见附件）
+     - 上传照片或视频
+     - 上传电子版报名表
+     - 上传电子版",length
+f8df210150304242,cut,Write a notice for a calligraphy exhibition on May 22 with 64 places. Registration closes on May 19. Include all three facts and one tip for participants in three to five sentences.,,"Calligraphy is a beautiful art form that can be found in every corner of the world. It's a form of expression that uses the letters of the alphabet to create beautiful and elegant characters. In this calligraphy exhibition, you can find a variety of beautifully crafted calligraphy pieces that will capture the essence of the art. From elegant handwriting to intricate scripts, there's something for everyone. Whether you're looking for a classic piece or a modern creation, the show is sure to be a hit. So, let's get started and see what you can come up with!",length
+f9a50c26abb9b90a,inspect,Write a notice for a social gathering on May 25 with 70 places. Registration closes on May 22. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the vibrant community of May 25! We are thrilled to welcome you to our social gathering, where we celebrate the beauty of the city and the richness of its history. From the iconic Mayor's office to the iconic Mayor's square, each location has its own charm and significance. We are eager to share our experiences and stories with you, so let's make the most of this opportunity to connect with others and create a community that's both beautiful and meaningful.",im_end
+f9d3da9f0b7ac952,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Remy每周要写64封信。",Remy writes 64 letters every week.,Remy每周要写64封信。,im_end
+fa92a5c0ffaa1769,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Lila saw 39 butterflies in the garden.",Lila在花园里看到了39只蝴蝶。,Lila saw 39 butterflies in the garden.,im_end
+fb095e9217527069,cut,为棋友会写一则给参加者的通知。活动在6月10日举行，限39人，6月7日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"尊敬的各位棋友，
+
+希望这封通知能为您的参与活动增添一份期待与喜悦。为了确保活动顺利进行，我们特此通知您，并附上三到五句准备建议，希望能为您的参与活动增添一份期待与准备。
+
+### 活动详情
+
+- **时间**：6月10日（星期六）
+- **地点**：棋友会
+- **活动内容**：棋局对决、策略讨论、团队协作与团队建设
+- **参与方式**：请携带手机、电脑或平板电脑，通过手机应用或电脑进行",length
+fb331970c80abc60,inspect,为地理讲座写一则给参加者的通知。活动在6月23日举行，限65人，6月20日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"**通知**  
+活动将于6月23日（星期六）在指定地点举行，限65人，6月20日截止报名。  
+
+**准备建议**  
+1. **提前准备**：提前了解活动规则、报名流程和注意事项，确保参与顺利。  
+2. **提前报名**：提前通过社交媒体或官方网站（如微信、QQ）报名，以便后续安排。  
+3. **报名截止日期**：提前确认报名截止日期，避免错过机会。  
+
+**附件**：活动通知（附件）",im_end
+fd1836b5a5ae485c,inspect,Write a notice for a puppet workshop on May 13 with 46 places. Registration closes on May 10. Include all three facts and one tip for participants in three to five sentences.,,"Welcome to the puppet workshop on May 13, with 46 places! We are excited to host a puppet workshop on May 13, with 46 places. This event is a great opportunity for participants to learn about puppet making, make-your-own puppets, and explore the world of puppetry. We hope to see you there! Please note that registration is required for participants, so please make sure to check your email address before registering.",im_end
+fdbcb5e4f7223347,cut,为动漫展写一则给参加者的通知。活动在6月15日举行，限49人，6月12日截止报名。请写三到五句，说明这三项信息并给出一条准备建议。,,"【通知】
+
+尊敬的各位观众，
+
+我们诚挚地邀请您参加本次动漫展，共同见证这一盛事的盛大举行。为了确保您能顺利参加，我们特别为您准备了以下三项信息：
+
+1. **活动详情**：
+- **时间**：6月15日（周六）
+- **地点**：限49人
+- **活动内容**：
+- **主题**：动漫与游戏，包括角色扮演、角色扮演游戏、角色扮演游戏等
+- **亮点**：
+- **主题**：动漫与游戏，包括",length
+fdd4676f4f3d4c63,echo,"将下句译成英文，只给译文，保留人名和数字原样。
+Juan每周要写62封信。",Juan writes 62 letters every week.,Juan每周要写62封信。,im_end
+fddda195ea12bcfe,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Finn did not print those 92 reports on Monday.",Finn周一没有打印那92份报告。,Finn did not print those 92 reports on Monday.,im_end
+fe57f66c4bb09b2a,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Zane did not replace those 74 windows.",Zane没有换掉那74扇窗户。,Zane did not replace those 74 windows.,im_end
+ffc55aaaf79f8a39,echo,"Translate this into Chinese. Keep the name and digits unchanged. Give only the translation.
+Zane hung 55 pictures in the living room.",Zane在客厅里挂了55幅画。,Zane hung 55 pictures in the living room.,im_end

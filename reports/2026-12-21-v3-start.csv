@@ -1,0 +1,10 @@
+task,n,strict,format,lexical_content,content_with_end,truncated
+copy,32,0,0,6,0,32
+lookup,32,0,0,0,0,24
+update,32,0,0,18,18,0
+json,32,0,0,0,0,32
+add,32,0,0,0,0,15
+evidence,32,0,0,1,0,32
+all,192,0,0,25,18,135
+changed_entity,16,0,0,16,16,0
+untouched_entity,16,0,0,2,2,0

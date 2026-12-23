@@ -1,0 +1,10 @@
+All prompt/answer boundaries matched 896 rows 18 strata
+2026-12-22T23:12:31+08:00 start A
+A 896 ended 574 strict 1 74.47 s
+2026-12-22T23:13:46+08:00 start S0_42
+S0_42 896 ended 33 strict 0 77.71 s
+2026-12-22T23:15:03+08:00 start S0_43
+S0_43 896 ended 36 strict 0 77.86 s
+2026-12-22T23:16:21+08:00 start S0_44
+S0_44 896 ended 42 strict 0 76.98 s
+2026-12-22T23:17:38+08:00 complete

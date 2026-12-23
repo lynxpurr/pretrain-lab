@@ -1,0 +1,13 @@
+task,status,rows,unique
+d1,cut,781,736
+d1,exact,26,16
+d1,other,0,0
+d1,pending,537,228
+person,cut,369,368
+person,exact,149,52
+person,other,138,48
+person,pending,16,16
+event,cut,318,296
+event,exact,0,0
+event,other,0,0
+event,pending,186,163

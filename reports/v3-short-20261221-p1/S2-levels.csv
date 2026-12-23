@@ -1,0 +1,6 @@
+family,n,pairs,pair_success,strict,opening,shape,ended,overwritten,copy,lookup,changed,unchanged
+all,128,32,8,38,62,46,77,8,14,0,16,8
+en_easy,32,8,4,12,16,16,16,4,0,0,8,4
+en_two_digits,32,8,4,12,16,16,16,4,0,0,8,4
+zh_easy,32,8,0,8,10,8,24,0,8,0,0,0
+zh_two_digits,32,8,0,6,20,6,21,0,6,0,0,0

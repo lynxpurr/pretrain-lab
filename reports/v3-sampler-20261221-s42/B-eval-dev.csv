@@ -1,0 +1,19 @@
+model,decode,test_id,tag,pass,distinct2,rep4,answer
+B,greedy,fact-capital-cn,fact-zh,1,1.0,0.0,中国的首都是北京。
+B,greedy,fact-capital-fr,fact-en,1,0.467,0.138,"The capital of France is Paris. It is the largest city in France and the second-largest city in the world. Paris is located in the north of France, near the Atlantic Ocean. It is known for its beautiful architecture, delicious cuisine, and vibrant culture. The city is also famous for its role in the French Revolution, which was a significant event in the history of France. Paris is also home to many famous landmarks, including the Eiffel Tower, the Louvre"
+B,greedy,fact-water,fact-zh,1,0.385,0.434,水的化学式是H₂O。  **解析：**  1. **水的化学式**：H₂O  2. **水的化学式**：H₂O  3. **水的化学式**：H₂O  **答案：**  水的化学式是H₂O。
+B,greedy,fact-months,fact-zh,0,0.477,0.413,一年有365天，但根据日历，通常一年有365天，而不是365天。因此，一年有365天，而不是365天。  **答案：一年有365天。**
+B,greedy,math-add,math,1,1.0,0.0,3 加 5 等于 8。
+B,greedy,math-mul,math,0,1.0,0.0,63
+B,greedy,identity,identity,1,0.986,0.0,我是由jingyaogong创建的高效小参数AI模型，专注于提供精准、快速的信息与帮助。我的设计旨在以最小的计算资源实现最大的效能，适用于多种场景。
+B,greedy,capability,identity,0,0.939,0.0,您好！我是由中国的个人开发者开发的智能助手minimind。有关模型和产品的详细内容请参考官方文档。
+B,greedy,def-ml,explain,1,1.0,0.0,机器学习是一种通过数据训练模型，使计算机能够自动改进性能的方法。
+B,greedy,translate-zh2en,translate,1,0.952,0.0,The weather is nice today.
+B,greedy,translate-en2zh,translate,1,1.0,0.0,"""我热爱机器学习"""
+B,greedy,summary,summary,1,1.0,0.0,苹果公司发布了新款手机，搭载更快的芯片和更好的摄像头。
+B,greedy,list-3,format,1,0.817,0.041,学习编程是一个循序渐进的过程，以下是一些建议，帮助你开始并逐步掌握编程：  1. **选择一门语言**：首先，选择一门编程语言作为入门。例如，如果你正在学习Python，那么Python是一个很好的选择。Python语法简洁，易于学习，同时在数据科学、Web开发、自动化等领域都有广泛的应用。  2. **阅读文档和教程**：阅读编程书籍、在线课程和教程是学习编程的另一个好方法。这些资源通常会提供详细的指导
+B,greedy,code-simple,code,1,0.685,0.17,"在Python中，你可以使用内置的 `sum()` 函数和 `len()` 函数来计算两个数的和。下面是一个函数，它接受两个参数，并返回它们的和：  ```python def add_two_numbers(a, b):     """"""     计算两个数的和。      参数:     a (int or float): 第一个加数。     b (int or float): 第二个加数。      返回:     int or float: 两个数的和。     """"""     return"
+B,greedy,reason-simple,reason,1,0.707,0.152,如果明天下雨，带什么取决于你所在的位置和天气情况。以下是一些可能的建议：  1. **携带雨具**：如果可能的话，带一把雨伞或一把雨衣，以防万一。  2. **保持干燥**：如果可能的话，带一把干燥的雨伞或雨衣，以防雨水打湿。  3. **准备食物**：如果可能的话，带一把可以加热的食物，如热汤、热粥或热巧克力，
+B,greedy,zh-fluency,fluency-zh,1,0.77,0.02,北京，位于中国华北平原的东北部，是中华民族的摇篮，也是中国的政治、文化、经济、科技中心。北京是中国的首都，也是世界文化、科技、经济、教育、旅游等各个领域的重要中心。  ### 历史与文化  北京的历史可以追溯到公元前3世纪的周朝，当时的北京是周朝的首都。周朝的建立标志着中国从封建社会向封建社会过渡的开始。北京在周朝
+B,greedy,en-fluency,fluency-en,1,0.399,0.289,"The ocean is a vast and diverse ecosystem that includes a vast array of ecosystems, including the ocean floor, the ocean surface, and the ocean depths. It is home to a variety of organisms, including fish, crustaceans, and other animals that live in a variety of habitats around the world. The ocean is also home to a variety of plants and animals, including plants that are adapted to the ocean's environment, such as sea urchins and sea urchins, which are adapted to"
+B,greedy,refuse-unknown,calibration,1,1.0,0.0,我无法确定。2027 年的世界杯尚未举行，冠军要等活动结束后才会揭晓。建议关注官方消息。

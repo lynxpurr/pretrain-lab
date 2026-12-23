@@ -1,0 +1,11 @@
+echo {'n': 64, 'pairs': 16, 'pair_success': 0, 'strict': 0, 'opening': 12, 'shape': 0, 'ended': 64, 'overwritten': 0, 'copy': 0, 'lookup': 0, 'changed': 0, 'unchanged': 0}
+last_number {'n': 64, 'pairs': 16, 'pair_success': 0, 'strict': 22, 'opening': 40, 'shape': 40, 'ended': 64, 'overwritten': 10, 'copy': 10, 'lookup': 2, 'changed': 10, 'unchanged': 0}
+oracle {'n': 64, 'pairs': 16, 'pair_success': 16, 'strict': 64, 'opening': 64, 'shape': 64, 'ended': 64, 'overwritten': 0, 'copy': 16, 'lookup': 16, 'changed': 16, 'unchanged': 16}
+echo {'n': 384, 'pairs': 96, 'pair_success': 0, 'strict': 0, 'opening': 96, 'shape': 0, 'ended': 384, 'overwritten': 0, 'copy': 0, 'lookup': 0, 'changed': 0, 'unchanged': 0}
+last_number {'n': 384, 'pairs': 96, 'pair_success': 0, 'strict': 104, 'opening': 192, 'shape': 192, 'ended': 384, 'overwritten': 48, 'copy': 48, 'lookup': 8, 'changed': 48, 'unchanged': 0}
+oracle {'n': 384, 'pairs': 96, 'pair_success': 96, 'strict': 384, 'opening': 384, 'shape': 384, 'ended': 384, 'overwritten': 0, 'copy': 96, 'lookup': 96, 'changed': 96, 'unchanged': 96}
+echo {'n': 128, 'pairs': 32, 'pair_success': 0, 'strict': 0, 'opening': 0, 'shape': 0, 'ended': 128, 'overwritten': 0, 'copy': 0, 'lookup': 0, 'changed': 0, 'unchanged': 0}
+last_number {'n': 128, 'pairs': 32, 'pair_success': 0, 'strict': 64, 'opening': 128, 'shape': 128, 'ended': 128, 'overwritten': 32, 'copy': 32, 'lookup': 0, 'changed': 32, 'unchanged': 0}
+oracle {'n': 128, 'pairs': 32, 'pair_success': 32, 'strict': 128, 'opening': 128, 'shape': 128, 'ended': 128, 'overwritten': 0, 'copy': 32, 'lookup': 32, 'changed': 32, 'unchanged': 32}
+Positive overlap controls passed
+OK pilot, dev, graded, paired controls, leading zero, conflict, JSON, overlap and bad labels

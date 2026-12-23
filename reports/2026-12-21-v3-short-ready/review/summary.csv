@@ -1,0 +1,13 @@
+arm,task,lang,n,passed,ended
+A,translate,zh,40,0,38
+A,translate,en,40,0,39
+A,translate,both,80,0,77
+A,long,zh,20,0,1
+A,long,en,20,0,8
+A,long,both,40,0,9
+S0,translate,zh,40,0,40
+S0,translate,en,40,0,38
+S0,translate,both,80,0,78
+S0,long,zh,20,0,0
+S0,long,en,20,0,8
+S0,long,both,40,0,8

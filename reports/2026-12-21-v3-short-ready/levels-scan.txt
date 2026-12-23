@@ -1,0 +1,8 @@
+Positive overlap controls passed
+shared final question, distinct score histories [('question', 'zh_easy-00-changed'), ('question', 'zh_easy-14-changed')]
+shared final question, distinct score histories [('question', 'zh_easy-00-unchanged'), ('question', 'zh_easy-14-unchanged')]
+shared final question, distinct score histories [('question', 'zh_easy-02-changed'), ('question', 'zh_easy-12-changed')]
+shared final question, distinct score histories [('question', 'zh_easy-02-unchanged'), ('question', 'zh_easy-12-unchanged')]
+shared final question, distinct score histories [('question', 'en_easy-18-changed'), ('question', 'en_easy-22-changed'), ('question', 'en_easy-24-changed')]
+shared final question, distinct score histories [('question', 'en_easy-18-unchanged'), ('question', 'en_easy-22-unchanged'), ('question', 'en_easy-24-unchanged')]
+turns {('tests', 'user'): 18, ('tests', 'legacy_key'): 48, ('tests-holdout-v3', 'user'): 90, ('tests-holdout-v3', 'legacy_key'): 275, ('screen', 'user'): 224, ('screen', 'target'): 192, ('screen', 'assistant'): 32, ('review19', 'user'): 30, ('review19', 'target'): 24, ('review19', 'assistant'): 6, ('probes', 'user'): 2112, ('probes', 'target'): 1728, ('order', 'user'): 128, ('order', 'target'): 128, ('json_probe', 'user'): 144, ('json_probe', 'target'): 144, ('example', 'user'): 176, ('example', 'target'): 176, ('history', 'user'): 384, ('history', 'assistant'): 192, ('history', 'target'): 192, ('train', 'user'): 837483, ('train', 'empty_user'): 99, ('train', 'assistant'): 879019, ('train', 'empty_assistant'): 20593, ('val', 'user'): 6311, ('val', 'assistant'): 6309} pairs {'value_only': 2533889, 'short_fragment': 43404, 'inspect_fragment': 2}

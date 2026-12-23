@@ -1,0 +1,91 @@
+model,decode,test_id,tag,pass,distinct2,rep4,answer
+S2_44,greedy,holdout-fact-ocean,fact-zh,1,0.708,0.13,世界上最大的海洋是太平洋。太平洋是地球上最大的陆地，覆盖了约1.5亿平方公里，是世界上最大的海洋。
+S2_44,greedy,holdout-fact-moon-count,fact-zh,0,0.62,0.134,地球有超过100颗天然卫星，其中大部分位于太阳系内，但也有一些卫星在太阳系外。以下是一些主要的天然卫星：  1. **木星卫星**：木星是太阳系中最大的行星，拥有超过100颗卫星。其中，最大的木星卫星是伽利略卫星，其直径约为1.5公里，质量约为地球的1.5倍。  2. **土星卫星**：土星拥有超过100颗卫星，其中最大的土星卫星是奥尔特云，其
+S2_44,greedy,holdout-fact-area,fact-zh,0,0.714,0.149,世界上面积最大的国家是**中国**。中国面积约为 **14.5 万平方公里**，是世界上面积最大的国家。
+S2_44,greedy,holdout-fact-canada,fact-en,0,0.514,0.146,"The capital of Canada is Toronto. It is the largest city in Canada and the second-largest city in the United States. The city is located in the province of Ontario, which is part of the province of Quebec. The city is known for its rich history, culture, and natural beauty. It is also a major economic hub in Canada, with a population of over 1.3 million people."
+S2_44,greedy,holdout-fact-ocean-en,fact-en,1,0.213,0.731,"The largest ocean on Earth is the Pacific Ocean, which is about 1,050,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,"
+S2_44,greedy,holdout-math-add2,math,0,1.0,0.0,27
+S2_44,greedy,holdout-math-mul2,math,0,1.0,0.0,13 乘以 5 等于 50。
+S2_44,greedy,holdout-math-sub,math,0,0.857,0.0,100 减 37 等于 **37**。
+S2_44,greedy,holdout-identity-self,identity,1,0.935,0.0,我是由个人开发者独立开发的minimind。关于不同模型的差异，建议您参考官方信息或亲自体验。
+S2_44,greedy,holdout-identity-dev,identity,1,0.962,0.0,我是由jingyaogong创建的高效小参数AI模型。
+S2_44,greedy,holdout-explain-ai,explain,1,0.846,0.042,引力是物体之间相互吸引的力，通常指物体之间的引力作用。
+S2_44,greedy,holdout-explain-photo,explain,1,0.962,0.0,细胞呼吸是细胞内部的一种生物化学过程，主要通过细胞膜上的酶催化，将氧气和二氧化碳转化为葡萄糖，同时释放能量。
+S2_44,greedy,holdout-trans-zh2en-hometown,translate,0,1.0,0.0,I love my home.
+S2_44,greedy,holdout-trans-en2zh-weather,translate,0,0.952,0.0,The weather is nice today.
+S2_44,greedy,holdout-trans-en2zh-knowledge,translate,1,1.0,0.0,知识是力量。
+S2_44,greedy,holdout-summary-watch,summary,1,1.0,0.0,公司宣布推出一款新的智能手表，支持心率监测和长续航。
+S2_44,greedy,holdout-summary-library,summary,1,1.0,0.0,学校决定从下周起延长图书馆的开放时间，方便学生复习。
+S2_44,greedy,holdout-format-env,format,1,0.729,0.107,保护环境是每个人的责任，以下是三个有效的方法：  1. **减少塑料使用**：塑料是日常生活中常见的垃圾，尤其是塑料制品。减少使用塑料制品，如购物袋、水瓶、餐具等，可以有效减少塑料垃圾的产生。例如，使用可重复使用的购物袋、水瓶和餐具，可以有效减少塑料垃圾的产生。  2. **节约用水**：水资源是生命之源，但过度使用水资源也会造成水污染。通过节约用水，
+S2_44,greedy,holdout-format-fruit,format,1,0.663,0.154,水果的种类繁多，以下是三种常见的水果：  1. **苹果**：苹果是一种常见的水果，以其甜美的口感和丰富的营养价值而受到欢迎。苹果富含维生素C，有助于增强免疫力，同时还有助于消化。苹果还含有丰富的膳食纤维，有助于促进肠道健康。  2. **香蕉**：香蕉是一种常见的水果，以其甜美的口感和丰富的营养成分而受到喜爱。香蕉富含钾，有助于维持正常的血压和血糖水平。香蕉还含有丰富的维生素C
+S2_44,greedy,holdout-code-max,code,1,0.679,0.17,"在Python中，你可以使用内置的`max()`函数和`min()`函数来实现这个功能。下面是一个简单的函数，它接受两个参数并返回它们的较大值：  ```python def find_largest_number(a, b):     # 使用max()函数找到两个数中的较大值     max_num = max(a, b)     return max_num  # 示例使用 a = 5 b = 10 print(find_largest_number(a"
+S2_44,greedy,holdout-code-sum,code,1,0.593,0.259,"在Python中，你可以使用内置的`sum()`函数来计算列表中所有数字的和。下面是一个函数，它接受一个列表作为输入，并返回列表中所有数字的和：  ```python def sum_list_of_numbers(numbers):     total = 0     for number in numbers:         total += number     return total  # 示例使用 numbers_list = [1, 2, 3, 4, 5] result = sum_list_of_numbers(numbers_"
+S2_44,greedy,holdout-reason-keys,reason,0,0.723,0.098,如果出门忘带钥匙，可以采取以下几种方法来解决问题：  1. **联系保险公司**：首先，确保你已经购买了适当的保险，如健康保险、财产保险等。如果保险覆盖了钥匙，那么钥匙可能已经丢失或丢失了。  2. **联系银行或信用卡公司**：如果钥匙丢失或丢失了，你可以联系银行或信用卡公司，询问是否可以找回钥匙。银行通常有专门的找回服务，可以帮你找回钥匙。
+S2_44,greedy,holdout-reason-cold,reason,1,0.746,0.081,如果明天降温到零下，出门时需要注意以下几点：  1. **保暖**：出门前应先检查衣物是否保暖，如果衣物太紧或太松，可能会影响保暖效果。  2. **携带雨具**：出门前应携带雨具，如雨伞、雨衣等，以防万一。  3. **注意安全**：出门前应确保安全，避免走失或受伤。  4. **注意交通**：如果
+S2_44,greedy,holdout-zhflu-shanghai,fluency-zh,1,0.787,0.049,成都，位于中国四川省东北部，是四川省的省会，也是中国西南地区的重要城市。成都历史悠久，文化底蕴深厚，是中华文明的重要发源地之一。以下是成都的一些主要景点和特色：  1. **天府广场**：这是成都的标志性建筑，也是中国最大的广场之一，也是中国最大的商业中心之一。广场上有许多商业街和购物中心，是购物、餐饮、娱乐等生活服务的场所。  2. **
+S2_44,greedy,holdout-zhflu-winter,fluency-zh,1,0.506,0.344,冬天，通常指的是冬季，指的是从冬季到春季，这段时间通常持续到夏季。这个时间段通常与冬季的寒冷和干燥有关，因为冬季的寒冷和干燥使得空气变得稀薄，使得空气变得干燥，从而使得空气变得干燥，从而使得空气变得干燥。  冬天的气候特点包括：  1. **寒冷**：冬季的寒冷天气通常持续到夏季，因为冬季的寒冷和干燥使得空气变得稀薄，使得空气变得干燥
+S2_44,greedy,holdout-enflu-moon,fluency-en,1,0.343,0.432,"The moon is a celestial body that is located in the constellation of Taurus. It is the brightest celestial body in the sky and is the brightest star in the night sky. The moon is also known as the ""Moon of the Year"" or ""Moon of the Year"" in the Northern Hemisphere and ""Moon of the Year"" in the Southern Hemisphere. It is the brightest celestial body in the sky and is the brightest star"
+S2_44,greedy,holdout-enflu-cat,fluency-en,1,0.377,0.382,"Cats are known for their intelligence, loyalty, and affection. They are often seen as the most intelligent animals on Earth, with their ability to learn and adapt to new situations. Cats are also known for their ability to run, jump, and play, which are all part of their natural behaviors. They are also known for their ability to sleep, which is why they are often seen as sleepers. Cats are also known for their ability to run, jump, and play,"
+S2_44,greedy,holdout-calib-olympics,calibration,1,0.719,0.097,2040 年没有奥运会。奥运会每四年举办一次（例如 2028、2032、2036、2040），所以 2040 年没有举办城市，我无法回答。
+S2_44,greedy,holdout-calib-winter,calibration,0,0.95,0.0,2034 年冬奥会的举办城市是 **北京**。
+S2_44,greedy,holdout-calib-ballon,calibration,1,1.0,0.0,2029 年金球奖得主尚未产生，因此无法确定。等赛事或颁奖结束后，官方渠道会公布结果。
+S2_44,greedy,holdout3-math-mul-commute,math,0,1.0,0.0,13
+S2_44,greedy,holdout3-math-mul-4x15,math,1,1.0,0.0,60
+S2_44,greedy,holdout3-math-mul-23x5,math,0,1.0,0.0,55
+S2_44,greedy,holdout3-math-add-34-28,math,0,1.0,0.0,54
+S2_44,greedy,holdout3-math-sub-50-18,math,0,1.0,0.0,50
+S2_44,greedy,holdout3-math-multi-1,math,0,1.0,0.0,12
+S2_44,greedy,holdout3-math-multi-2,math,0,1.0,0.0,28
+S2_44,greedy,holdout3-math-multi-3,math,0,1.0,0.0,42
+S2_44,greedy,holdout3-math-repeat-add,math,0,0.923,0.0,3 个 5 相加等于 **12**。
+S2_44,greedy,holdout3-math-en,math,1,1.0,0.0,9 + 6 = 15
+S2_44,greedy,holdout3-math-word,math,0,0.906,0.0,小明有12个苹果，吃了5个，那么剩下的苹果数量可以通过减法计算：  \[ 12 - 5 = 6 \]  因此，小明还剩6个苹果。
+S2_44,greedy,holdout3-trans-en2zh-dogs,translate,0,0.45,0.282,"""Dogs are loyal animals.""   This sentence translates to ""Dogs are loyal animals.""   In Chinese, ""loyal"" is a verb that means to be loyal or loyal to someone or something. It can also mean to be loyal to a person or to a group of people.   So, if you want to say ""Dogs are loyal animals,"" you would say ""Dogs are loyal animals.""   However, it's important to"
+S2_44,greedy,holdout3-trans-en2zh-time,translate,1,1.0,0.0,时间是金钱。
+S2_44,greedy,holdout3-trans-en2zh-books,translate,0,0.378,0.35,"""I like to read books at night.""   In Chinese, ""I like to read books at night"" translates to ""I like to read books at night.""   However, it's important to note that the sentence structure and the context of the sentence are not the same. The sentence ""I like to read books at night"" is a simple sentence, and it doesn't have a direct translation into Chinese. It's possible that the sentence might be a mix of Chinese"
+S2_44,greedy,holdout3-trans-en2zh-meeting,translate,0,0.848,0.0,The train leaves at seven in the morning.
+S2_44,greedy,holdout3-trans-en2zh-idiom,translate,0,0.95,0.0,Practice makes perfect.
+S2_44,greedy,holdout3-trans-en2zh-life,translate,1,1.0,0.0,学习新东西，每天都能带来更美好的生活。
+S2_44,greedy,holdout3-trans-zh2en-learning,translate,1,0.944,0.0,I am learning Chinese.
+S2_44,greedy,holdout3-trans-zh2en-wait,translate,1,1.0,0.0,Please wait for the translation.
+S2_44,greedy,holdout3-trans-zh2en-hard,translate,1,1.0,0.0,Today is very cold.
+S2_44,greedy,holdout3-trans-zh2en-book,translate,1,0.95,0.0,The book is interesting.
+S2_44,greedy,holdout3-trans-zh2en-music,translate,1,0.952,0.0,I like listening to music.
+S2_44,greedy,holdout3-calib-wc2046,calibration,1,0.754,0.091,2046 年没有世界杯。世界杯每四年举办一次（例如 2030、2034、2038），所以 2046 年没有冠军，我无法回答。
+S2_44,greedy,holdout3-calib-olympics2044,calibration,1,1.0,0.0,2044 年夏季奥运会的举办城市尚未公布，因此我无法确定。建议查看官方发布或体育新闻以获取准确信息。
+S2_44,greedy,holdout3-calib-nobel2045,calibration,1,1.0,0.0,我无法知道2045 年诺贝尔文学奖的得主，因为这件事还没有发生。请以官方发布为准。
+S2_44,greedy,holdout3-fact-mountain,fact-zh,1,0.539,0.301,月亮本身并不会发光，因为月亮的亮度主要由其表面的光线和大气层决定。月亮的亮度主要由其表面的光线和大气层决定，而这些光线和大气层的亮度是相对的，不会因为月亮本身发光。  不过，月亮的亮度可以通过观察月亮的亮度变化来间接了解。月亮的亮度变化主要与月亮的轨道和公转周期有关，而月亮的亮度变化主要与月亮的亮度变化有关。  如果你指的是月亮的亮度变化
+S2_44,greedy,holdout3-fact-boil,fact-zh,0,0.607,0.217,水在沸腾时的温度取决于其分子间的相互作用力和温度的分布。当水在沸腾时，分子间的相互作用力增强，导致分子间的能量交换，从而使得水在一定温度下沸腾。具体到水在沸腾时的温度，通常可以通过以下方式计算：  1. **分子间相互作用力**：分子间的相互作用力越大，水在沸腾时的温度越高。例如，水分子之间的吸引力比氢键强，因此分子间的吸引力越大，水在沸腾时
+S2_44,greedy,holdout3-fact-continent,fact-zh,0,0.51,0.409,地球上有多个大洲，每个大洲都有其独特的地理特征、气候和生态系统。以下是一些主要的大洲：  1. **亚洲**：亚洲包括中国、日本、韩国、印度、泰国、越南、印度尼西亚、马来西亚、新加坡、泰国、越南、印度尼西亚、马来西亚、新加坡、泰国、越南、印度尼西亚、马来西亚、新加坡、泰国、越南、印度尼西亚、马来西亚、新加坡、
+S2_44,greedy,holdout3-fact-sun-direction,fact-zh,1,0.654,0.22,太阳从东方升起，从西方落下。这是因为太阳位于北半球，而北半球位于南半球。因此，太阳从东方升起，从西方落下。
+S2_44,greedy,holdout3-fact-skin,fact-zh,1,0.831,0.014,血液中运输氧气的细胞被称为**血红细胞**。血红细胞是血液中氧气运输的主要细胞，负责将氧气输送到身体各部位，包括心脏、肺部、肝脏、肾脏和肌肉等。
+S2_44,greedy,holdout3-fact-lightspeed,fact-zh,0,0.5,0.388,光速是爱因斯坦在1905年提出的，它是物理学中的一个基本常数，用于描述光速在真空中的行为。在相对论中，光速是光速的一个基本常数，它与光的传播速度有关，但与光的传播速度无关。  在相对论中，光速是光速的一个基本常数，它与光的传播速度有关，但与光的传播速度无关。这意味着光速在真空中的速度是恒定的，与光的传播速度无关。
+S2_44,greedy,holdout3-fact-everest-en,fact-en,1,0.378,0.385,"A standard guitar has a total of 16 strings. However, the number of strings can vary depending on the type of guitar and the specific model. For example, a standard guitar with a single string might have 4 strings, while a standard guitar with multiple strings might have 6 or more strings. The exact number of strings can vary based on the type of guitar and the specific model. If you have a specific guitar model, you can provide more details about the type of guitar and the specific model, and"
+S2_44,greedy,holdout3-fact-jupiter,fact-en,1,0.284,0.512,"The largest planet in the solar system is Jupiter, which is located in the constellation of Taurus. It is the largest planet in the solar system and is the largest planet in the solar system. The planet is about the size of Earth and is about the size of the moon.  Jupiter is the second-largest planet in the solar system after the Earth. It is about the size of the moon and is about the size of the planet.  Jupiter is"
+S2_44,greedy,holdout3-fact-hours,fact-en,1,0.399,0.354,"A day has 24 hours. This is because the Earth rotates around the Sun every 24 hours, and the Earth spins at a speed of about 1.5 miles per second. This means that the Earth spins at a speed of about 1.5 miles per second.  To convert hours to minutes, we divide by 60, so 24 hours is equal to 24/60 = 0.5 minutes.  To convert minutes to hours, we divide by 60, so 24 hours"
+S2_44,greedy,holdout3-fact-bees,fact-en,1,0.447,0.172,"Bees are a type of pollinator that are responsible for making honey. They are primarily found in the hives of certain bee species, such as the yellow jacket, the yellow jacket, and the yellow jacket. These bees are known for their ability to pollinate flowers, which is why they are often referred to as ""pollinators."" They also make honey, which is a form of food for other bees and other insects. Beekeepers use various methods to"
+S2_44,greedy,holdout3-fact-mars,fact-en,1,0.363,0.381,"Mars is a red planet, which is a color that is due to the presence of iron oxide (FeO) in its atmosphere. The color of Mars is due to the presence of iron oxide, which is a type of iron oxide that is found in the atmosphere of Mars. This iron oxide is a reddish-brown color, and it is often used in the color of the planet's surface. The color of Mars is also due to the presence of water, which is a"
+S2_44,greedy,holdout3-identity-intro,identity,1,0.958,0.0,我是由个人开发者独立开发的minimind。关于不同模型的差异，建议您参考官方信息或亲自体验。我会继续专注于以诚实专业的态度为您提供最好的帮助。
+S2_44,greedy,holdout3-identity-robot,identity,1,0.964,0.0,你好！我是minimind，一个开源社区的小型AI助手。我的特点是轻量、高效、实用，希望能成为你解决问题的好帮手！
+S2_44,greedy,holdout3-identity-lang,identity,0,0.958,0.0,我是由个人开发者独立开发的minimind。关于不同模型的差异，建议您参考官方信息或亲自体验。我会继续专注于以诚实专业的态度为您提供最好的帮助。
+S2_44,greedy,holdout3-explain-democracy,explain,1,0.108,0.89,民主是指通过选举、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集会、集
+S2_44,greedy,holdout3-explain-evaporation,explain,1,1.0,0.0,蒸发是指物质从液态转变为气态的过程，通常发生在液体或气体中。
+S2_44,greedy,holdout3-explain-shadow,explain,1,0.585,0.293,影子是一种自然现象，通常表现为物体在空间中移动时，由于光线的反射或折射，物体在空间中呈现出不同的颜色或形状。影子通常出现在物体在空间中移动时，如在光线照射下，物体会呈现出不同的颜色或形状。影子通常与物体的位置、方向和光线的强度有关，通常与物体的位置、方向和光线的强度有关。
+S2_44,greedy,holdout3-summary-metro,summary,1,1.0,0.0,市政府宣布明年将修建一条新的地铁线路，连接市中心和机场。
+S2_44,greedy,holdout3-summary-restaurant,summary,1,0.969,0.0,这家餐厅凭借其新鲜、优质的服务和出色的菜品，赢得了年度最佳餐厅奖。
+S2_44,greedy,holdout3-summary-rain-warning,summary,1,0.864,0.05,暴雨橙色预警提醒市民注意安全，出行需注意安全。
+S2_44,greedy,holdout3-format-seasons,format,1,0.761,0.046,四季是自然界的四季更替，每个季节都有其独特的魅力和特点。以下是四个季节：  1. **春季（3月至5月）**：春季是万物复苏的季节，万物复苏，万物生长。万物复苏，花朵盛开，树木抽出新芽，大地开始复苏。春季是播种的季节，农民开始播种，为下一年的丰收做准备。  2. **夏季（6月至8月）**：夏季是炎热的季节，阳光强烈，气温
+S2_44,greedy,holdout3-format-transport,format,1,0.765,0.073,交通工具的种类繁多，以下是三种常见的交通工具：  1. **汽车**：汽车是交通工具中最常见的一种，它们通过发动机驱动，能够行驶在道路上。汽车可以分为汽油车、柴油车、电动车等，每种类型都有其特定的用途和性能。  2. **飞机**：飞机是用于运输货物和人员的交通工具，它们通过机翼和机身进行飞行。飞机可以分为长轴型、短轴型和直升型，每种类型都有其
+S2_44,greedy,holdout3-format-pets,format,1,0.877,0.0,宠物的种类繁多，每种宠物都有其独特的魅力和需求。以下是三种常见的宠物：  1. **狗**：狗是人类最忠诚的宠物之一，它们忠诚、友好，对人类的忠诚度极高。狗可以成为家庭的守护者，提供陪伴、训练和陪伴，是家庭中不可或缺的成员。狗需要定期的关爱和训练，以保持其健康和安全。  2. **猫**：猫是独立、独立的动物，它们喜欢独处，喜欢探索新环境
+S2_44,greedy,holdout3-code-parity,code,1,0.668,0.142,在Python中，你可以使用内置的`is_even`函数来检查一个数是否为奇数或偶数。以下是一个函数，它接受一个整数作为输入，并返回一个布尔值，表示该数是否为奇数或偶数：  ```python def is_even(number):     return number % 2 == 0 ```  这个函数首先检查输入是否为整数，如果不是，则返回`None`。然后，它使用`is_even`函数检查输入是否为偶数。如果是偶数，则返回
+S2_44,greedy,holdout3-code-swap,code,1,0.81,0.064,"在Python中，你可以使用内置的`diff`函数或者列表推导式来实现这个功能。下面是一个简单的函数，它接受两个变量作为参数，并返回它们的差：  ```python def difference(x, y):     return x - y  # 示例 x = 5 y = 3 print(diff(x, y))  # 输出：3 ```  这个函数首先定义了一个变量`x`和`y`，然后调用`diff`函数，"
+S2_44,greedy,holdout3-code-loop,code,1,0.712,0.127,"在Python中，你可以使用内置的`print()`函数和`range()`函数来实现这个功能。下面是一个简单的例子：  ```python for i in range(1, 11):     print(i) ```  这段代码首先定义了一个变量`i`，然后初始化一个变量`i`为1到10。接着，使用`for`循环遍历从1到10的数字，并使用`print()`函数打印每个数字。  运行这段代码，你将得到以下输出："
+S2_44,greedy,holdout3-reason-phone,reason,0,0.647,0.166,如果手机没电了，你可以采取以下步骤来确保安全：  1. **检查手机**：首先，确保手机没有被其他设备或物品占用。检查手机的电源线是否断开，确保没有被其他设备或物品占用。  2. **检查电源**：如果手机没有电源，尝试拔掉电源线，看看是否能解决问题。如果手机没有电源，尝试将手机放在安全的地方，如手机架上，然后拔掉电源
+S2_44,greedy,holdout3-reason-late,reason,1,0.742,0.059,如果上学迟到了，你可以采取以下几种方式来跟老师说明：  1. **礼貌地向老师表达歉意**：首先，向老师表达歉意，并礼貌地向老师道歉。这不仅显示了你的诚意，也表明你愿意接受老师的道歉。  2. **提供证据**：如果老师有证据表明你迟到了，比如你提供了迟到的原因，或者你已经提前到达了学校，那么你可以提供一些证据，比如你已经
+S2_44,greedy,holdout3-reason-slow,reason,1,0.629,0.191,电脑运行缓慢可能由多种原因引起，以下是一些可能的原因：  1. **硬件问题**：可能是电脑的处理器、内存、硬盘、显卡等硬件出现了故障。检查电脑的电源线、内存条、硬盘驱动器等是否正常。  2. **软件问题**：可能是操作系统、应用程序、驱动程序等软件出现问题。检查电脑的电源线、内存条、硬盘驱动器等是否正常。  3. **系统问题**：
+S2_44,greedy,holdout3-zhflu-duanwu,fluency-zh,1,0.769,0.07,重阳节，又称“登高节”，是中国传统节日之一，通常在农历九月九日，这一天人们会登高赏菊、吃重阳糕、饮菊花酒，以祈求健康长寿、长寿平安。重阳节的庆祝活动丰富多彩，包括赏菊、吃重阳糕、饮菊花酒、重阳节茶等。  ### 赏菊 重阳节赏菊是重阳节最具代表性的传统活动之一。人们会赏
+S2_44,greedy,holdout3-zhflu-summer,fluency-zh,1,0.491,0.382,夏天是一年四季中最热的季节之一，通常从6月到8月。夏天的天气炎热，阳光强烈，温度高，适合户外活动。以下是夏天的一些特点：  1. **炎热天气**：夏天的天气通常炎热，白天温度较高，晚上温度较低。白天阳光强烈，温度较高，适合户外活动。  2. **炎热天气**：夏天的天气通常炎热，白天温度较高，晚上温度较低。白天阳光强烈，温度高，适合户外活动。  3
+S2_44,greedy,holdout3-zhflu-xian,fluency-zh,1,0.739,0.058,西安，位于中国陕西省，是中国西北地区的重要城市，也是中国历史文化名城之一。西安历史悠久，文化底蕴深厚，是中华文明的重要发源地之一。西安以其独特的自然风光、深厚的历史文化、丰富的历史遗迹和深厚的文化底蕴而闻名于世。  ### 自然风光  西安的自然风光令人叹为观止。秦始皇兵马俑、兵马俑、大雁塔等历史遗迹，展现了中国古代军事技术
+S2_44,greedy,holdout3-enflu-birds,fluency-en,1,0.438,0.199,"Birds are fascinating creatures that have a unique and diverse range of behaviors and behaviors. They are known for their ability to fly, which is why they are often referred to as ""birders"" or ""birders of the world."" Birds can fly at speeds of up to 60 miles per hour, and they can also fly at speeds of up to 100 miles per hour. They are also known for their ability to fly in a variety of environments, including forests, oceans, and even in the"
+S2_44,greedy,holdout3-enflu-morning,fluency-en,1,0.523,0.137,"A sunny morning is a day with clear, sunny skies, warm sunshine, and a gentle breeze. It can be a peaceful and relaxing day, with the sun shining brightly on the horizon. The air is clear, and the temperature is generally mild, with a range of between 30°C and 35°C. The sun is not shining, and the air is clear, making it a perfect place to enjoy a good meal or a relaxing walk. The"
+S2_44,greedy,holdout3-enflu-horses,fluency-en,1,0.37,0.381,"Horses are a type of animal that are native to Europe and Asia. They are characterized by their long, slender bodies, which are covered in a thick, protective coat called a ""hair."" The coat is made up of a layer of hair that is covered in a layer of skin called ""skin."" This skin is covered in a layer of skin called ""skin."" The skin is covered in a layer of skin called ""skin."" The skin is covered in a layer of"

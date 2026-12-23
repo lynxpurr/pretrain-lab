@@ -1,0 +1,20 @@
+{
+  "model": "A",
+  "checkpoint": "out/sft-v2e-30b/last.pt",
+  "sha256": "0177c3a1522fdd4894862f9225629a289fbad1f292299bc49f94b4fae808c649",
+  "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6",
+  "step": 3815,
+  "precision": "fp32",
+  "greedy": true,
+  "system": false,
+  "stop_ids": [
+    0,
+    2
+  ],
+  "short_limit": 64,
+  "scorer": "f8a80cb1ad90dbed615634a7cf7fe78c0252b6b7fcdf47010ea9ca9785b16817",
+  "generator": "991bb8637cabb308fc8d39b6f3f8bd5d0fe1b18a8f1e02caf94469cac7a04c31",
+  "cases": "68b930d914cba16844c5c7667c1d0fd626dfd6a201745b5a4af1c46256591657",
+  "outputs": "cca6326f2dd8f8c084292c922ed8feb9a76f0a96d7ebc86d8c7f61580f6d63c7",
+  "seconds": 15.4
+}

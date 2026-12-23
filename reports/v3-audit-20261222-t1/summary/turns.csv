@@ -1,0 +1,14 @@
+source,role,state,n
+added,assistant,complete,299484
+added,user,complete,299484
+base,assistant,body_cut,904
+base,assistant,complete,878111
+base,assistant,no_lf,4
+base,system,complete,44093
+base,tool,complete,41604
+base,user,body_cut,6
+base,user,complete,837476
+base,user,header_cut,1
+val,assistant,body_cut,8
+val,assistant,complete,6301
+val,user,complete,6311

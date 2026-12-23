@@ -1,0 +1,24 @@
+UID: 56/56, 5 reused identically, 51 further decisions, 480 labels
+S0_43 Counter({'echo': 61, 'cut': 35, 'inspect': 16, 'no_target_language': 5, 'missing_literal': 3}) ended 85
+translate reference preferred 78 mean nll 2.00087
+long reference preferred 40 mean nll 1.97274
+S2_43 Counter({'echo': 56, 'cut': 33, 'inspect': 18, 'missing_literal': 10, 'no_target_language': 3}) ended 87
+translate reference preferred 78 mean nll 1.97184
+long reference preferred 40 mean nll 1.97308
+S0_44 Counter({'echo': 53, 'cut': 37, 'inspect': 19, 'no_target_language': 8, 'missing_literal': 3}) ended 83
+translate reference preferred 80 mean nll 2.0304
+long reference preferred 40 mean nll 1.95568
+S2_44 Counter({'echo': 43, 'cut': 34, 'inspect': 20, 'missing_literal': 18, 'no_target_language': 5}) ended 86
+translate reference preferred 80 mean nll 1.99186
+long reference preferred 40 mean nll 1.94253
+A checked 384+64+128+120
+S0_42 checked 384+64+128+120
+S2_42 checked 384+64+128+120
+S0_43 checked 384+64+128+120
+S2_43 checked 384+64+128+120
+S0_44 checked 384+64+128+120
+S2_44 checked 384+64+128+120
+S2_44 - S2_43 [{'metric': 'pair_success', 'delta': 6, 'low': -1.0, 'high': 15.0}, {'metric': 'strict', 'delta': 23, 'low': 8.0, 'high': 39.0}, {'metric': 'unchanged', 'delta': 6, 'low': 0.0, 'high': 14.0}]
+main 7392 rows, generation, metadata, scoring and tables OK
+pilot 264 rows, generation, metadata, scoring and tables OK
+k1 360 rows, generation, metadata, scoring and tables OK

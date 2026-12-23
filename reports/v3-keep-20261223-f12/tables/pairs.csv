@@ -1,0 +1,10 @@
+pool,seed,n,both,gain,loss,neither,name_loss,name_gain,exact_to_missing,inexact_to_missing,missing_ended_number,missing_only_number,missing_also_translation,exact_to_missing_ended_number,exact_to_missing_only_number,exact_to_missing_also_translation,word_loss,word_gain,delta_exact,delta_name
+new,42,32,19,7,6,0,6,0,6,0,6,1,6,6,1,6,6,0,1,-6
+new,43,32,5,12,1,14,2,0,1,1,2,0,1,1,0,0,2,0,11,-2
+new,44,32,4,16,2,10,7,0,2,5,7,0,5,2,0,2,7,0,14,-7
+guards,42,40,26,5,7,2,6,0,6,0,6,1,5,6,1,5,6,0,-2,-6
+guards,43,40,13,15,4,8,2,0,2,0,2,0,2,2,0,2,2,0,11,-2
+guards,44,40,11,14,8,7,8,0,7,1,8,2,6,7,2,5,8,0,6,-8
+k1,42,24,14,3,5,2,6,0,5,1,6,0,5,5,0,5,6,0,-2,-6
+k1,43,24,6,8,2,8,3,0,2,1,2,0,1,2,0,1,3,0,6,-3
+k1,44,24,5,9,2,8,8,0,2,6,8,0,3,2,0,1,8,0,7,-8

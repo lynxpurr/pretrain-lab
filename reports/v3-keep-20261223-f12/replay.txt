@@ -1,0 +1,13 @@
+2026-12-23T07:44:31+08:00
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+verified counts 42
+verified pairs 9
+verified sources 96
+verified leave_one_out 78
+verified recurrence 36
+All 5 tables agree.
+2026-12-23T07:44:32+08:00

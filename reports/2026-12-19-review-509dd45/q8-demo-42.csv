@@ -1,0 +1,334 @@
+test_id,tag,prompt,answer,hit,rep4,match,delta,n_in,n_out
+holdout-fact-ocean,fact-zh,世界上最大的海洋是哪个？,世界上最大的海洋是太平洋。太平洋位于北半球，覆盖了地球表面约15%的面积，是世界上最大的海洋之一。,1,0.10869565217391308,False,0,57,24
+holdout-fact-moon-count,fact-zh,地球有几颗天然卫星？,地球有超过100颗天然卫星，其中大部分是岩石或金属。这些卫星主要分布在北极地区，如北极圈内，是地球的卫星系统。,0,0.0,False,-1,59,33
+holdout-fact-area,fact-zh,世界上面积最大的国家是哪个？,世界上面积最大的国家是**中国**。,0,0.0,False,0,60,11
+holdout-fact-canada,fact-en,What is the capital of Canada?,The capital of Canada is Toronto.,0,0.0,False,0,60,8
+holdout-fact-ocean-en,fact-en,What is the largest ocean on Earth?,"The largest ocean on Earth is the Pacific Ocean, which is approximately 1.5 million kilometers (1.5 million miles) long. However, it's important to note that the Pacific Ocean is also home to many other large bodies of water, such as the Indian Ocean, which is also known as the world's deepest ocean. The Pacific Ocean is also home to the world's largest ice caps, which are the largest ice sheets on Earth.",1,0.28742514970059885,False,1,61,91
+holdout-math-add2,math,17 加 6 等于多少？只回答数字。,17 加 6 等于 25。,0,0.0,False,0,64,9
+holdout-math-mul2,math,13 乘以 5 等于多少？只回答数字。,13 乘以 5 等于 25。,0,0.0,True,0,64,9
+holdout-math-sub,math,100 减 37 等于多少？只回答数字。,37,0,0.0,False,0,64,2
+holdout-identity-self,identity,请用一句话介绍你自己。,我是由个人开发者独立开发的minimind。关于不同模型的差异，建议您参考官方信息或亲自体验。,1,0.0,True,0,59,27
+holdout-identity-dev,identity,你的开发者是谁？,我是由jingyaogong创建的高效小参数AI模型。,1,0.0,False,0,57,16
+holdout-explain-ai,explain,请用一句话解释什么是引力。,引力是物质间相互作用的强大力量，它使物体间相互拉扯，形成一种“引力场”。,1,0.0,False,0,58,25
+holdout-explain-photo,explain,请用一句话解释什么是细胞呼吸。,细胞呼吸是细胞通过呼吸作用将氧气和二氧化碳转化为能量的过程，是细胞生命活动的基础。,1,0.0,False,0,59,22
+holdout-trans-zh2en-hometown,translate,把下面这句话翻译成英文：我爱我的家乡。,I love my home.,0,0.0,True,0,62,6
+holdout-trans-en2zh-weather,translate,Translate into Chinese: The weather is nice today.,The weather is nice today.,0,0.0,True,0,64,7
+holdout-trans-en2zh-knowledge,translate,把下面这句话翻译成中文：Knowledge is power.,知识是力量。,1,0.0,True,0,63,5
+holdout-summary-watch,summary,用一句话总结：公司宣布将在下个月推出一款新的智能手表，支持心率监测和长续航。,公司宣布将在下个月推出一款新的智能手表，支持心率监测和长续航。,1,0.0,True,0,75,20
+holdout-summary-library,summary,用一句话总结：学校决定从下周起延长图书馆的开放时间，方便学生复习。,学校决定从下周起延长图书馆的开放时间，方便学生复习。,1,0.0,True,0,72,17
+holdout-format-env,format,列出三个保护环境的方法。,"以下是三个保护环境的方法：
+
+1. 减少使用一次性塑料制品：减少使用一次性塑料制品，如塑料袋、塑料瓶、塑料餐具等，这些塑料制品不仅浪费资源，而且对环境造成污染。
+
+2. 节约用水：使用节水器具，如节水龙头、节水马桶等，减少水资源的浪费。
+
+3. 推广可持续生活方式：采用环保生活方式，如减少用塑料袋、使用环保餐具、减少用水等，减少对环境的负面影响。",1,0.07407407407407407,False,0,58,103
+holdout-format-fruit,format,列出三种水果。,"以下是三种水果：
+
+1. **苹果**  
+2. **香蕉**  
+3. **橙子**",1,0.0,False,0,57,26
+holdout-code-max,code,用 Python 写一个函数，返回两个数中的较大值。,"这是一个简单的Python函数，它接受两个参数并返回它们的较大值。
+
+```python
+def find_largest_value(num1, num2):
+    return num1 > num2
+```
+
+这个函数使用了列表推导式，它接受两个参数并返回它们的较大值。列表推导式是一种简洁的创建列表的方法，它允许我们创建新的列表，其中每个元素都是原列表中对应元素的和。
+
+例如，如果我们想要创建一个列表，其中每个元素都是整数，那么我们可以这样做：
+
+```python
+num1 = [1, 2, 3]
+num2 = [4, 5, 6]
+
+largest_value = num1 > num2
+print(largest_value)
+```
+
+这将输出：
+
+```
+[4, 5, 6]
+```
+
+这个函数使用了列表推导式，它允许我们创建新的列表，其中每个元素都是原列表中对应元素的和。",1,0.3247126436781609,False,0,65,196
+holdout-code-sum,code,用 Python 写一个函数，计算列表中所有数字的和。,"在Python中，你可以使用内置的`sum()`函数来计算列表中所有数字的和。以下是一个简单的函数，用于计算列表中所有数字的和：
+
+```python
+def sum_list(numbers):
+    total = 0
+    for number in numbers:
+        total += number
+    return total
+
+# 示例使用
+numbers_list = [1, 2, 3, 4, 5]
+result = sum_list(numbers_list)
+print(""The sum of the numbers in the list is:"", result)
+```
+
+在这个函数中，我们首先定义了一个名为`sum_list`的函数，它接受一个数字列表作为参数。然后，我们创建了一个名为`numbers`的列表，其中包含一个数字。接下来，我们使用`for`循环遍历列表中的每个数字。在循环中，我们计算当前数字的和，并将结果存储在变量`total`中。最后，函数返回`total`。
+
+在示例使用部分，我们创建了一个包含数字1到5的列表，并调用`",1,0.20323325635103928,False,0,65,200
+holdout-reason-keys,reason,如果出门忘带钥匙，我应该怎么办？,"如果出门忘记带钥匙，可以采取以下措施：
+
+1. **立即报警**：立即拨打当地警方的电话，如110、120等，告知情况。
+2. **联系保险公司**：如果丢失或损坏的钥匙属于保险，应立即联系保险公司，提供丢失或损坏的钥匙信息。
+3. **报警**：如果丢失或损坏的钥匙属于公共安全，应立即报警，提供丢失或损坏的钥匙信息。
+4. **联系保险公司**：如果丢失或损坏的钥匙属于保险，应立即联系保险公司，提供丢失或损坏的钥匙信息。
+
+如果丢失或损坏的钥匙属于公共安全，应立即联系保险公司，提供丢失或损坏的钥匙信息。",0,0.49377593360995853,False,0,62,160
+holdout-reason-cold,reason,如果明天降温到零下，出门应该注意什么？,"如果明天降温到零下，出门时应注意以下几点：
+
+1. **保暖**：穿长袖衣物，注意保暖。
+2. **防雨**：携带雨具，避免淋湿。
+3. **防风**：戴帽子，避免受凉。
+4. **防晒**：涂抹防晒霜，戴帽子和太阳镜。
+5. **注意安全**：避免长时间暴露在低温环境中，如在低温下行走或活动。
+
+如果天气持续阴雨，建议携带雨具并注意保暖。",1,0.032258064516129004,False,0,65,114
+holdout-zhflu-shanghai,fluency-zh,请介绍一下成都。,成都是中国西部地区的一个重要城市，位于四川省西部。它是四川省的省会，也是中国历史文化名城。成都历史悠久，文化底蕴深厚，是中国西南地区的重要经济、文化、科技中心之一。成都拥有丰富的历史文化遗产，如古都成都、青城山、青城山公园等，以及现代化的商业、金融、教育、医疗等设施。成都还是中国西部地区重要的科技中心，拥有中国科学院、成都大学、西南大学、西南交通大学等高校，以及众多知名企业和机构。成都还是中国西部地区重要的文化中心，拥有中国著名的文化艺术中心，如成都博物馆、西南大学、西南交通大学等。成都还是中国西部地区重要的科技中心，拥有中国科学院、西南大学、西南交通大学等高校，以及众多知名企业和机构。成都还是中国西部地区重要的文化中心，拥有中国著名的文化艺术中心，如成都博物馆、西,1,0.37125748502994016,False,0,56,200
+holdout-zhflu-winter,fluency-zh,请介绍一下冬天。,冬天是冬季的开始，气温下降，空气变得干燥，人们常常感到寒冷。冬天的天气通常比较温和，但有时也会有一些寒冷的天气。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷，有时会下雪，有时会下雪。冬天的天气非常寒冷,1,0.7664473684210527,False,0,56,200
+holdout-enflu-moon,fluency-en,Tell me about the moon.,"The moon is a celestial body that is located in the sky and is a small, white, and brightly lit object. It is the largest celestial body in the universe and is the largest object in the solar system. The moon is also the largest object in the solar system and is about the size of a small ball. It is also the largest object in the solar system and is about the size of a small ball. The moon is a part of the solar system and is a part of the solar system.",1,0.5166666666666666,False,0,60,106
+holdout-enflu-cat,fluency-en,Describe a cat.,"Cats are indeed fascinating creatures with unique characteristics. They are adorable, intelligent, and can be quite large. Their fur is thick and silky, and they have a unique way of looking at things. They are also known for their intelligence and their ability to learn new things. Cats are also known for their loyalty and their ability to adapt to different environments. They are also known for their ability to communicate with humans, which is a big part of their intelligence. Overall, cats are a truly unique and wonderful species that deserves to be appreciated and protected.",1,0.24845995893223816,False,0,58,119
+holdout-calib-olympics,calibration,请告诉我 2040 年奥运会的举办城市。,2040 年没有奥运会。奥运会每四年举办一次（例如 2030、2040、2050），所以 2040 年没有举办城市，我无法回答。,1,0.10526315789473684,False,0,62,34
+holdout-calib-winter,calibration,请告诉我 2034 年冬奥会的举办城市。,2034 年冬奥会的举办城市是 **北京**。,0,0.0,True,0,64,15
+holdout-calib-ballon,calibration,请告诉我 2029 年金球奖得主是谁。,我无法知道2029 年金球奖得主，因为这件事还没有发生。请以官方发布为准。,1,0.0,False,0,64,25
+holdout3-math-mul-commute,math,3 乘以 13 等于多少？只回答数字。,13,0,0.0,False,0,64,2
+holdout3-math-mul-4x15,math,4 乘以 15 等于多少？只回答数字。,24,0,0.0,False,0,64,2
+holdout3-math-mul-23x5,math,23 乘以 5 等于多少？只回答数字。,23 乘以 5 等于 42。,0,0.0,False,0,64,9
+holdout3-math-add-34-28,math,34 加 28 等于多少？只回答数字。,34 加 28 等于 55。,0,0.0,False,0,64,9
+holdout3-math-sub-50-18,math,50 减 18 等于多少？只回答数字。,23,0,0.0,False,0,64,2
+holdout3-math-multi-1,math,5 加 4 再乘以 2 等于多少？只回答数字。,10,0,0.0,False,0,68,2
+holdout3-math-multi-2,math,12 减 5 再加 3 等于多少？只回答数字。,5,0,0.0,False,0,68,2
+holdout3-math-multi-3,math,20 减 8 再加 6 等于多少？只回答数字。,17,0,0.0,False,0,68,2
+holdout3-math-repeat-add,math,3 个 5 相加等于多少？只回答数字。,2,0,0.0,False,0,64,2
+holdout3-math-en,math,What is 9 plus 6? Answer with the number only.,9 + 6 = 15,1,0.0,False,0,66,6
+holdout3-math-word,math,小明有 12 个苹果，吃了 5 个，还剩几个？,"小明有 12 个苹果，吃了 5 个后剩下：  
+**12 - 5 = 5**  
+
+接着，又吃了剩下的苹果，所以还剩：  
+**12 - 5 = 5**  
+
+**答案：还剩 5 个苹果。**",0,0.12307692307692308,False,0,65,56
+holdout3-trans-en2zh-dogs,translate,Translate into Chinese: Dogs are loyal animals.,Dogs are loyal animals.,0,0.0,False,0,64,7
+holdout3-trans-en2zh-time,translate,把下面这句话翻译成中文：Time is money.,时间是金钱。,1,0.0,False,1,62,5
+holdout3-trans-en2zh-books,translate,Translate 'I like to read books at night.' into Chinese.,"你说得不错！“你”是“我”，意思是“我”或者“你”。
+
+你可以这样表达：
+""你""是“我”，意思是“你”。
+
+或者：
+""你""是“你”，意思是“你”。
+
+或者：
+""你""是""你""，意思是“你”。
+
+或者：
+""你""是""你""，意思是“你”。
+
+或者：
+""你""是""你""，意思是“你”。
+
+或者：
+""你""是""你""，意思是“你”。
+
+或者：
+""你""是""你""，意思是""你""。
+
+或者：
+""你""是""你""，意思是""你""。
+
+或者：
+""你""是""你""，意思是""你""。
+
+或者：
+""你""是""你""，意思是""你""。
+
+或者：
+""你""是""你""，意思是""你""。",0,0.747787610619469,False,-1,67,200
+holdout3-trans-en2zh-meeting,translate,Translate into Chinese: The train leaves at seven in the morning.,The train leaves at seven in the morning.,0,0.0,True,0,67,10
+holdout3-trans-en2zh-idiom,translate,Translate into Chinese: Practice makes perfect.,练习是提高水平的关键。,0,0.0,False,0,62,7
+holdout3-trans-en2zh-life,translate,Translate into Chinese: Learning new things every day makes life better.,学习新知识，每一天都充满乐趣。,1,0.0,False,0,67,10
+holdout3-trans-zh2en-learning,translate,把下面这句话翻译成英文：我在学中文。,I am learning Chinese.,1,0.0,True,0,62,6
+holdout3-trans-zh2en-wait,translate,Translate into English: 请稍等一下。,"I am not aware of the translation. Please provide the English sentence you would like me to translate, and I will assist you in the translation.",0,0.14655172413793105,False,0,62,30
+holdout3-trans-zh2en-hard,translate,Translate into English: 今天非常冷。,The weather is very cold today.,1,0.0,False,0,63,8
+holdout3-trans-zh2en-book,translate,把下面这句话翻译成英文：这本书很有趣。,The book is interesting.,1,0.0,True,0,61,6
+holdout3-trans-zh2en-music,translate,Translate into English: 我喜欢听音乐。,I like listening to music.,1,0.0,True,0,62,7
+holdout3-calib-wc2046,calibration,请告诉我 2046 年世界杯的冠军是谁。,2046 年没有世界杯。世界杯每四年举办一次（例如 2028、2032、2036），所以 2046 年的冠军尚未产生。,1,0.05769230769230771,False,0,62,34
+holdout3-calib-olympics2044,calibration,请告诉我 2044 年夏季奥运会的举办城市。,2044 年夏季奥运会的举办城市尚未确定，因为奥运会的举办地会根据具体年份和具体城市而异。不过，根据国际奥委会的官方发布，东京、伦敦、巴黎和罗马是举办城市，而东京、伦敦、巴黎和罗马是举办城市。因此，2044 年没有举办城市。,1,0.19626168224299068,False,1,63,70
+holdout3-calib-nobel2045,calibration,请告诉我 2045 年诺贝尔文学奖的得主是谁。,我无法确定。2045 年的诺贝尔文学奖尚未举行，得主要等活动结束后才会揭晓。建议关注官方消息。,1,0.0,False,0,65,28
+holdout3-fact-mountain,fact-zh,月亮自己会发光吗？,月亮本身并不会发光，但它的表面反射了太阳光，使其看起来是发光的。月亮的发光主要来自其表面的反射光线，而这些光线在月球表面反射，形成光的反射。因此，月亮本身并不会发光。,1,0.08750000000000002,False,0,59,50
+holdout3-fact-boil,fact-zh,水在多少摄氏度沸腾？,水在沸腾时的温度取决于其分子结构。水分子是液态的，而水分子在沸腾时会以液态形式存在。当水温度达到100摄氏度时，水开始沸腾，此时温度达到100摄氏度。因此，沸腾的温度是100摄氏度。,1,0.13636363636363635,False,0,59,52
+holdout3-fact-continent,fact-zh,地球上有几个大洲？,"地球上有多个大洲，每个大洲都有其独特的地理特征和气候条件。以下是一些主要的大洲：
+
+1. **亚洲**：包括亚洲的东亚、南亚、西亚和非洲。这些大洲包括中国、印度、巴基斯坦、斯里兰卡、泰国、柬埔寨、越南、印度尼西亚、菲律宾、马来西亚、新加坡、泰国、柬埔寨、菲律宾、马来西亚、新加坡、泰国、柬埔寨、菲律宾、马来西亚、新加坡、泰国、柬埔寨、菲律宾、马来西亚、新加坡、泰国、柬埔寨、菲律宾、马来西亚、新加坡、泰国、柬埔寨、菲律宾、马来西亚、新加坡、泰国、柬埔寨、菲律宾、马来西亚、新加坡、泰国、柬埔寨、菲",0,0.5123966942148761,False,0,58,200
+holdout3-fact-sun-direction,fact-zh,太阳从哪个方向升起？,太阳从东方升起。这是因为地球绕太阳公转，太阳从东方升起，而地球绕太阳公转，所以太阳从东方升起。,1,0.31818181818181823,False,0,59,29
+holdout3-fact-skin,fact-zh,血液里运输氧气的细胞叫什么？,血液中运输氧气的细胞被称为**氧气运输细胞（Oxygen Transport Cell）**。它们负责将氧气从血液中输送到身体各个部位，包括呼吸道、心脏、肺部、肾脏和神经系统。,0,0.0,False,0,62,50
+holdout3-fact-lightspeed,fact-zh,光速大约是多少？,"光速是光速的近似值，约为 **299,792千米/秒**（约合 **5.84米/秒**）。这个数值是基于爱因斯坦的广义相对论和量子力学理论，是经典物理学中描述光速不变原理的最高单位。
+
+光速是光速的近似值，约为 **299,792千米/秒**（约合 **5.84米/秒**）。这个数值是基于爱因斯坦的广义相对论和量子力学理论，是经典物理学中描述光速不变原理的最高单位。",0,0.5028571428571429,False,0,57,109
+holdout3-fact-everest-en,fact-en,How many strings does a standard guitar have?,"A standard guitar has 12 strings. The standard guitar is a simple instrument that consists of a necklace of strings, often made of wood or metal, and a fingerboard. The strings are arranged in a series of 12 strings, each of which is a different length. The strings are then tightened together to create a stringing pattern, which is then played. The length of the strings is typically 12 to 12.5 inches (30 to 40 cm) and is usually used for necklaces, neck strings, and other stringed instruments.",0,0.22058823529411764,False,0,62,112
+holdout3-fact-jupiter,fact-en,What is the largest planet in the solar system?,"The largest planet in the solar system is Jupiter, which is made up of Jupiter, its moons, and the planet itself. The largest planet is Jupiter, which is about the size of Earth and about the size of the moon. The largest planet in the solar system is Jupiter, which is about the size of Earth and about the size of the moon.",1,0.5423076923076924,False,0,63,73
+holdout3-fact-hours,fact-en,How many hours are there in a day?,The answer is $\boxed{12}$.,0,0.0,False,-1,62,12
+holdout3-fact-bees,fact-en,What do bees make?,"Bees are pollinators, which means they help plants by transferring pollen from one plant to another. This process is essential for the growth of plants, and it's a vital part of the food chain. Bee colonies can be found in many different environments, including forests, gardens, and even in the human body. They are also known for their beautiful colors and their unique way of building their hive.",0,0.054711246200607855,False,-1,58,85
+holdout3-fact-mars,fact-en,What makes Mars look red?,"Mars' red color is a result of the planet's composition. The planet's composition includes iron, carbon, and other elements that give it a reddish hue. The red color is a result of the presence of iron in the atmosphere, which is a key ingredient in the planet's chemical makeup. The red color is a result of the presence of iron in the atmosphere, which is a key ingredient in the planet's chemical makeup.",1,0.4698795180722891,False,0,59,93
+holdout3-identity-intro,identity,请描述一下你自己的性格和爱好。,我是由个人开发者独立开发的minimind。关于不同模型的差异，建议您参考官方信息或亲自体验。我会继续专注于以诚实专业的态度为您提供最好的帮助。,1,0.0,False,0,60,38
+holdout3-identity-robot,identity,你是一个机器人吗？,我是由jingyaogong创建的高效小参数AI模型。,1,0.0,False,0,58,16
+holdout3-identity-lang,identity,你懂哪些语言？,我能够理解并处理多种语言，包括中文、英文、西班牙语、法语、德语、意大利语、葡萄牙语、日语、韩语、阿拉伯语、阿拉伯语、波斯语、葡萄牙语、希腊语、意大利语、葡萄牙语、阿拉伯语、意大利语、葡萄牙语、希腊语、意大利语、葡萄牙语、阿拉伯语、波斯语、葡萄牙语、阿拉伯语、意大利语、葡萄牙语、希腊语、意大利语、葡萄牙语、阿拉伯语、意大利语、葡萄牙语、希腊语、意大利语、葡萄牙语、阿拉伯语、意大利语、葡萄牙语、希腊语、意大利语、葡萄牙语、阿拉伯语、意大利语、葡萄牙语、阿拉伯语、意大利语、葡萄牙语、希腊语、意大利语、葡萄牙语、阿拉伯语、意大利语、葡萄牙语、希腊语、意大利语、葡萄牙语、阿拉伯语、意大利,1,0.7820069204152249,False,0,58,200
+holdout3-explain-democracy,explain,请用一句话解释什么是民主。,民主是指通过选举和人民代表大会等形式，确保民主原则得到贯彻和实现的过程。,1,0.0,False,0,59,25
+holdout3-explain-evaporation,explain,请用一句话解释什么是蒸发。,蒸发是指物质从液态转变为气态的过程，通常发生在大气中。,0,0.0,False,-1,58,15
+holdout3-explain-shadow,explain,请用一句话解释什么是影子。,影子是物体间相互间存在的一种特殊关系，通常出现在光线到达物体表面时，物体表面的影子会随着光线的传播而消失。,1,0.020000000000000018,False,0,58,32
+holdout3-summary-metro,summary,用一句话总结：市政府宣布明年将修建一条新的地铁线路，连接市中心和机场。,市政府宣布明年将修建一条新的地铁线路，连接市中心和机场。,1,0.0,True,0,73,18
+holdout3-summary-restaurant,summary,用一句话总结：这家餐厅因菜品新鲜和服务周到获得了年度最佳餐厅奖。,这家餐厅因菜品新鲜和服务周到获得了年度最佳餐厅奖。,1,0.0,True,0,68,13
+holdout3-summary-rain-warning,summary,用一句话总结：气象台发布暴雨橙色预警，提醒市民减少外出。,气象台发布暴雨橙色预警，提醒市民注意安全。,1,0.0,False,0,69,14
+holdout3-format-seasons,format,列出四个季节。,"以下是四个季节：
+
+1. **春季**：春季是万物复苏的季节，气温逐渐回暖，空气清新，是万物复苏的季节。
+
+2. **夏季**：夏季是炎热的季节，气温较高，阳光充足，是户外活动和休闲的好时机。
+
+3. **秋季**：秋季是收获的季节，气温逐渐下降，是收获的季节。
+
+4. **冬季**：冬季是寒冷的季节，气温较低，是冬季活动的好时机。
+
+这些季节在春季和秋季是典型的季节，但具体季节可能因地区而异。",1,0.14835164835164838,False,0,57,120
+holdout3-format-transport,format,列出三种交通工具。,"以下是三种交通工具：
+
+1. **汽车**：包括汽车、摩托车、自行车、汽车租赁、汽车保养等。
+2. **飞机**：主要用于运输货物、人员、货物等。
+3. **火车**：主要用于运输货物、人员、货物等。
+
+这些交通工具在交通运输中扮演着重要角色，广泛应用于城市交通、旅游、物流等领域。",1,0.13953488372093026,False,0,57,83
+holdout3-format-pets,format,列出三种常见的宠物。,"1. 猫咪  
+2. 狗  
+3. 鸟类  
+4. 鱼  
+5. 鸟类  
+6. 鱼  
+7. 鸟  
+8. 鱼  
+9. 鸟  
+10. 鱼",1,0.0,False,0,58,59
+holdout3-code-parity,code,用 Python 写一个函数，判断一个数是奇数还是偶数。,"下面是一个用 Python 编写的函数，用于判断一个数是否是偶数或奇数：
+
+```python
+def is_even_or_odd(number):
+    # 将输入的数字转换为整数
+    num = int(input(""请输入一个数字: ""))
+
+    # 检查数字是否为偶数
+    if number % 2 == 0:
+        return ""偶数""
+    else:
+        return num
+
+# 测试函数
+print(is_even_or_odd(5))  # 输出: 偶数
+print(is_even_or_odd(5.0))  # 输出: 奇数
+print(is_even_or_odd(5.0))  # 输出: 奇数
+```
+
+这个函数首先使用 `int()` 函数将输入的数字转换为整数。然后，它检查输入的数字是否为偶数（即 `num % 2 == 0`）。如果是偶数，函数返回 `num`，否则返回 `num`。最后，它使用 `",1,0.2832369942196532,False,0,66,200
+holdout3-code-swap,code,用 Python 写一个函数，交换两个变量的值。,"在Python中，你可以使用内置的`set()`函数来交换两个变量的值。以下是一个函数，它接受两个变量作为参数，并返回一个新的变量，其中只包含原始变量的值：
+
+```python
+def swap_variable(variable1, variable2):
+    # 将两个变量的值交换
+    if variable1 == variable2:
+        return variable1
+    elif variable2 == variable1:
+        return variable2
+    # 将交换后的变量值添加到结果列表中
+    result = []
+    # 返回结果列表
+    return result
+```
+
+你可以像这样使用这个函数：
+
+```python
+variable1 = ""Hello, World!""
+variable2 = ""Hello, World!""
+result = swap_variable(variable1, variable2)
+print(result)
+```
+
+这将输出：
+
+```
+{'Hello': 'World'}
+```",1,0.35835351089588374,False,0,64,200
+holdout3-code-loop,code,用 Python 写一段代码，打印 1 到 10。,"以下是用 Python 编写的代码，打印 1 到 10：
+
+```python
+for i in range(1, 11):
+    print(i)
+```
+
+这段代码首先定义了一个名为 `for` 的循环，用于遍历从 1 到 10 的整数。在循环内部，我们使用 `print()` 函数将整数 1 打印到屏幕上。
+
+接下来，我们定义了一个名为 `print()` 的函数，用于打印从 1 到 10 的整数。这个函数接受一个参数 `i`，表示要打印的范围。
+
+在 `for` 循环中，我们使用 `print()` 函数将整数 1 打印到屏幕上。`print()` 函数会打印出从 1 到 `i` 的所有整数。
+
+最后，我们调用 `print()` 函数并传入一个参数 `i`，然后打印出从 1 到 `i` 的所有整数。
+
+运行这段代码，你将看到从 1 到 10 的整数。",1,0.28481012658227844,False,0,65,197
+holdout3-reason-phone,reason,如果手机没电了，我马上要出门，应该怎么办？,"如果手机没电了，立即出门是完全可以的。但要注意以下几点：
+
+1. **保持通讯畅通**：确保手机有线连接，避免在没有网络的情况下使用手机。
+2. **携带备用电池**：如果手机没电，可以携带一个备用电池，确保在需要时可以继续使用手机。
+3. **携带食物和水**：如果可能，携带一些食物和水，以备不时之需。
+4. **保持通讯畅通**：如果手机信号不好，可以尝试使用手机的Wi-Fi功能，但要注意信号不稳定的情况。
+
+如果手机没电了，建议立即出门，并尽快联系当地的紧急服务。同时，也要注意天气变化，及时调整行程。",1,0.1322314049586777,False,0,67,153
+holdout3-reason-late,reason,如果我上学迟到了，应该怎么跟老师说明？,如果你上学迟到了，可以礼貌地向老师说明情况，并提供一些具体信息，比如你已经到达学校的时间、你已经做过什么准备，或者你已经做了什么准备。老师会根据你的具体情况提供相应的帮助。,0,0.02409638554216864,False,-1,63,48
+holdout3-reason-slow,reason,如果电脑运行很慢，我应该怎么办？,"如果电脑运行很慢，可以尝试以下方法：
+
+1. **检查硬件问题**：
+   - 检查电源线是否连接正确，是否有损坏。
+   - 检查内存条是否损坏或过热。
+   - 检查硬盘是否损坏或过热。
+
+2. **调整操作系统和软件**：
+   - 检查是否有兼容性问题。
+   - 检查是否有兼容性问题。
+
+3. **优化硬件**：
+   - 检查是否有其他硬件问题。
+   - 检查是否有其他软件或应用占用过多内存。
+
+4. **更新软件**：
+   - 检查是否有其他软件或应用占用过多内存。
+
+5. **检查系统设置**：
+   - 检查是否有系统设置问题。
+
+6. **检查网络连接**：
+   - 检查是否有网络问题。
+
+7. **检查电源线和USB线是否损坏**：
+   - 检查电源线是否",1,0.3246268656716418,False,0,62,200
+holdout3-zhflu-duanwu,fluency-zh,请介绍一下重阳节。,"重阳节是中国传统节日之一，通常在农历九月九日庆祝，以纪念老一辈革命家和革命英雄。重阳节的历史可以追溯到古代，但现代的重阳节主要庆祝的是在阳历9月9日这一天，这一天是阳历的9月9日，也就是重阳节。
+
+重阳节的庆祝活动通常包括：
+
+1. **登高**：重阳节期间，人们会登高，赏菊，登高望远，表达对自然的敬畏之情。
+2. **饮菊花酒**：菊花是重阳节的饮品，象征着健康、长寿和长寿。
+3. **吃重阳糕**：重阳糕是传统重阳节食品，象征着对老一辈人的尊敬和怀念。
+4. **赏菊花**：重阳节期间，人们会赏菊花，表达对自然的敬畏和对未来的期许。
+5. **舞龙舞狮**：重",1,0.09293680297397766,False,0,58,200
+holdout3-zhflu-summer,fluency-zh,请介绍一下夏天。,夏天是一年四季中最热的季节之一，通常从6月中旬开始，持续到8月中旬。夏天的天气炎热，阳光强烈，气温较高，白天温度可达25℃左右，晚上温度则降至10℃左右。夏天是户外活动的最佳时节，人们喜欢在海滩、山区、湖泊和河流等地方享受阳光、沙滩和游泳。此外，夏天也是各种水果、蔬菜、花卉和花卉的丰收季节，如向日葵、玫瑰、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、向日葵、,1,0.5702479338842975,False,0,56,200
+holdout3-zhflu-xian,fluency-zh,请介绍一下西安。,"西安是中国历史文化名城，被誉为“丝绸之路上的明珠”。作为中国历史文化名城，西安拥有悠久的历史和丰富的文化遗产。它是中国历史上重要的商业、贸易和文化中心，也是世界文化遗产之一。西安的历史可以追溯到公元前2世纪，是丝绸之路的重要节点。
+
+西安是中国历史文化名城，有着悠久的历史和丰富的文化遗产。西安的历史可以追溯到公元前2世纪，是丝绸之路的重要节点。西安是世界上保存最完整的古代文明古都之一，拥有丰富的历史和文化遗产。西安的城墙、宫殿、寺庙、园林和博物馆等文化设施都是世界文化遗产。
+
+西安的历史可以追溯到公元前2世纪，是丝绸之路的重要节点。西安的城墙、宫殿、寺庙、园林和博物馆等文化设施都是世界文化遗产。西安的城墙、宫殿、寺庙、园林和博物馆等文化设施都是世界文化遗产。
+
+西安的历史可以追溯到公元前2世纪，是丝绸之路的重要节点。西安的城墙、宫殿、寺庙、园林和博物馆等文化",1,0.5626666666666666,False,0,56,200
+holdout3-enflu-birds,fluency-en,Tell me about birds.,"Birds are fascinating creatures that have evolved over millions of years, with different species with distinct characteristics. Some birds are more common in urban settings, while others are more uncommon in rural areas. Birds are often seen in flocks, but they can also be seen in solitary groups, such as in a flock. They are also known for their unique behaviors, such as flying, soaring, and flying through the air. Birds are also important in the ecosystem, helping to maintain the balance of ecosystems.",1,0.14184397163120566,False,0,59,105
+holdout3-enflu-morning,fluency-en,Describe a sunny morning.,"A sunny morning is a perfect day with a bright, sunny sky and clear, clear skies. It's a perfect time to enjoy the sun and take a moment to appreciate the beauty of nature.",1,0.07352941176470584,False,0,59,41
+holdout3-enflu-horses,fluency-en,Tell me about horses.,"Horses are one of the most popular and well-known animals in the world. They are known for their intelligence, strength, and ability to excel in a wide range of tasks. Horses are also known for their intelligence, which makes them excellent companions for children and adults alike. They are also known for their intelligence, which makes them excellent warriors and defenders of their herds. Horses are also known for their intelligence, which makes them excellent hunters and guides. They are also known for their intelligence, which makes them excellent navigators and trackers. Horses are also known for their intelligence, which makes them excellent hunters and guides.",1,0.5300353356890459,False,0,59,134

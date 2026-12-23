@@ -1,0 +1,62 @@
+{
+  "names-zh": {
+    "strict": {
+      "A": 0,
+      "S0_42": 0,
+      "S0_43": 0,
+      "S0_44": 0
+    },
+    "all_S0_nonzero": false,
+    "next_step": "stop expansion"
+  },
+  "names-en": {
+    "strict": {
+      "A": 0,
+      "S0_42": 0,
+      "S0_43": 0,
+      "S0_44": 0
+    },
+    "all_S0_nonzero": false,
+    "next_step": "stop expansion"
+  },
+  "codes-zh": {
+    "strict": {
+      "A": 0,
+      "S0_42": 0,
+      "S0_43": 0,
+      "S0_44": 0
+    },
+    "all_S0_nonzero": false,
+    "next_step": "stop expansion"
+  },
+  "codes-en": {
+    "strict": {
+      "A": 0,
+      "S0_42": 0,
+      "S0_43": 0,
+      "S0_44": 0
+    },
+    "all_S0_nonzero": false,
+    "next_step": "stop expansion"
+  },
+  "event-zh": {
+    "strict": {
+      "A": 0,
+      "S0_42": 0,
+      "S0_43": 0,
+      "S0_44": 0
+    },
+    "all_S0_nonzero": false,
+    "next_step": "stop expansion"
+  },
+  "event-en": {
+    "strict": {
+      "A": 0,
+      "S0_42": 0,
+      "S0_43": 0,
+      "S0_44": 0
+    },
+    "all_S0_nonzero": false,
+    "next_step": "stop expansion"
+  }
+}

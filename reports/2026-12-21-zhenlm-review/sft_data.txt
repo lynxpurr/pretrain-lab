@@ -1,0 +1,51 @@
+fineweb-edu-100bt manifest HuggingFaceFW/fineweb-edu sources Skywork/SkyPile-150B by_source HuggingFaceFW/fineweb-edu mismatches ['repo', 'revision', 'est_tokens', 'size_bytes']
+cosmopedia-v2 manifest HuggingFaceTB/smollm-corpus sources Skywork/SkyPile-150B by_source HuggingFaceTB/smollm-corpus mismatches ['repo', 'revision', 'est_tokens', 'size_bytes']
+skypile-150b manifest Skywork/SkyPile-150B sources Skywork/SkyPile-150B by_source Skywork/SkyPile-150B mismatches []
+raw, counts of nonempty fields {'rows': 905718, 'multi_user_rows': 124742, 'reasoning_content': 308390, 'tools': 84832, 'tool_calls': 77784} first 1-based row {'reasoning_content': 1, 'tools': 771075, 'tool_calls': 771075}
+
+ val input 2001920 supervised 1422412 replay 0 assistant 1422412
+user 6311 empty 0
+assistant 6309 empty 0
+system 0 empty 0
+tool 0 empty 0
+completed 6301 partial 8 body quantiles 5/25/50/75/95 [ 19.  52. 186. 379. 499.]
+complete responses=6301 (99.873%) labels=1415366 (99.5046%)
+to_tool responses=0 (0.000%) labels=0 (0.0000%)
+from_tool responses=0 (0.000%) labels=0 (0.0000%)
+normal responses=6308 (99.984%) labels=1422399 (99.9991%)
+without_end responses=8 (0.127%) labels=7046 (0.4954%)
+body_1_4 responses=5 (0.079%) labels=24 (0.0017%)
+body_5_16 responses=178 (2.821%) labels=2446 (0.1720%)
+body_17_64 responses=1666 (26.407%) labels=60640 (4.2632%)
+body_65_128 responses=924 (14.646%) labels=85873 (6.0371%)
+body_129_256 responses=680 (10.778%) labels=125213 (8.8029%)
+body_257_1024 responses=2848 (45.142%) labels=1141170 (80.2278%)
+normal_le16 responses=182 (2.885%) labels=2457 (0.1727%)
+successive identical completed regular pairs 41 same packed block 41 same block labels 1195 entire pair twice visible in replayed windows 0
+
+ train input 250001408 supervised 189914530 replay 62439828 assistant 127474702
+user 837483 empty 6
+assistant 879019 empty 20557
+system 44093 empty 44093
+tool 41604 empty 0
+completed 857558 partial 904 body quantiles 5/25/50/75/95 [ 12.  33.  87. 244. 434.]
+verified extras 8331 conversations 8403 responses {'calibration': 121383, 'format': 8628, 'helpful': 3219, 'concise': 4320, 'translate': 1218}
+tool preceded by assistant 41604 of which no assistant body 20535
+complete responses=857558 (99.895%) labels=126718953 (99.4071%)
+to_tool responses=21069 (2.454%) labels=270549 (0.2122%)
+from_tool responses=41337 (4.815%) labels=1268501 (0.9951%)
+normal responses=796233 (92.751%) labels=125937902 (98.7944%)
+without_end responses=904 (0.105%) labels=755749 (0.5929%)
+body_1_4 responses=6769 (0.789%) labels=21701 (0.0170%)
+body_5_16 responses=67684 (7.884%) labels=832575 (0.6531%)
+body_17_64 responses=284112 (33.095%) labels=10533127 (8.2629%)
+body_65_128 responses=163162 (19.006%) labels=15320016 (12.0181%)
+body_129_256 responses=134307 (15.645%) labels=25019187 (19.6268%)
+body_257_1024 responses=201524 (23.475%) labels=74992347 (58.8292%)
+normal_le16 responses=41201 (4.799%) labels=484425 (0.3800%)
+extras responses=8403 (0.979%) labels=138768 (0.1089%)
+input EOS in dialogue blocks 32726174
+replayed assistant labels 127406167 replay labels 62513814 microbatch quantiles [2537. 5082. 6309. 7100. 7851.]
+replay share of equal microbatch means 0.32584001114809913
+successive identical completed regular pairs 24300 same packed block 18053 same block labels 2720142 entire pair twice visible in replayed windows 10779
+validation instances whose user turn occurs in train 1647 validation instances whose entire pair occurs in train 75

@@ -1,0 +1,20 @@
+2026-12-22T21:16:52+08:00
+tools/short_response_review.py: OK
+tests/test_short_response_review.py: OK
+out/v3-review/20261222-d3/protocol-frozen.txt: OK
+out/v3-review/20261222-d3/plan-original.md: OK
+reports/v3-instruction-20261222-d1/SHA256SUMS: OK
+reports/v3-instruction-20261222-d2/SHA256SUMS: OK
+reports/2026-12-22-v3-inventory/SHA256SUMS: OK
+test_identity_and_anonymity (__main__.ReviewControls.test_identity_and_anonymity) ... ok
+test_inherited (__main__.ReviewControls.test_inherited) ... ok
+test_joins (__main__.ReviewControls.test_joins) ... ok
+test_multiline_preservation (__main__.ReviewControls.test_multiline_preservation) ... ok
+test_semantic_boundaries (__main__.ReviewControls.test_semantic_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+Verified 2520 rows. Unique pending 407 {'person': 16, 'd1': 228, 'event': 163}
+2026-12-22T21:16:52+08:00

@@ -1,0 +1,294 @@
+[init] 底座 out/zhenlm-140m-30b/last.pt（step=457764）→ SFT 重新开优化器
+[sampler] shuffle seed=44 blocks=244142 draws=0
+[cfg] {"vocab_size": 32000, "n_embd": 768, "n_layer": 16, "n_head": 12, "block_size": 1024, "rope_base": 10000.0, "multiple_of": 64} bs=8×accum8×T1024 = 65,536 tok/step · total_steps=3,815
+[data] out/v3-short/20261221-p1/s2 train=250,001,408 tok （监督占比 76.66%，预训练混入 25%）· val=2,001,920
+[opt] lr=1.0e-04 warmup=100 cosine→10% ignore_index=-100 · notes=-
+[anchor] micro-step 1 loss 2.8795 | 监督占比 76.18% | 随机基线 ln(V)=10.3735
+step      1 | loss 2.8750 | lr 1.00e-06 | 41,275 tok/s (纯训练 41,275) | 0h00m01s
+step     20 | loss 2.7315 | lr 2.00e-05 | 53,032 tok/s (纯训练 52,287) | 0h00m25s
+step     40 | loss 2.5731 | lr 4.00e-05 | 53,001 tok/s (纯训练 52,642) | 0h00m49s
+step     60 | loss 2.4573 | lr 6.00e-05 | 52,989 tok/s (纯训练 52,757) | 0h01m14s
+step     80 | loss 2.3817 | lr 8.00e-05 | 53,003 tok/s (纯训练 52,818) | 0h01m39s
+step    100 | loss 2.3231 | lr 1.00e-04 | 52,991 tok/s (纯训练 52,853) | 0h02m03s
+step    120 | loss 2.3054 | lr 1.00e-04 | 52,995 tok/s (纯训练 52,877) | 0h02m28s
+step    140 | loss 2.3045 | lr 1.00e-04 | 53,009 tok/s (纯训练 52,895) | 0h02m53s
+step    160 | loss 2.2530 | lr 9.99e-05 | 52,980 tok/s (纯训练 52,906) | 0h03m18s
+step    180 | loss 2.2783 | lr 9.99e-05 | 52,982 tok/s (纯训练 52,914) | 0h03m42s
+step    200 | loss 2.2023 | lr 9.98e-05 | 52,991 tok/s (纯训练 52,922) | 0h04m07s
+step    220 | loss 2.2418 | lr 9.98e-05 | 52,970 tok/s (纯训练 52,926) | 0h04m32s
+step    240 | loss 2.1959 | lr 9.97e-05 | 52,965 tok/s (纯训练 52,930) | 0h04m57s
+step    250 | [val] loss 1.8091 | peak 10.51 GB | 0h05m10s
+step    250 | [ckpt] last.pt
+step    260 | loss 2.1845 | lr 9.96e-05 | 48,552 tok/s (纯训练 52,935) | 0h05m24s
+step    280 | loss 2.1770 | lr 9.95e-05 | 52,966 tok/s (纯训练 52,938) | 0h05m48s
+step    300 | loss 2.1349 | lr 9.94e-05 | 52,970 tok/s (纯训练 52,940) | 0h06m13s
+step    320 | loss 2.1303 | lr 9.92e-05 | 52,984 tok/s (纯训练 52,942) | 0h06m38s
+step    340 | loss 2.2004 | lr 9.91e-05 | 52,951 tok/s (纯训练 52,943) | 0h07m03s
+step    360 | loss 2.1396 | lr 9.89e-05 | 52,966 tok/s (纯训练 52,944) | 0h07m27s
+step    380 | loss 2.1694 | lr 9.88e-05 | 52,966 tok/s (纯训练 52,945) | 0h07m52s
+step    400 | loss 2.1460 | lr 9.86e-05 | 52,969 tok/s (纯训练 52,947) | 0h08m17s
+step    420 | loss 2.1410 | lr 9.84e-05 | 52,978 tok/s (纯训练 52,948) | 0h08m42s
+step    440 | loss 2.1346 | lr 9.82e-05 | 52,951 tok/s (纯训练 52,948) | 0h09m06s
+step    460 | loss 2.1509 | lr 9.79e-05 | 52,959 tok/s (纯训练 52,949) | 0h09m31s
+step    480 | loss 2.1192 | lr 9.77e-05 | 52,974 tok/s (纯训练 52,950) | 0h09m56s
+step    500 | loss 2.1143 | lr 9.75e-05 | 52,958 tok/s (纯训练 52,950) | 0h10m21s
+step    500 | [val] loss 1.7141 | peak 10.51 GB | 0h10m22s
+step    500 | [chat] ----------------------------------------
+  Q: 你叫什么名字？
+  A: 你好！我是minimind，一个轻量但有用的AI助手。我的目标是用最少的资源做最多的事，让每一秒都充满价值和意义。
+  Q: 请用一句话解释什么是机器学习。
+  A: 机器学习是人工智能的一个子领域，它主要用于让计算机从数据中自动学习，而不是人类经验。机器学习通过算法对数据中的模式进行预测，从而自动调整算法参数以最小化误差。
+
+机器学习的基本思想是将数据和规则应用于自动化的过程，通过算法自动将数据转换为模式，从而自动改进模型的性能。它通过对数据进行训练，不断优化算法参数，从而不断优化算法参数。
+
+机器学习的具体实现通常包括以下几个过程：
+
+1. 数据预处理：
+  Q: What is the capital of France?
+  A: The capital of France is Paris. It is located in Paris, France, and is the second-largest city in the world. The city is known for its culture, architecture, and the delicious cuisine in its cuisine. It is also known for its music and art, which are also known for its location. Paris is a significant cultural and religious centre in France and is home to the Musée du Roi, Paris' largest museum, and the Musée de l'Atelier C
+  ----------------------------------------------
+step    500 | [ckpt] last.pt
+step    520 | loss 2.1153 | lr 9.72e-05 | 45,021 tok/s (纯训练 52,952) | 0h10m50s
+step    540 | loss 2.1016 | lr 9.69e-05 | 52,995 tok/s (纯训练 52,953) | 0h11m14s
+step    560 | loss 2.1320 | lr 9.67e-05 | 52,967 tok/s (纯训练 52,954) | 0h11m39s
+step    580 | loss 2.0790 | lr 9.64e-05 | 52,962 tok/s (纯训练 52,954) | 0h12m04s
+step    600 | loss 2.1289 | lr 9.61e-05 | 52,973 tok/s (纯训练 52,955) | 0h12m29s
+step    620 | loss 2.0992 | lr 9.57e-05 | 52,964 tok/s (纯训练 52,955) | 0h12m53s
+step    640 | loss 2.1020 | lr 9.54e-05 | 52,974 tok/s (纯训练 52,956) | 0h13m18s
+step    660 | loss 2.0540 | lr 9.51e-05 | 52,964 tok/s (纯训练 52,956) | 0h13m43s
+step    680 | loss 2.0698 | lr 9.47e-05 | 52,970 tok/s (纯训练 52,956) | 0h14m08s
+step    700 | loss 2.0998 | lr 9.43e-05 | 52,980 tok/s (纯训练 52,957) | 0h14m32s
+step    720 | loss 2.1024 | lr 9.40e-05 | 52,961 tok/s (纯训练 52,957) | 0h14m57s
+step    740 | loss 2.0723 | lr 9.36e-05 | 52,976 tok/s (纯训练 52,958) | 0h15m22s
+step    750 | [val] loss 1.6614 | peak 10.51 GB | 0h15m35s
+step    750 | [ckpt] last.pt
+step    760 | loss 2.0705 | lr 9.32e-05 | 48,839 tok/s (纯训练 52,958) | 0h15m49s
+step    780 | loss 2.0444 | lr 9.28e-05 | 52,940 tok/s (纯训练 52,958) | 0h16m14s
+step    800 | loss 2.0889 | lr 9.24e-05 | 52,972 tok/s (纯训练 52,958) | 0h16m38s
+step    820 | loss 2.0226 | lr 9.19e-05 | 52,962 tok/s (纯训练 52,958) | 0h17m03s
+step    840 | loss 2.0870 | lr 9.15e-05 | 52,960 tok/s (纯训练 52,958) | 0h17m28s
+step    860 | loss 2.1129 | lr 9.10e-05 | 52,958 tok/s (纯训练 52,958) | 0h17m52s
+step    880 | loss 2.0451 | lr 9.06e-05 | 52,971 tok/s (纯训练 52,959) | 0h18m17s
+step    900 | loss 2.0409 | lr 9.01e-05 | 52,971 tok/s (纯训练 52,959) | 0h18m42s
+step    920 | loss 2.0406 | lr 8.96e-05 | 52,966 tok/s (纯训练 52,959) | 0h19m07s
+step    940 | loss 2.0692 | lr 8.91e-05 | 52,957 tok/s (纯训练 52,959) | 0h19m31s
+step    960 | loss 2.0464 | lr 8.86e-05 | 52,952 tok/s (纯训练 52,959) | 0h19m56s
+step    980 | loss 2.0490 | lr 8.81e-05 | 52,955 tok/s (纯训练 52,959) | 0h20m21s
+step   1000 | loss 2.0366 | lr 8.76e-05 | 52,971 tok/s (纯训练 52,959) | 0h20m46s
+step   1000 | [val] loss 1.6207 | peak 10.51 GB | 0h20m47s
+step   1000 | [chat] ----------------------------------------
+  Q: 你叫什么名字？
+  A: 我是minimind，一个由个人开发者开发的智能助手，我会尽我所能提供准确、有用的回答。
+  Q: 请用一句话解释什么是机器学习。
+  A: 机器学习是一种让机器通过学习规律并自动改进自己表现的技术，它利用数据和算法模拟某些人类的思维过程。
+  Q: What is the capital of France?
+  A: The capital of France is Paris. The city is located in the center of the country, at the southern tip of the Pyrenees Mountains. Paris is situated on the eastern side of the Atlantic Ocean, at the mouth of the river Oënne in the French Gulf. The city is situated on a peninsula called Pesne, which is connected to the Atlantic Ocean by the Rhône, a large river flowing through the city. The city is situated on a peninsula called
+  ----------------------------------------------
+step   1000 | [ckpt] last.pt
+step   1020 | loss 2.0492 | lr 8.71e-05 | 45,290 tok/s (纯训练 52,960) | 0h21m15s
+step   1040 | loss 2.0688 | lr 8.65e-05 | 52,991 tok/s (纯训练 52,960) | 0h21m39s
+step   1060 | loss 2.0663 | lr 8.60e-05 | 52,963 tok/s (纯训练 52,960) | 0h22m04s
+step   1080 | loss 2.0450 | lr 8.54e-05 | 52,972 tok/s (纯训练 52,961) | 0h22m29s
+step   1100 | loss 2.0447 | lr 8.49e-05 | 52,975 tok/s (纯训练 52,961) | 0h22m54s
+step   1120 | loss 2.0306 | lr 8.43e-05 | 52,967 tok/s (纯训练 52,961) | 0h23m18s
+step   1140 | loss 2.0327 | lr 8.37e-05 | 52,973 tok/s (纯训练 52,961) | 0h23m43s
+step   1160 | loss 2.0016 | lr 8.31e-05 | 52,954 tok/s (纯训练 52,961) | 0h24m08s
+step   1180 | loss 2.0313 | lr 8.25e-05 | 52,956 tok/s (纯训练 52,961) | 0h24m33s
+step   1200 | loss 2.0246 | lr 8.19e-05 | 52,965 tok/s (纯训练 52,961) | 0h24m57s
+step   1220 | loss 2.0633 | lr 8.13e-05 | 52,970 tok/s (纯训练 52,961) | 0h25m22s
+step   1240 | loss 2.0120 | lr 8.07e-05 | 52,964 tok/s (纯训练 52,961) | 0h25m47s
+step   1250 | [val] loss 1.5908 | peak 10.51 GB | 0h26m00s
+step   1250 | [ckpt] last.pt
+step   1260 | loss 2.0137 | lr 8.01e-05 | 48,684 tok/s (纯训练 52,962) | 0h26m14s
+step   1280 | loss 2.0170 | lr 7.94e-05 | 52,954 tok/s (纯训练 52,961) | 0h26m39s
+step   1300 | loss 1.9897 | lr 7.88e-05 | 52,959 tok/s (纯训练 52,961) | 0h27m03s
+step   1320 | loss 1.9969 | lr 7.81e-05 | 52,954 tok/s (纯训练 52,961) | 0h27m28s
+step   1340 | loss 2.0228 | lr 7.75e-05 | 52,949 tok/s (纯训练 52,961) | 0h27m53s
+step   1360 | loss 2.0155 | lr 7.68e-05 | 52,961 tok/s (纯训练 52,961) | 0h28m18s
+step   1380 | loss 1.9929 | lr 7.61e-05 | 52,956 tok/s (纯训练 52,961) | 0h28m42s
+step   1400 | loss 2.0027 | lr 7.55e-05 | 52,938 tok/s (纯训练 52,961) | 0h29m07s
+step   1420 | loss 1.9910 | lr 7.48e-05 | 52,922 tok/s (纯训练 52,960) | 0h29m32s
+step   1440 | loss 2.0206 | lr 7.41e-05 | 52,943 tok/s (纯训练 52,960) | 0h29m57s
+step   1460 | loss 2.0046 | lr 7.34e-05 | 52,922 tok/s (纯训练 52,959) | 0h30m21s
+step   1480 | loss 2.0211 | lr 7.27e-05 | 52,938 tok/s (纯训练 52,959) | 0h30m46s
+step   1500 | loss 1.9678 | lr 7.20e-05 | 52,928 tok/s (纯训练 52,959) | 0h31m11s
+step   1500 | [val] loss 1.5619 | peak 10.51 GB | 0h31m12s
+step   1500 | [chat] ----------------------------------------
+  Q: 你叫什么名字？
+  A: 我是一个由jingyaogong创造的高效小参数AI模型，专注于提供精准、简洁、高效的帮助。
+  Q: 请用一句话解释什么是机器学习。
+  A: 机器学习是一种模拟人类智能的方法，通过数据训练和学习算法，使计算机系统能够自动完成特定任务。
+  Q: What is the capital of France?
+  A: The capital of France is Paris. However, it's important to note that the French Constitution allows for the separation of power among the three French territories. In fact, France's Presidential Constitution allows for the separation of power among the French territories. This is particularly the case when the French territories are allied with the United States.
+
+The largest French territories are the North and South Rhône, which are closer to the sea than the other three French territories. The United States is also located
+  ----------------------------------------------
+step   1500 | [ckpt] last.pt
+step   1520 | loss 2.0109 | lr 7.13e-05 | 45,066 tok/s (纯训练 52,959) | 0h31m40s
+step   1540 | loss 1.9795 | lr 7.06e-05 | 52,956 tok/s (纯训练 52,959) | 0h32m05s
+step   1560 | loss 2.0024 | lr 6.99e-05 | 52,932 tok/s (纯训练 52,958) | 0h32m29s
+step   1580 | loss 2.0172 | lr 6.92e-05 | 52,942 tok/s (纯训练 52,958) | 0h32m54s
+step   1600 | loss 1.9965 | lr 6.84e-05 | 52,949 tok/s (纯训练 52,958) | 0h33m19s
+step   1620 | loss 1.9809 | lr 6.77e-05 | 52,940 tok/s (纯训练 52,958) | 0h33m44s
+step   1640 | loss 1.9646 | lr 6.70e-05 | 52,927 tok/s (纯训练 52,957) | 0h34m09s
+step   1660 | loss 1.9880 | lr 6.62e-05 | 52,933 tok/s (纯训练 52,957) | 0h34m33s
+step   1680 | loss 1.9797 | lr 6.55e-05 | 52,935 tok/s (纯训练 52,957) | 0h34m58s
+step   1700 | loss 1.9781 | lr 6.48e-05 | 52,937 tok/s (纯训练 52,957) | 0h35m23s
+step   1720 | loss 1.9957 | lr 6.40e-05 | 52,945 tok/s (纯训练 52,956) | 0h35m48s
+step   1740 | loss 2.0099 | lr 6.33e-05 | 52,930 tok/s (纯训练 52,956) | 0h36m12s
+step   1750 | [val] loss 1.5368 | peak 10.51 GB | 0h36m26s
+step   1750 | [ckpt] last.pt
+step   1760 | loss 1.9390 | lr 6.25e-05 | 48,072 tok/s (纯训练 52,956) | 0h36m40s
+step   1780 | loss 2.0019 | lr 6.18e-05 | 52,964 tok/s (纯训练 52,957) | 0h37m04s
+step   1800 | loss 1.9453 | lr 6.10e-05 | 52,965 tok/s (纯训练 52,957) | 0h37m29s
+step   1820 | loss 1.9831 | lr 6.03e-05 | 52,970 tok/s (纯训练 52,957) | 0h37m54s
+step   1840 | loss 1.9601 | lr 5.95e-05 | 52,954 tok/s (纯训练 52,957) | 0h38m19s
+step   1860 | loss 2.0108 | lr 5.87e-05 | 52,952 tok/s (纯训练 52,957) | 0h38m43s
+step   1880 | loss 1.9546 | lr 5.80e-05 | 52,958 tok/s (纯训练 52,957) | 0h39m08s
+step   1900 | loss 1.9751 | lr 5.72e-05 | 52,947 tok/s (纯训练 52,957) | 0h39m33s
+step   1920 | loss 1.9371 | lr 5.65e-05 | 52,938 tok/s (纯训练 52,956) | 0h39m58s
+step   1940 | loss 1.9283 | lr 5.57e-05 | 52,956 tok/s (纯训练 52,956) | 0h40m22s
+step   1960 | loss 1.9390 | lr 5.49e-05 | 52,958 tok/s (纯训练 52,956) | 0h40m47s
+step   1980 | loss 1.9700 | lr 5.42e-05 | 52,956 tok/s (纯训练 52,956) | 0h41m12s
+step   2000 | loss 1.9648 | lr 5.34e-05 | 52,981 tok/s (纯训练 52,957) | 0h41m37s
+step   2000 | [val] loss 1.5127 | peak 10.51 GB | 0h41m38s
+step   2000 | [chat] ----------------------------------------
+  Q: 你叫什么名字？
+  A: 我是由中国的个人开发者开发的智能助手minimind。如您有任何任何问题，我会尽我所能为您提供帮助。
+  Q: 请用一句话解释什么是机器学习。
+  A: 机器学习是人工智能中的一个重要分支，它利用算法和数据来自动从数据中学习规律并自动改进模型。
+  Q: What is the capital of France?
+  A: The capital of France is Paris. It is located in the heart of the country and is often referred to as the capital of France. Paris was founded in 1492 and was known for its beautiful architecture, including the Pyramid of Apollo and the Eiffel Tower. It is also home to many important historical sites and civilizations, including the Louvre Museum, the Les Miserables, and the Louvre Museum.
+  ----------------------------------------------
+step   2000 | [ckpt] last.pt
+step   2020 | loss 1.9585 | lr 5.27e-05 | 45,466 tok/s (纯训练 52,957) | 0h42m05s
+step   2040 | loss 1.9506 | lr 5.19e-05 | 52,983 tok/s (纯训练 52,957) | 0h42m30s
+step   2060 | loss 1.9278 | lr 5.11e-05 | 52,954 tok/s (纯训练 52,957) | 0h42m55s
+step   2080 | loss 1.9689 | lr 5.04e-05 | 52,962 tok/s (纯训练 52,957) | 0h43m20s
+step   2100 | loss 1.9784 | lr 4.96e-05 | 52,973 tok/s (纯训练 52,957) | 0h43m44s
+step   2120 | loss 1.9442 | lr 4.89e-05 | 52,948 tok/s (纯训练 52,957) | 0h44m09s
+step   2140 | loss 1.9442 | lr 4.81e-05 | 52,956 tok/s (纯训练 52,957) | 0h44m34s
+step   2160 | loss 1.9260 | lr 4.74e-05 | 52,963 tok/s (纯训练 52,957) | 0h44m59s
+step   2180 | loss 1.9371 | lr 4.66e-05 | 52,952 tok/s (纯训练 52,957) | 0h45m23s
+step   2200 | loss 1.9630 | lr 4.59e-05 | 52,966 tok/s (纯训练 52,957) | 0h45m48s
+step   2220 | loss 1.9966 | lr 4.51e-05 | 52,969 tok/s (纯训练 52,957) | 0h46m13s
+step   2240 | loss 1.9475 | lr 4.44e-05 | 52,961 tok/s (纯训练 52,958) | 0h46m38s
+step   2250 | [val] loss 1.4915 | peak 10.51 GB | 0h46m51s
+step   2250 | [ckpt] last.pt
+step   2260 | loss 1.9211 | lr 4.37e-05 | 48,559 tok/s (纯训练 52,958) | 0h47m05s
+step   2280 | loss 1.9814 | lr 4.29e-05 | 52,972 tok/s (纯训练 52,958) | 0h47m29s
+step   2300 | loss 1.9431 | lr 4.22e-05 | 52,972 tok/s (纯训练 52,958) | 0h47m54s
+step   2320 | loss 1.9141 | lr 4.15e-05 | 52,985 tok/s (纯训练 52,958) | 0h48m19s
+step   2340 | loss 1.9050 | lr 4.07e-05 | 52,966 tok/s (纯训练 52,958) | 0h48m44s
+step   2360 | loss 1.9831 | lr 4.00e-05 | 52,971 tok/s (纯训练 52,958) | 0h49m08s
+step   2380 | loss 1.9714 | lr 3.93e-05 | 52,983 tok/s (纯训练 52,959) | 0h49m33s
+step   2400 | loss 1.9590 | lr 3.86e-05 | 52,954 tok/s (纯训练 52,959) | 0h49m58s
+step   2420 | loss 1.9133 | lr 3.79e-05 | 52,961 tok/s (纯训练 52,959) | 0h50m23s
+step   2440 | loss 1.9207 | lr 3.72e-05 | 52,975 tok/s (纯训练 52,959) | 0h50m47s
+step   2460 | loss 1.9330 | lr 3.65e-05 | 52,969 tok/s (纯训练 52,959) | 0h51m12s
+step   2480 | loss 1.9417 | lr 3.58e-05 | 52,975 tok/s (纯训练 52,959) | 0h51m37s
+step   2500 | loss 1.9152 | lr 3.51e-05 | 52,977 tok/s (纯训练 52,959) | 0h52m02s
+step   2500 | [val] loss 1.4763 | peak 10.51 GB | 0h52m02s
+step   2500 | [chat] ----------------------------------------
+  Q: 你叫什么名字？
+  A: 你好！我是minimind，一个开源社区的小型AI助手。我的特点是轻量、高效、实用，希望能成为你解决问题的好帮手！
+  Q: 请用一句话解释什么是机器学习。
+  A: 机器学习是一种让计算机通过数据学习模式的自动化过程，结合统计学、机器学习等技术，能够使机器从数据中自动发现模式和规律。
+  Q: What is the capital of France?
+  A: The capital of France is Paris. The official name for the city is Paris, and the city has a population of over 5 lakh. The city is located in the south of France, and the city is the capital of France. The city is known for its rich history, particularly in the Middle Ages, when it was the capital of the Holy Roman Empire. France, like most of Europe, has a long, rich history that dates back to the Roman Empire, and France is one of the
+  ----------------------------------------------
+step   2500 | [ckpt] last.pt
+step   2520 | loss 1.9754 | lr 3.44e-05 | 45,538 tok/s (纯训练 52,959) | 0h52m30s
+step   2540 | loss 1.9485 | lr 3.38e-05 | 52,973 tok/s (纯训练 52,959) | 0h52m55s
+step   2560 | loss 1.9497 | lr 3.31e-05 | 52,967 tok/s (纯训练 52,959) | 0h53m20s
+step   2580 | loss 1.9544 | lr 3.24e-05 | 52,978 tok/s (纯训练 52,960) | 0h53m45s
+step   2600 | loss 1.9187 | lr 3.18e-05 | 52,975 tok/s (纯训练 52,960) | 0h54m09s
+step   2620 | loss 1.8895 | lr 3.11e-05 | 52,968 tok/s (纯训练 52,960) | 0h54m34s
+step   2640 | loss 1.9187 | lr 3.05e-05 | 52,959 tok/s (纯训练 52,960) | 0h54m59s
+step   2660 | loss 1.9290 | lr 2.98e-05 | 52,969 tok/s (纯训练 52,960) | 0h55m24s
+step   2680 | loss 1.9267 | lr 2.92e-05 | 52,965 tok/s (纯训练 52,960) | 0h55m48s
+step   2700 | loss 1.9190 | lr 2.86e-05 | 52,958 tok/s (纯训练 52,960) | 0h56m13s
+step   2720 | loss 1.8966 | lr 2.80e-05 | 52,983 tok/s (纯训练 52,960) | 0h56m38s
+step   2740 | loss 1.9353 | lr 2.74e-05 | 52,950 tok/s (纯训练 52,960) | 0h57m03s
+step   2750 | [val] loss 1.4621 | peak 10.51 GB | 0h57m16s
+step   2750 | [ckpt] last.pt
+step   2760 | loss 1.9120 | lr 2.68e-05 | 48,549 tok/s (纯训练 52,960) | 0h57m30s
+step   2780 | loss 1.8733 | lr 2.62e-05 | 52,963 tok/s (纯训练 52,960) | 0h57m54s
+step   2800 | loss 1.9279 | lr 2.56e-05 | 52,964 tok/s (纯训练 52,960) | 0h58m19s
+step   2820 | loss 1.9120 | lr 2.50e-05 | 52,971 tok/s (纯训练 52,960) | 0h58m44s
+step   2840 | loss 1.9178 | lr 2.45e-05 | 52,953 tok/s (纯训练 52,960) | 0h59m09s
+step   2860 | loss 1.9210 | lr 2.39e-05 | 52,958 tok/s (纯训练 52,960) | 0h59m33s
+step   2880 | loss 1.9014 | lr 2.34e-05 | 52,966 tok/s (纯训练 52,960) | 0h59m58s
+step   2900 | loss 1.9085 | lr 2.28e-05 | 52,955 tok/s (纯训练 52,960) | 1h00m23s
+step   2920 | loss 1.9282 | lr 2.23e-05 | 52,961 tok/s (纯训练 52,960) | 1h00m48s
+step   2940 | loss 1.9127 | lr 2.18e-05 | 52,973 tok/s (纯训练 52,960) | 1h01m12s
+step   2960 | loss 1.8471 | lr 2.13e-05 | 52,971 tok/s (纯训练 52,960) | 1h01m37s
+step   2980 | loss 1.9139 | lr 2.08e-05 | 52,966 tok/s (纯训练 52,960) | 1h02m02s
+step   3000 | loss 1.9061 | lr 2.03e-05 | 52,963 tok/s (纯训练 52,960) | 1h02m27s
+step   3000 | [val] loss 1.4493 | peak 10.51 GB | 1h02m27s
+step   3000 | [chat] ----------------------------------------
+  Q: 你叫什么名字？
+  A: 我叫minimind，是MiniMind的AI助手。我的设计理念是用最少的资源做最多的事，希望能在各种问题上帮到你。
+  Q: 请用一句话解释什么是机器学习。
+  A: 机器学习是一种通过数据和算法自动改进模型性能的技术，能够处理复杂数据结构，通过学习算法实现自动调整和优化。
+  Q: What is the capital of France?
+  A: The capital of France is Paris. The city is located in the northern part of the country, near the English Channel. The other major cities are Paris, Tours, and other French cities. Paris is known for its beautiful architecture, historical landmarks, and modern living. Other factors such as urban growth and the development of the city during the 20th century, such as the creation of the Parisian Club and the growth of the metropolis, have also contributed to the capital's popularity.
+  ----------------------------------------------
+step   3000 | [ckpt] last.pt
+step   3020 | loss 1.9543 | lr 1.98e-05 | 45,460 tok/s (纯训练 52,961) | 1h02m55s
+step   3040 | loss 1.8849 | lr 1.93e-05 | 52,967 tok/s (纯训练 52,961) | 1h03m20s
+step   3060 | loss 1.9398 | lr 1.89e-05 | 52,972 tok/s (纯训练 52,961) | 1h03m45s
+step   3080 | loss 1.9124 | lr 1.84e-05 | 52,963 tok/s (纯训练 52,961) | 1h04m10s
+step   3100 | loss 1.8845 | lr 1.80e-05 | 52,971 tok/s (纯训练 52,961) | 1h04m34s
+step   3120 | loss 1.9599 | lr 1.76e-05 | 52,970 tok/s (纯训练 52,961) | 1h04m59s
+step   3140 | loss 1.9379 | lr 1.72e-05 | 52,956 tok/s (纯训练 52,961) | 1h05m24s
+step   3160 | loss 1.8829 | lr 1.67e-05 | 52,981 tok/s (纯训练 52,961) | 1h05m49s
+step   3180 | loss 1.9052 | lr 1.64e-05 | 52,961 tok/s (纯训练 52,961) | 1h06m13s
+step   3200 | loss 1.8783 | lr 1.60e-05 | 52,959 tok/s (纯训练 52,961) | 1h06m38s
+step   3220 | loss 1.9181 | lr 1.56e-05 | 52,969 tok/s (纯训练 52,961) | 1h07m03s
+step   3240 | loss 1.9017 | lr 1.52e-05 | 52,947 tok/s (纯训练 52,961) | 1h07m28s
+step   3250 | [val] loss 1.4414 | peak 10.51 GB | 1h07m41s
+step   3250 | [ckpt] last.pt
+step   3260 | loss 1.8975 | lr 1.49e-05 | 48,576 tok/s (纯训练 52,961) | 1h07m55s
+step   3280 | loss 1.8940 | lr 1.45e-05 | 52,976 tok/s (纯训练 52,961) | 1h08m19s
+step   3300 | loss 1.8825 | lr 1.42e-05 | 52,956 tok/s (纯训练 52,961) | 1h08m44s
+step   3320 | loss 1.9209 | lr 1.39e-05 | 52,941 tok/s (纯训练 52,961) | 1h09m09s
+step   3340 | loss 1.8807 | lr 1.36e-05 | 52,962 tok/s (纯训练 52,961) | 1h09m34s
+step   3360 | loss 1.8684 | lr 1.33e-05 | 52,960 tok/s (纯训练 52,961) | 1h09m58s
+step   3380 | loss 1.8995 | lr 1.30e-05 | 52,950 tok/s (纯训练 52,961) | 1h10m23s
+step   3400 | loss 1.8848 | lr 1.28e-05 | 52,948 tok/s (纯训练 52,961) | 1h10m48s
+step   3420 | loss 1.8963 | lr 1.25e-05 | 52,947 tok/s (纯训练 52,961) | 1h11m13s
+step   3440 | loss 1.9062 | lr 1.23e-05 | 52,970 tok/s (纯训练 52,961) | 1h11m37s
+step   3460 | loss 1.8897 | lr 1.20e-05 | 52,947 tok/s (纯训练 52,961) | 1h12m02s
+step   3480 | loss 1.8485 | lr 1.18e-05 | 52,961 tok/s (纯训练 52,961) | 1h12m27s
+step   3500 | loss 1.8930 | lr 1.16e-05 | 52,977 tok/s (纯训练 52,961) | 1h12m52s
+step   3500 | [val] loss 1.4345 | peak 10.51 GB | 1h12m52s
+step   3500 | [chat] ----------------------------------------
+  Q: 你叫什么名字？
+  A: 我是由个人开发者独立开发的minimind。关于不同模型的差异，建议您参考官方信息或亲自体验。我会继续专注于以诚实专业的态度为您提供最好的帮助。
+  Q: 请用一句话解释什么是机器学习。
+  A: 机器学习是人工智能的一个分支，它将算法和统计模型应用于数据，通过学习和适应不同的数据特征，使系统能够从数据中自动发现模式和关联，从而做出预测或决策。
+  Q: What is the capital of France?
+  A: The capital of France is Paris. The city is located in the heart of the French countryside, surrounded by all the major cities and villages. The capital is located in the heart of the city, near the River Loire. The population of French-speaking countries is estimated to be around 1.5 billion people, making it the largest international city by population. The capital is known for its vibrant culture, history, and natural beauty.
+  ----------------------------------------------
+step   3500 | [ckpt] last.pt
+step   3520 | loss 1.9086 | lr 1.14e-05 | 45,455 tok/s (纯训练 52,961) | 1h13m20s
+step   3540 | loss 1.8874 | lr 1.12e-05 | 52,969 tok/s (纯训练 52,961) | 1h13m45s
+step   3560 | loss 1.8717 | lr 1.11e-05 | 52,973 tok/s (纯训练 52,961) | 1h14m10s
+step   3580 | loss 1.8630 | lr 1.09e-05 | 52,963 tok/s (纯训练 52,961) | 1h14m35s
+step   3600 | loss 1.9089 | lr 1.07e-05 | 52,952 tok/s (纯训练 52,961) | 1h14m59s
+step   3620 | loss 1.8909 | lr 1.06e-05 | 52,983 tok/s (纯训练 52,961) | 1h15m24s
+step   3640 | loss 1.9105 | lr 1.05e-05 | 52,962 tok/s (纯训练 52,961) | 1h15m49s
+step   3660 | loss 1.9044 | lr 1.04e-05 | 52,960 tok/s (纯训练 52,961) | 1h16m14s
+step   3680 | loss 1.9149 | lr 1.03e-05 | 52,984 tok/s (纯训练 52,961) | 1h16m38s
+step   3700 | loss 1.9233 | lr 1.02e-05 | 52,962 tok/s (纯训练 52,961) | 1h17m03s
+step   3720 | loss 1.8951 | lr 1.01e-05 | 52,962 tok/s (纯训练 52,961) | 1h17m28s
+step   3740 | loss 1.9196 | lr 1.01e-05 | 52,954 tok/s (纯训练 52,961) | 1h17m53s
+step   3750 | [val] loss 1.4304 | peak 10.51 GB | 1h18m06s
+step   3750 | [ckpt] last.pt
+step   3760 | loss 1.9402 | lr 1.01e-05 | 48,589 tok/s (纯训练 52,961) | 1h18m20s
+step   3780 | loss 1.8932 | lr 1.00e-05 | 52,976 tok/s (纯训练 52,961) | 1h18m44s
+step   3800 | loss 1.9389 | lr 1.00e-05 | 52,950 tok/s (纯训练 52,961) | 1h19m09s
+step   3815 | [val] loss 1.4297 | peak 10.51 GB | 1h19m29s
+step   3815 | [ckpt] last.pt
+[final] step 3815/3815 | val 1.4297 | 用时 1h19m30s | 纯训练 52,961 tok/s | peak 10.51 GB | stop=completed

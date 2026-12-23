@@ -1,0 +1,57 @@
+2026-12-23T07:41:00+08:00
+[done] calibration=1,628 format=979 helpful=60 concise=50 translate=30 → data/sft-extra-v2/（SHA256SUMS 5 条）· 0.0s
+[extras] {"calibration": {"written": 4884, "tokens": 306176}, "format": {"written": 2937, "tokens": 73728}, "helpful": {"written": 180, "tokens": 10240}, "concise": {"written": 150, "tokens": 12288}, "translate": {"written": 180, "tokens": 9216}} → train=0.41M token
+[100,000] train=41.2M (0.7 min)
+[200,000] train=76.9M (1.3 min)
+[400,000] train=139.7M (2.4 min)
+[500,000] train=171.4M (3.0 min)
+[700,000] train=233.6M (4.1 min)
+[800,000] train=247.8M (4.4 min)
+[verify] 段级 mask 自检 ...
+[verify] {'checked_blocks': 300, 'checked_segments': 2959, 'violations': 0}
+[done] {"train": {"tokens": 250001408, "blocks": 244142, "supervised_tokens": 189976470, "supervised_ratio": 0.7599, "conversations": 595348}, "val": {"tokens": 2001920, "blocks": 1955, "conversations": 4281, "supervised_ratio": 0.7105, "source": "data/sft-mix"}, "v2_changes": {"calibration_extras": {"file": "TEMP/data/sft-extra-v2/calibration.jsonl", "repeat": 3, "unique": 1628, "written": 4884, "tokens": 306176}, "format_extras": {"file": "TEMP/data/sft-extra-v2/format.jsonl", "repeat": 3, "unique": 979, "written": 2937, "tokens": 73728}, "helpful_extras": {"file": "TEMP/data/sft-extra-v2/helpful.jsonl", "repeat": 3, "unique": 60, "written": 180, "tokens": 10240}, "concise_extras": {"file": "TEMP/data/sft-extra-v2/concise.jsonl", "repeat": 3, "unique": 50, "written": 150, "tokens": 12288}, "mined": {"calib_kept": 3064, "fmt_kept": 2041, "listy_seen": 297368, "listy_kept": 55788, "math_listy_kept": 6250, "math_short_kept": 6250, "en_refusal_seen": 4800, "en_refusal_kept": 2378, "en_refusal_dropped": 2422, "en_helpful_seen": 85518, "en_helpful_upsampled": 16671, "translate_seen": 517, "translate_written": 1551, "en_flu_kept_1x": 770, "long_answer_seen": 12803, "long_answer_kept": 6296, "long_answer_dropped": 6507, "listy_dropped": 235330, "plain_kept": 468021}, "train_conv_by_cat": {"calibration": 4884, "format": 2937, "helpful": 180, "concise": 150, "translate": 180, "mined_plain": 468016, "mined_calib": 3064, "mined_fmt": 4082, "mined_listy_kept": 55788, "mined_long_kept": 6296, "mined_math_listy": 12500, "mined_en_helpful_up": 33342, "mined_en_refusal": 2378, "mined_translate": 1551}, "listy_ratio_after": 0.1147, "listy_rule": "assistant 任一段 ≥5 个编号/项目行 → blake2b64(line)%5==0 保留；仅等式行 ≥3 的数学列表豁免（v2c 选择性保护）", "protect_math": false, "protect_math_short": true, "en_refusal_keep_den": 2, "en_helpful_upsample": 5, "en_rule": "英文为主样本（中文字符占比<5%）：拒答模板命中→保留 1/2（分支先于 calib，含 CALIB_RE 英文重叠部分）；良性正例按 hash 1/5 选中上采样 2×", "translate_upsample": 3, "translate_ex_repeat": 6, "math_upsample": 2, "en_flu_no_upsample": true, "long_answer_keep_den": 2, "v2d_rule": "①英 prompt→中 answer 非列表样本上采样 3×（修 translate-en2zh 方向）；②引导型长答案（prompt<120 字 ∧ 答案≥600 字 ∧ 非列表/数学/翻译题）保留 1/2（压复读三题的长答案先验，大盘开放问答不动）；③concise 连贯正例 repeat 3（介绍/假设题→2~3 句答案，含英文 fluency 对冲）；④format-repeat 3（压 math-mul 非纯数字瑕疵）", "fmt_upsample": 2}}
+[done] 落位 TEMP/mix/（SHA256SUMS 4 条）· 4.4 min
+3e0cd4245b56088da892777bc8e053c2b5843adf 595348 intervals; original and replayed train/val inputs and labels match
+Replayed conversations 100000
+Replayed conversations 200000
+Replayed conversations 300000
+Replayed conversations 400000
+Replayed conversations 500000
+base {'conversations': 595348, 'headers': 879019, 'labels': 127474702, 'long': 783105, 'long_labels': 125864677, 'short': 74453, 'short_labels': 854276, 'digits': 2846, 'letters': 297, 'cut': 904, 'cut_labels': 755749, 'empty': 20557, 'alnum': 1}
+added {'conversations': 149742, 'headers': 299484, 'labels': 1729826, 'short': 299484, 'short_labels': 1729826, 'alnum': 130448, 'digits': 169036}
+S2 declared vs prompt cues [(('changed', 'state'), 74871), (('copy', 'copy'), 74871), (('lookup', 'lookup'), 74871), (('unchanged', 'state'), 74871)]
+Matched source denominators 1157042 closed 373937 short 302628 single ASCII
+shape 2 2847 299484 2847
+shape_bpe 4 2846 127414 393
+length 2 3 64559 3
+language 3 3 55966 3
+history 3 3 14079 3
+position 2 2 4713 2
+task 0 0 0 0
+main 0 0 0 0
+exact_position 0 0 0 0
+task_first 0 0 0 0
+without_position 0 0 0 0
+ignore_chars 0 0 0 0
+merge_first 0 0 0 0
+merge_first_mixed 0 0 0 0
+request_only 7 99 84221 99
+Rejoined 857558 complete S0 turns. Candidates: 99 distinct: 88
+Pure rows, visible in any user turn, visible in latest user turn
+base 3144 200 194
+added 299484 299484 187085
+Matched by value shape and width, present on both sides: 0
+matched literal.csv
+matched review.csv
+matched cells.csv
+matched d4.csv
+matched funnel.csv
+matched population.csv
+matched potential.csv
+matched prose.csv
+matched request_support.csv
+matched requests.csv
+matched roles.csv
+matched shape.csv
+T4 inputs, interval index, private feature fingerprints and all aggregate tables verified.
+2026-12-23T07:47:43+08:00

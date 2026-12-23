@@ -1,0 +1,103 @@
+2026-12-22T14:59:33+08:00
+session inactive
+2026-12-22T01:03:13+08:00 COMPLETED reports/v3-replication-20261221-r1/comparison.md
+out/v3-replication/20261221-r1/logs/S0_43.exit EXIT:0 step=3815 val=1.4458 tps=52962 stop=completed
+out/v3-replication/20261221-r1/logs/S0_44.exit EXIT:0 step=3815 val=1.4298 tps=52976 stop=completed
+out/v3-replication/20261221-r1/logs/S2_43.exit EXIT:0 step=3815 val=1.4458 tps=52963 stop=completed
+out/v3-replication/20261221-r1/logs/S2_44.exit EXIT:0 step=3815 val=1.4297 tps=52961 stop=completed
+|43|+45 [18.0, 73.0]|+192 [134.0, 255.0]|通过|
+|44|+51 [24.0, 78.0]|+214 [153.0, 275.0]|通过|
+
+[语言与题族](groups.csv) · [配对区间](paired.csv) · [历史变化测试](order.csv) · [详细指标](metrics.csv)
+
+历史变化测试 V 交换两个初值，O 调换表格顺序。all_six 为原题和两个变体六问均对的组数。区间按每个种子的相同题族和情境配对计算，不跨种子合并题量。训练日志中的验证子集随种子变化。
+2026-12-22T01:03:13+08:00 COMPLETED reports/v3-replication-20261221-r1/comparison.md
+reports/v3-replication-20261221-r1: 129 OK
+out/v3-replication/20261221-r1/snapshot: 33 OK
+out/v3-replication/20261221-r1/pair-43: 75 OK
+out/v3-replication/20261221-r1/pair-44: 75 OK
+out/v3-replication/20261221-r1/measure/S0_43: 30 OK
+out/v3-replication/20261221-r1/measure/S0_44: 30 OK
+out/v3-replication/20261221-r1/measure/S2_43: 30 OK
+out/v3-replication/20261221-r1/measure/S2_44: 30 OK
+reports/2026-12-22-v3-replication-review: 3 OK
+reports/2026-12-22-v3-replication-closeout: 2 OK
+reports/v3-sampler-20261221-s42: 39 OK
+reports/v3-short-20261221-p1: 68 OK
+reports/v3-cross-20261222-e1: 7 OK
+reports/v3-keep-20261222-k1: 4 OK
+reports/2026-12-21-v3-order-42: 5 OK
+reports/2026-12-21-s2-review: 6 OK
+reports/2026-12-21-v3-replication-start: 9 OK
+out/v3-short/20261221-p1/s2: 8 OK
+inputs: 20 OK
+Both corpora verified, identical paired orders, three distinct seed trajectories
+out/v3-replication/20261221-r1/S0_43/last.pt: OK
+{"name": "S0_43", "seed": 43, "arm": "S0", "step": 3815, "tokens": 250019840, "permutation_sha256": "5b9818e344b17edce54d4983ede3437a22f5ed8cc8f53aae9b4ef0a1757af468", "sha256": "da47961a8b111b6ee3a520fcd9f225710a4005d7ba3eafeb8aef92ac590b77b9", "peak_gib": 10.51, "exit": "EXIT:0 step=3815 val=1.4458 tps=52962 stop=completed"}
+out/v3-replication/20261221-r1/S2_43/last.pt: OK
+{"name": "S2_43", "seed": 43, "arm": "S2", "step": 3815, "tokens": 250019840, "permutation_sha256": "5b9818e344b17edce54d4983ede3437a22f5ed8cc8f53aae9b4ef0a1757af468", "sha256": "4e6a6d6f090a1e62a6bee68a49a4a968edc65be8b4052af64950a9b7feef639e", "peak_gib": 10.51, "exit": "EXIT:0 step=3815 val=1.4458 tps=52963 stop=completed"}
+out/v3-replication/20261221-r1/S2_44/last.pt: OK
+{"name": "S2_44", "seed": 44, "arm": "S2", "step": 3815, "tokens": 250019840, "permutation_sha256": "c15429a99d3423c62058a19227a72127eeff70eb5e6e27dff48189302f8b14d5", "sha256": "fd0d7eea76cde3ba287b1de4ff99794e5d02451d897fb4f009c754babd67238b", "peak_gib": 10.51, "exit": "EXIT:0 step=3815 val=1.4297 tps=52961 stop=completed"}
+out/v3-replication/20261221-r1/S0_44/last.pt: OK
+{"name": "S0_44", "seed": 44, "arm": "S0", "step": 3815, "tokens": 250019840, "permutation_sha256": "c15429a99d3423c62058a19227a72127eeff70eb5e6e27dff48189302f8b14d5", "sha256": "0544c7cd25e029cf5caf11b2620df5575fca04fb9de14cb82f863f6b5b2c2820", "peak_gib": 10.51, "exit": "EXIT:0 step=3815 val=1.4298 tps=52976 stop=completed"}
+Stored 6 sets and 908 error cards
+# S0 / S2 配对复验
+
+开发集自动结果。保持项待匿名复核，保留现役 A。42 为原发现组，43、44 为新增种子。
+
+|种子|组|成对 /96|严格 /384|保留 /96|错抄新值 /96|SFT PPL|旧 / 新 PPL|rep-4|
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|43|S0|0|1|0|4|4.201|15.290 / 18.850|0.1541|
+|43|S2|45|193|50|35|4.201|15.286 / 18.853|0.1416|
+
+|种子|成对增量与 95% 区间|严格增量与 95% 区间|自动条件|
+|---|---:|---:|---|
+|43|+45 [18.0, 73.0]|+192 [134.0, 255.0]|通过|
+
+[语言与题族](groups.csv) · [配对区间](paired.csv) · [历史变化测试](order.csv) · [详细指标](metrics.csv)
+
+历史变化测试 V 交换两个初值，O 调换表格顺序。all_six 为原题和两个变体六问均对的组数。区间按每个种子的相同题族和情境配对计算，不跨种子合并题量。训练日志中的验证子集随种子变化。
+43 regenerated, all files identical
+Stored 6 sets and 862 error cards
+# S0 / S2 配对复验
+
+开发集自动结果。保持项待匿名复核，保留现役 A。42 为原发现组，43、44 为新增种子。
+
+|种子|组|成对 /96|严格 /384|保留 /96|错抄新值 /96|SFT PPL|旧 / 新 PPL|rep-4|
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|44|S0|0|2|0|2|4.201|15.301 / 18.858|0.1420|
+|44|S2|51|216|56|32|4.202|15.299 / 18.854|0.1212|
+
+|种子|成对增量与 95% 区间|严格增量与 95% 区间|自动条件|
+|---|---:|---:|---|
+|44|+51 [24.0, 78.0]|+214 [153.0, 275.0]|通过|
+
+[语言与题族](groups.csv) · [配对区间](paired.csv) · [历史变化测试](order.csv) · [详细指标](metrics.csv)
+
+历史变化测试 V 交换两个初值，O 调换表格顺序。all_six 为原题和两个变体六问均对的组数。区间按每个种子的相同题族和情境配对计算，不跨种子合并题量。训练日志中的验证子集随种子变化。
+44 regenerated, all files identical
+Stored 12 sets and 1770 error cards
+# S0 / S2 配对复验
+
+开发集自动结果。保持项待匿名复核，保留现役 A。42 为原发现组，43、44 为新增种子。
+
+|种子|组|成对 /96|严格 /384|保留 /96|错抄新值 /96|SFT PPL|旧 / 新 PPL|rep-4|
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|42|S0|0|1|0|5|4.198|15.291 / 18.849|0.1061|
+|42|S2|48|214|55|35|4.197|15.286 / 18.839|0.1295|
+|43|S0|0|1|0|4|4.201|15.290 / 18.850|0.1541|
+|43|S2|45|193|50|35|4.201|15.286 / 18.853|0.1416|
+|44|S0|0|2|0|2|4.201|15.301 / 18.858|0.1420|
+|44|S2|51|216|56|32|4.202|15.299 / 18.854|0.1212|
+
+|种子|成对增量与 95% 区间|严格增量与 95% 区间|自动条件|
+|---|---:|---:|---|
+|42|+48 [22.0, 74.0]|+213 [161.0, 269.0]|通过|
+|43|+45 [18.0, 73.0]|+192 [134.0, 255.0]|通过|
+|44|+51 [24.0, 78.0]|+214 [153.0, 275.0]|通过|
+
+[语言与题族](groups.csv) · [配对区间](paired.csv) · [历史变化测试](order.csv) · [详细指标](metrics.csv)
+
+历史变化测试 V 交换两个初值，O 调换表格顺序。all_six 为原题和两个变体六问均对的组数。区间按每个种子的相同题族和情境配对计算，不跨种子合并题量。训练日志中的验证子集随种子变化。
+all regenerated, all files identical
+Review labels and summary identical

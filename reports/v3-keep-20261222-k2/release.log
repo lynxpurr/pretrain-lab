@@ -1,0 +1,9 @@
+out/hf-release-v2e-30b/model.safetensors: OK
+out/hf-release-v2e-30b/last.pt: OK
+out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf: OK
+out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-f16.gguf: OK
+out/hf-sft-v2e/model.safetensors: OK
+out/hf-sft-v2e/config.json: OK
+out/gguf/ZhenLM-140M-SFT-v2e-Q8_0.gguf: OK
+out/gguf/ZhenLM-140M-SFT-v2e-f16.gguf: OK
+out/hf-sft-v2e/last.pt: OK

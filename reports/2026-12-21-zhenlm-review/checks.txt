@@ -1,0 +1,80 @@
+README.md: OK
+audit_sampling.py: OK
+sampling.txt: OK
+extra-probes.csv: OK
+f16-raw.csv: OK
+legacy-eval-dev.csv: OK
+legacy-holdout-v3.csv: OK
+local-eval-dev.csv: OK
+local-holdout-v3.csv: OK
+paired.csv: OK
+q8-chat.csv: OK
+q8-demo-42.csv: OK
+q8-demo-43.csv: OK
+q8-demo-44.csv: OK
+q8-raw.csv: OK
+tests.json: OK
+tests-holdout.json: OK
+tests-holdout-v3.json: OK
+train.bin: OK
+train.labels.bin: OK
+val.bin: OK
+val.labels.bin: OK
+out/hf-release-v2e-30b/model.safetensors: OK
+out/hf-release-v2e-30b/last.pt: OK
+out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-Q8_0.gguf: OK
+out/hf-gguf-release-v2e-30b/ZhenLM-140M-SFT-v2e-30b-f16.gguf: OK
+out/hf-sft-v2e/model.safetensors: OK
+out/hf-sft-v2e/config.json: OK
+out/gguf/ZhenLM-140M-SFT-v2e-Q8_0.gguf: OK
+out/gguf/ZhenLM-140M-SFT-v2e-f16.gguf: OK
+out/hf-sft-v2e/last.pt: OK
+0c0096cc172e8a580f4e0a766d91ce8fffbcd771aadee9cf7b32585295a71ff9  out/main140m/last.pt
+3bad0e9c0cce5e45e72228ca4f4cc70858052369196003cba39c988fbde80531  out/zhenlm-140m-30b/last.pt
+a549752d206705fcb95295458358185f9697849cb920282b43069777d4792871  data/shards/val.bin
+7f7fd828048a2b546aea445d8c7e4d2d9645da687db884677908ba29b2528a18  data/shards-zhenlm-140m-30b-v2/val.bin
+05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6  data/tokenizer-32k/tokenizer.json
+tests/test_demo.py
+OK demo: host selection, preflight, model override, health and chat
+tests/test_eval_schema.py
+OK data/eval/tests.json: 18 questions, 13 tags
+OK data/eval/tests-holdout.json: 30 questions, 13 tags
+OK data/eval/tests-holdout-v3.json: 90 questions, 13 tags
+OK capability blocks: {'math': 14, 'translate': 14, 'calibration': 6}
+OK ids: unique within each set; dev disjoint from holdout v3; holdout v2 ⊆ v3 (30 ⊆ 90)
+tests/test_identity.py
+OK identity-v1: historical keyword scores preserved, both suites validated
+OK identity-v1: 45 archived decisions reproduced
+tests/test_leak_checker.py
+OK positive control: known short-prompt collision caught (EXIT 1)
+OK negative control: holdout v3 vs clean fixture = 0 hits (EXIT 0)
+OK source and extras: both directions, short prompts, empty text, role filtering
+OK negative control: holdout v3 vs real extras = 0 hits (EXIT 0)
+tests/test_release.py
+OK v1.1.0 inventory, invalid pins, mock downloads and corrupt Q8 rejection
+tests/test_reproduce_eval.py
+OK CPU eval: download-only dev + holdout, required PPL error, local validation and tokenizer
+tests/check_links.py
+OK README.md
+OK README.zh.md
+OK MODEL_CARD.md
+OK MODEL_CARD.en.md
+OK CHANGELOG.md
+OK REPORT.md
+OK docs/quickstart.md
+OK docs/reproduction.md
+OK docs/evaluation.md
+OK docs/architecture.md
+OK docs/faq.md
+OK docs/release-notes-v1.0.0.md
+OK docs/release-notes-v1.1.0.md
+
+OK 13 documents, 0 broken local links
+SFT first microbatch supervised 80.55%
+SFT input positions 157,897,159/250,001,408 (63.159%)
+Offsets away from block boundary 99.900%
+Inside an answer at window start 123,680/183,254
+Prefix labels missing the prompt 18,056,937/127,406,167 (14.173%)
+Metadata supervised 189,976,470, actual stored labels 189,914,530
+Pretraining RNG matched. Input reads 30,000,021,504
+Pretraining input positions 18,961,981,369/30,000,000,000 (63.207%)

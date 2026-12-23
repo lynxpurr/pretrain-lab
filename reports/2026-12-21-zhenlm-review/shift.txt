@@ -1,0 +1,14 @@
+v2e first supervised 80.55%
+v2e 250001408 positions 816134 pairs 751888 distinct 421559 fully sampled
+v2h first supervised 76.53%
+v2h 250001408 positions 824042 pairs 751337 distinct 421493 fully sampled
+vs v2e v2h common 751337 retained 0.99927 both 241499 only_v2e 179730 only_variant 179994 neither 150114 changed_share 0.47878
+v2i first supervised 67.18%
+v2i 250001408 positions 816330 pairs 751952 distinct 422346 fully sampled
+vs v2e v2i common 751880 retained 0.99999 both 241412 only_v2e 180141 only_variant 180869 neither 149458 changed_share 0.48014
+v2j first supervised 77.82%
+v2j 250001408 positions 816189 pairs 751940 distinct 422045 fully sampled
+vs v2e v2j common 742970 retained 0.98814 both 239348 only_v2e 176654 only_variant 177206 neither 149762 changed_share 0.47628
+v2k first supervised 80.62%
+v2k 250001408 positions 816215 pairs 751913 distinct 421582 fully sampled
+vs v2e v2k common 742934 retained 0.98809 both 238273 only_v2e 177703 only_variant 177763 neither 149195 changed_share 0.47846

@@ -1,0 +1,5 @@
+arm,task,n,strict,shape,opening,ended,overwritten,literal_matches
+S2_43,copy,96,54,54,65,60,0,83
+S2_43,lookup,96,9,15,32,25,0,30
+S2_43,changed,96,80,83,87,96,0,93
+S2_43,unchanged,96,50,85,86,96,35,51

@@ -1,0 +1,11 @@
+{
+  "name": "S0_44",
+  "seed": 44,
+  "arm": "S0",
+  "step": 3815,
+  "tokens": 250019840,
+  "permutation_sha256": "c15429a99d3423c62058a19227a72127eeff70eb5e6e27dff48189302f8b14d5",
+  "sha256": "0544c7cd25e029cf5caf11b2620df5575fca04fb9de14cb82f863f6b5b2c2820",
+  "peak_gib": 10.51,
+  "exit": "EXIT:0 step=3815 val=1.4298 tps=52976 stop=completed"
+}

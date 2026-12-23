@@ -1,0 +1,6 @@
+3B RNG matched, reads 3000041472 distinct positions 1896440463
+train=3B val=3B eligible=50687 matches=941 matched_fraction=1.856% sampled_first_match=565 lower_bound=1.115%
+train=3B val=30B eligible=57704 matches=786 matched_fraction=1.362% sampled_first_match=401 lower_bound=0.695%
+30B RNG matched, reads 30000021504 distinct positions 18961981369
+train=30B val=3B eligible=50687 matches=3402 matched_fraction=6.712% sampled_first_match=1916 lower_bound=3.780%
+train=30B val=30B eligible=57704 matches=8006 matched_fraction=13.874% sampled_first_match=4871 lower_bound=8.441%

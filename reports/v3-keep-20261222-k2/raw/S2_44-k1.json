@@ -1,0 +1,21 @@
+{
+  "model": "S2_44",
+  "checkpoint": "out/v3-replication/20261221-r1/S2_44/last.pt",
+  "sha256": "fd0d7eea76cde3ba287b1de4ff99794e5d02451d897fb4f009c754babd67238b",
+  "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6",
+  "step": 3815,
+  "precision": "fp32",
+  "greedy": true,
+  "system": false,
+  "stop_ids": [
+    0,
+    2
+  ],
+  "long_limit": 128,
+  "translate_limit": 64,
+  "scorer": "f8be099fd21b2fbbc32d8ffed13217e5de9974c9b80ea71c35faeb794b0b10e1",
+  "base_scorer": "f8a80cb1ad90dbed615634a7cf7fe78c0252b6b7fcdf47010ea9ca9785b16817",
+  "cases": "e82a5664fac2dff89b7321afd03c0cd3fcc653968f974a49209bdefe93e5404d",
+  "outputs": "93110620f0af8d5a98369dcefc748167786c4472121e1ab3e55e7d4450cd050b",
+  "seconds": 26.4
+}

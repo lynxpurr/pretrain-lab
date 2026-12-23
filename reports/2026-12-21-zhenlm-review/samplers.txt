@@ -1,0 +1,4 @@
+dialogue labels in file 127474702 completed user->assistant occurrences 816134
+offset input 250019840 distinct_positions 157897159 assistant_labels_read 127406167 distinct_labels 80490187 pair_occurrences_read_in_full 452627 occurrence_coverage 55.46%
+aligned_replacement input 250019840 distinct_positions 158106624 assistant_labels_read 127393101 distinct_labels 80568935 pair_occurrences_read_in_full 514961 occurrence_coverage 63.10%
+aligned_permutation input 250019840 distinct_positions 250001408 assistant_labels_read 127482674 distinct_labels 127474702 pair_occurrences_read_in_full 816134 occurrence_coverage 100.00%

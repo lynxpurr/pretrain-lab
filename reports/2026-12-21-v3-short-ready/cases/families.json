@@ -1,0 +1,36 @@
+{
+  "dev": [
+    "zh_kites",
+    "zh_cast",
+    "zh_sheet",
+    "zh_pottery",
+    "en_trail",
+    "en_kitchen",
+    "en_racing",
+    "en_gallery"
+  ],
+  "pilot": [
+    "zh_pilot",
+    "en_pilot"
+  ],
+  "blind_reserved": [
+    "zh_cable",
+    "zh_ferry",
+    "zh_sky",
+    "zh_post",
+    "en_orchestra",
+    "en_rail",
+    "en_carving",
+    "en_seating"
+  ],
+  "training_domains": [
+    "ink",
+    "robots",
+    "lockers",
+    "workshop",
+    "tiles",
+    "crates"
+  ],
+  "pilot_seed": 97521,
+  "dev_seed": 236019
+}

@@ -1,0 +1,3 @@
+S0_43 step 250 tokens seen 16384000 finite parameters 137847552 AdamW entries 114
+S0 recipe with seed 43 verified. Sampler state and permutation matched. Next batch: [80267, 222785, 219706, 66954, 142178, 144562, 77351, 169041]
+S0_43 step 250 sha256 4313c43acd84549706c1dc124897d294dd6824f34e6672c4dcefca09ab87df66

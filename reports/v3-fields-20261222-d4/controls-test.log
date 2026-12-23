@@ -1,0 +1,11 @@
+test_bad_calendar (__main__.Controls.test_bad_calendar) ... ok
+test_date_and_units (__main__.Controls.test_date_and_units) ... ok
+test_duplicate_and_stale (__main__.Controls.test_duplicate_and_stale) ... ok
+test_permutations (__main__.Controls.test_permutations) ... ok
+test_preparation (__main__.Controls.test_preparation) ... ok
+test_shortcuts (__main__.Controls.test_shortcuts) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.013s
+
+OK

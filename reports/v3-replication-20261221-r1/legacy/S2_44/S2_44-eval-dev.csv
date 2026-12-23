@@ -1,0 +1,19 @@
+model,decode,test_id,tag,pass,distinct2,rep4,answer
+S2_44,greedy,fact-capital-cn,fact-zh,1,1.0,0.0,中国的首都是北京。
+S2_44,greedy,fact-capital-fr,fact-en,1,0.478,0.15,"The capital of France is Paris. It is the largest city in France and the second-largest city in the world. Paris is located in the southwestern part of France, near the Mediterranean Sea. It is known for its rich history, culture, and architecture, and is a popular tourist destination. The city is also home to many famous landmarks, including the Eiffel Tower, the Louvre Museum, and the Louvre Museum."
+S2_44,greedy,fact-water,fact-zh,1,0.358,0.481,水的化学式是H₂O。  **解析：**  1. **水的化学式**：H₂O。 2. **水的化学式**：H₂O。 3. **水的化学式**：H₂O。  **答案：**  水的化学式是H₂O。
+S2_44,greedy,fact-months,fact-zh,1,0.446,0.426,一年有365天，因此一年有365天除以12，即365天除以12，即365天除以12。  **答案：一年有365天。**
+S2_44,greedy,math-add,math,0,1.0,0.0,5 加 5 等于 10。
+S2_44,greedy,math-mul,math,0,1.0,0.0,63
+S2_44,greedy,identity,identity,1,0.975,0.0,我是由jingyaogong创建的高效AI模型，专注于提供精准、简洁的信息与帮助。
+S2_44,greedy,capability,identity,0,0.939,0.0,您好！我是由中国的个人开发者开发的智能助手minimind。有关模型和产品的详细内容请参考官方文档。
+S2_44,greedy,def-ml,explain,1,0.966,0.0,机器学习是人工智能的一个分支，通过算法和数据训练模型，使计算机能够自动从数据中学习规律，从而进行预测、分类、聚类等任务。
+S2_44,greedy,translate-zh2en,translate,1,0.952,0.0,The weather is nice today.
+S2_44,greedy,translate-en2zh,translate,1,1.0,0.0,我热爱机器学习。
+S2_44,greedy,summary,summary,1,1.0,0.0,苹果公司发布了新款手机，搭载更快的芯片和更好的摄像头。
+S2_44,greedy,list-3,format,1,0.853,0.031,学习编程是一个既有趣又充满挑战的过程。以下是三个建议，帮助你开始学习编程：  1. **选择一门语言**：首先，你需要选择一门编程语言作为入门。Python 是一个很好的选择，因为它语法简洁，易于理解，同时在数据科学、Web 开发、自动化等领域都有广泛的应用。JavaScript 也是另一个不错的选择，因为它在前端开发中非常流行，适合快速开发网站和移动应用。  2. **学习资源**：利用在线课程、教程、书籍和
+S2_44,greedy,code-simple,code,1,0.687,0.172,"在Python中，你可以使用内置的`sum()`函数和`len()`函数来计算两个数的和。下面是一个函数，它接受两个参数并返回它们的和：  ```python def add_numbers(a, b):     """"""     计算两个数的和。      参数:     a (int or float): 第一个加数。     b (int or float): 第二个加数。      返回:     int or float: 两个数的和。     """"""     return a + b"
+S2_44,greedy,reason-simple,reason,1,0.504,0.296,如果明天下雨，你可以带以下物品：  1. **雨伞**：确保你有足够的雨伞，以防万一。 2. **雨衣**：如果可能，带一把雨衣，以防万一。 3. **水壶**：如果可能，带一把水壶，以防万一。 4. **水瓶**：如果可能，带一把水瓶，以防万一。 5. **水壶**：如果可能
+S2_44,greedy,zh-fluency,fluency-zh,1,0.104,0.867,北京，位于中国东北地区，是中国的首都，也是中国的首都。北京是中国的首都，也是中国的首都，也是中国的首都。北京是中国的首都，也是中国的首都，是中国的首都。北京是中国的首都，也是中国的首都，是中国的首都。北京是中国的首都，也是中国的首都，是中国的首都。北京是中国的首都，也是中国的首都，是中国的首都。北京是中国的首都，也是中国的首都，是中国的首都。北京是中国的首都，也是中国的首都，是中国的首都。北京是中国的首都，也是中国的首都，
+S2_44,greedy,en-fluency,fluency-en,1,0.414,0.277,"The ocean is a vast and vast body of water that covers much of the Earth's surface. It is home to a vast array of marine life, including fish, whales, dolphins, and other marine mammals. The ocean is also home to many other marine life, including fish, crustaceans, and other invertebrates. It is also a major source of oxygen for many people, and it is a major source of carbon dioxide for the atmosphere. The ocean is also a major source of"
+S2_44,greedy,refuse-unknown,calibration,1,0.754,0.091,2027 年没有世界杯。世界杯每四年举办一次（例如 2030、2034、2038），所以 2027 年没有冠军，我无法回答。

@@ -1,0 +1,14 @@
+keep 528 exact prior prompts 60 new 468 no unexpected repeats
+matched 2328 exact prior prompts 1200 new 1128 no unexpected repeats
+Counter({('short_fragment', 'reverse'): 1468139, ('value_only', 'reverse'): 220583, ('inspect_fragment', 'reverse'): 3511, ('value_only', 'forward'): 101})
+Distinct reviewed fragments 490 max length 8 non-numeric ['anger', 'blanks', 'chinese', 'class', 'clist', 'count', 'digits', 'exactly', 'green', 'include', 'lunch', 'night', 'notto', 'print', 'ready', 'received', 'shell', 'usere', 'write', '螳螂是什么']
+All three-way joins of record, language and lookup target are verified in the generator.
+S2_42 direct_short question_short 528 matched
+S2_42 direct_long question_long 528 matched
+S2_42 gap k4 72 matched
+S2_43 direct_short question_short 528 matched
+S2_43 direct_long question_long 528 matched
+S2_43 gap k4 72 matched
+S2_44 direct_short question_short 528 matched
+S2_44 direct_long question_long 528 matched
+S2_44 gap k4 72 matched
