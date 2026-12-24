@@ -155,6 +155,12 @@ yet kept the requested name in 15, 13 and 23 fewer responses. Seven
 requests went from exact copies to number-containing fragments in all
 three seeds. These requests cover only three of the 16 contexts.
 
+A [separate instruction-switching check](reports/v3-keep-20261224-f14/README.md)
+marked the two parts of each line explicitly. A and all three S0 controls
+scored zero on exact copying and extraction, so this check stopped before
+testing S2. The [offline copy regression tool](reports/v3-keep-20261224-f15/README.md)
+uses the earlier natural-sentence tasks and keeps their denominators separate.
+
 [Replication](reports/2026-12-22-v3-replication-closeout/README.md) ·
 [Recheck](reports/2026-12-22-v3-recheck/README.md) ·
 [Review](reports/2026-12-21-s2-review/README.md) ·

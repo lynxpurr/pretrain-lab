@@ -1,0 +1,9 @@
+test_candidate_integrity_and_rescoring (__main__.PairedChecks.test_candidate_integrity_and_rescoring) ... ok
+test_mismatched_files (__main__.PairedChecks.test_mismatched_files) ... ok
+test_s0_identity (__main__.PairedChecks.test_s0_identity) ... ok
+test_three_pairs (__main__.PairedChecks.test_three_pairs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.283s
+
+OK

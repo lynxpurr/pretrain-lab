@@ -323,3 +323,11 @@
 [F13](../reports/v3-keep-20261223-f13/README.md)复用 d1 的 7 份权重和英文复制指令。新开发输入为 16 个情境、两种语序、两个人名和两个数值，共 128 条。使用真实分词检查同组非槽位不变，完整提示与目标句核对旧开发题及 S2 训练和验证段。训练样本的反向包含明细仅存本地。未读取独立盲测题面。F13 题已曝光，不作训练补丁或独立验收。
 
 [输入来源](../reports/v3-keep-20261223-f13/prepared/sources.sha256) · [去重统计](../reports/v3-keep-20261223-f13/prepared/audit.json) · [检查点引用](../reports/v3-keep-20261223-f13/references.json) · [冻结清单](../reports/v3-keep-20261223-f13/frozen.sha256) · [基线后登记](../reports/v3-keep-20261223-f13/candidate-review.json) · [完整归档](../reports/v3-keep-20261223-f13/SHA256SUMS)。896 条新回答仅用于开发诊断，没有产生新权重。
+
+### 2026-12-24 · 05f F14 同行切换与 F15 离线回归
+
+[F14](../reports/v3-keep-20261224-f14/README.md)使用 F13 的全部 128 条已曝光开发记录，按原主句和带数字修饰语的边界切分。每行 3 个任务共 384 条提示，四个既有基线产生 1,536 条回答。未测 S2。完整新提示和整行没有未预期重叠，5 种常用数字片段在训练消息中出现 18 次。排除涉及的三个情境的 104 行敏感性检查另列。原始反向匹配明细只留本地。
+
+[扫描摘要](../reports/v3-keep-20261224-f14/prepared/audit.json) · [运行前复核](../reports/v3-keep-20261224-f14/prepared/fragment-review.json) · [冻结清单](../reports/v3-keep-20261224-f14/frozen.sha256) · [检查点引用](../reports/v3-keep-20261223-f13/references.json) · [完整归档](../reports/v3-keep-20261224-f14/SHA256SUMS)。
+
+[F15](../reports/v3-keep-20261224-f15/README.md)仅读取原有 d1、F12、F13 的题表、元数据和回答。保留三个种子的复算 JSON 及[输入指纹](../reports/v3-keep-20261224-f15/inputs.sha256)。没有新训练数据、权重或模型输出。

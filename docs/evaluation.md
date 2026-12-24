@@ -5,7 +5,7 @@ and the [verification report](../reports/2026-12-19-v110-repro.md).
 Sections 3–6 preserve the earlier 3B-base experiments and review history.
 The [December 21 sampler screen](#12-sampler-screen-2026-12-21) used the
 released model as a reference. It did not change the release.
-Sections 13–23 cover the local short-answer studies, the
+Sections 13–24 cover the local short-answer studies, the
 [limits of the field review](#18-coverage-of-the-field-review-2026-12-22)
 and the [copy regressions](#22-training-data-overlap-and-copy-regressions-2026-12-23).
 
@@ -694,3 +694,31 @@ containing the correct number and ended normally. They involved 18
 distinct requests. Of the 33, 45 and 44 newly correct copies, respectively
 15, 27 and 30 already had the full sentence as a prefix in S0.
 The pilot leaves long-answer and translation retention unresolved.
+
+## 24. Switching between a whole line and one side (2026-12-24)
+
+The [F14 protocol](../specs/2026-12-24-v3-f14-switch.md) used all 128
+F13 examples. Each marked line received three equally long instructions
+asking for the whole line, the side containing the name or the side
+containing the number. Answering the first side for names and the second
+for numbers can pass half the triples if the full line is copied correctly.
+Testing both word orders rejects that shortcut.
+
+| Model | F13 exact sentences /128 | F14 exact responses /384 | All three ended /128 | All three ended with distinct text /128 |
+|---|---:|---:|---:|---:|
+| A | 90 | 0 | 12 | 3 |
+| S0_42 | 73 | 0 | 0 | 0 |
+| S0_43 | 54 | 0 | 8 | 0 |
+| S0_44 | 44 | 0 | 0 | 0 |
+
+Each S0 failed the [predeclared baseline criteria](../reports/v3-keep-20261224-f14/baseline/decision.json).
+No S2 model was tested. The inputs differ from F13 in the instruction,
+punctuation, length and separator. The result cannot isolate any one change.
+A [post-hoc check](../reports/v3-keep-20261224-f14/diagnostic.csv) found
+that none of the 1,401 length-limited texts could become exact answers
+by appending more text. Ignoring case and punctuation also yielded zero
+normally ended phrase matches.
+
+The [F15 regression reader](../reports/v3-keep-20261224-f15/README.md)
+returns separate results for three d1 pools and F13. It uses recorded
+natural-sentence answers, with no new inference or change to acceptance.

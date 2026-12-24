@@ -107,6 +107,10 @@ found that higher exact-copy totals can hide cases where S2 drops a name.
 The [new 16-context pilot](../reports/v3-keep-20261223-f13/README.md)
 also found this pattern in both word orders. All seven requests with
 the same regression in every seed came from three contexts.
+The [marked-line pilot](../reports/v3-keep-20261224-f14/README.md)
+stopped at the baseline stage. Future regressions can use the
+[existing natural-sentence tasks](../reports/v3-keep-20261224-f15/README.md)
+to track lost names and gains from stopping on time separately.
 Long-answer and translation retention remain unresolved, and v2e-30b
 remains deployed.
 

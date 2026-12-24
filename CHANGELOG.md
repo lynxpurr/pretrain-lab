@@ -17,6 +17,16 @@ training changes, evaluation decisions and remaining tasks. The
 verifies 30 inventories and the three original training protocols
 without model weights. The released checkpoint remains v2e-30b.
 
+### Local evaluation (2026-12-24)
+
+- Completed the [F14 switching baseline](reports/v3-keep-20261224-f14/README.md).
+  No exact answers were observed across 1,536 requests. The protocol stopped
+  the comparison before candidate inference.
+- Added a [paired copy regression reader](tools/copy_regression.py) for
+  existing d1 and F13 outputs. It verifies the candidate identity across
+  the two files, checks the paired S0 seed and reports the four pools separately.
+  No training or deployment changes.
+
 ### Local evaluation (2026-12-23)
 
 - Ran a [sentence copying pilot](reports/v3-keep-20261223-f13/README.md)

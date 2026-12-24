@@ -1,0 +1,12 @@
+test_boundaries (__main__.SwitchTests.test_boundaries) ... ok
+test_fixed_position_cannot_pass_swaps (__main__.SwitchTests.test_fixed_position_cannot_pass_swaps) ... ok
+test_gate_counts_contexts_not_variants (__main__.SwitchTests.test_gate_counts_contexts_not_variants) ... ok
+test_join_and_invalid_grades (__main__.SwitchTests.test_join_and_invalid_grades) ... ok
+test_joint_upper_bound_and_clustered_contrasts (__main__.SwitchTests.test_joint_upper_bound_and_clustered_contrasts) ... ok
+test_reject_mixed_or_missing_groups (__main__.SwitchTests.test_reject_mixed_or_missing_groups) ... ok
+test_termination_and_choice (__main__.SwitchTests.test_termination_and_choice) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.141s
+
+OK

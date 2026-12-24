@@ -67,6 +67,7 @@ __pycache__/
 !reports/v3-audit-20261222-t1/*.log
 !reports/v3-audit-20261223-t4/*.log
 !reports/v3-keep-20261223-f13/*.log
+!reports/v3-keep-20261224-f14/*.log
 reports/**/*.tmp
 
 # 本地 agent 配置/规程（私有，不随仓库发布）
@@ -103,6 +104,8 @@ reports/**/*.tmp
 !/specs/2026-12-23-v3-t4-common-support.md
 !/specs/2026-12-21-v3-replication.frozen.txt
 !/specs/2026-12-23-v3-integration.md
+!/specs/2026-12-24-v3-f14-switch.md
+!/specs/2026-12-24-v3-f15-copy-regression.md
 
 # 第二复核工作区（盲化标签；完成后只发布 report/labels）
 /review/
