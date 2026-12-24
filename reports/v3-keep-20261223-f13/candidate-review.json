@@ -1,0 +1,26 @@
+{
+  "baseline": "0e77ddfe1e9b78c0763d6985229f9a0ab109d91f004856e4592c9444c87f95b8",
+  "baseline_check": "6129a6d72154bc4c452312d04a5ea88c28e67aaa5a39db8052d93501b7dcec40",
+  "decision": "measure_all_three",
+  "frozen": "5d29cd0deb6166e438e9935d093cf0f83a152c08203285a7677ba0f399d6a961",
+  "outputs": {
+    "A": "6e7e0baf013071f686f947f8c3ff84f28f618c277a1515ae0209971bdb9f0a6a",
+    "S0_42": "00b4a5d9b86a310bd10bdfe0c614c716c4223de6bd5a4e4011954bc0433e8626",
+    "S0_43": "5ee40900bb44f84dda8aa31b78f20135e12ed36b323ea518e8f1629f838020f4",
+    "S0_44": "3b5fa5b24e7acb1f4e54f51bd03dc3c136fd4f4a3c63a331878a14fb69d70a53"
+  },
+  "reason": "S0 successful contexts 6, 5, 6. With any single context removed, at least 10, 4, 5 complete groups remain. Both orders have at least two successes in every S0. Use the entire predeclared set. No claim of task equivalence or AC5 acceptance.",
+  "report": {
+    "contrasts.csv": "2e9e850c88d95d074bd29edb82bff48cc24dcc726d078fc7cd5b5c90a91e27a9",
+    "decision.json": "0e77ddfe1e9b78c0763d6985229f9a0ab109d91f004856e4592c9444c87f95b8",
+    "groups.csv": "e570614c0838ee1ccad0d666ac7cc5420c1bf656e99d687ba739819d85c2dc2b",
+    "summary.csv": "ad4a85d987f50b0e192becc1206e88a98949473b4902203012aa039371b79501"
+  },
+  "scope": "same 128 cases, same decoding, all three pairs, no retuning",
+  "subjects": [
+    "S2_42",
+    "S2_43",
+    "S2_44"
+  ],
+  "time": "2026-12-23T19:07:21+08:00"
+}

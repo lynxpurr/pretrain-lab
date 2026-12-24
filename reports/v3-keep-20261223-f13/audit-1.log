@@ -1,0 +1,9 @@
+2026-12-23T19:02:44+08:00
+Prior conversations 6452 old copy templates 66 new 32
+Positive overlap controls passed
+Scanned 6443 counters {}
+Scanned 32795 counters {}
+Scanned 2381577 counters {}
+turns {('tests', 'user'): 18, ('tests', 'legacy_key'): 48, ('tests-holdout-v3', 'user'): 90, ('tests-holdout-v3', 'legacy_key'): 275, ('screen', 'user'): 224, ('screen', 'target'): 192, ('screen', 'assistant'): 32, ('review19', 'user'): 30, ('review19', 'target'): 24, ('review19', 'assistant'): 6, ('probes', 'user'): 2112, ('probes', 'target'): 1728, ('order', 'user'): 128, ('order', 'target'): 128, ('json_probe', 'user'): 144, ('json_probe', 'target'): 144, ('example', 'user'): 176, ('example', 'target'): 176, ('history', 'user'): 384, ('history', 'assistant'): 192, ('history', 'target'): 192, ('prior', 'user'): 13436, ('prior', 'expected'): 6424, ('prior', 'assistant'): 5084, ('prior', 'source'): 704, ('prior', 'reference'): 704, ('train', 'user'): 1136967, ('train', 'empty_user'): 99, ('train', 'assistant'): 1178503, ('train', 'empty_assistant'): 20593, ('val', 'user'): 6311, ('val', 'assistant'): 6309} pairs {'short_fragment': 74566, 'inspect_fragment': 432}
+F13 audit complete
+2026-12-23T19:04:28+08:00

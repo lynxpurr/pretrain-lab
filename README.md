@@ -149,6 +149,12 @@ found net gains of 1, 11 and 14 exact copies on 32 development sentences.
 Every newly incorrect copy omitted the name. Three older examples showed
 that regression across all three seeds. Retention remains unresolved.
 
+On [128 new copy requests](reports/v3-keep-20261223-f13/README.md),
+S2 produced 21, 34 and 27 more exact sentences than its paired S0 controls,
+yet kept the requested name in 15, 13 and 23 fewer responses. Seven
+requests went from exact copies to number-containing fragments in all
+three seeds. These requests cover only three of the 16 contexts.
+
 [Replication](reports/2026-12-22-v3-replication-closeout/README.md) ·
 [Recheck](reports/2026-12-22-v3-recheck/README.md) ·
 [Review](reports/2026-12-21-s2-review/README.md) ·

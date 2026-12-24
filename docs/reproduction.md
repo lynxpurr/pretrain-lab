@@ -283,6 +283,22 @@ The seed selects the paired S0 control. For custom model names without
 seed metadata the pairing relies on that argument. The tool does not
 load checkpoints or validate the provenance of newly supplied weights.
 
+The [F13 copy pilot](../reports/v3-keep-20261223-f13/README.md) is archived
+separately from the earlier 30 inventories. With Python 3.11 or later,
+NumPy and tokenizers installed, the following checks need no model assets.
+The replay verifies the frozen inputs, scores all 896 archived answers,
+checks the decision between the two stages, and compares exact tables
+including the post-hoc analysis.
+
+```bash
+.venv-pre/bin/python -IB tests/test_copy_pilot.py
+bash reports/v3-keep-20261223-f13/verify.sh
+```
+
+The original overlap scan used local packed S2 training and validation
+messages. Only aggregate counts and file fingerprints accompany the
+public cases. The offline replay does not repeat the training-data scan.
+
 The full local checks below also require the original research weights,
 the corresponding `out/` directories and the evaluation environment.
 They verify archived outputs and rebuild the comparisons without running

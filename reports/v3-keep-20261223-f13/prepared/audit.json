@@ -1,0 +1,165 @@
+{
+  "full_matches": 0,
+  "masked_matches": 0,
+  "messages": {
+    "example/target": 176,
+    "example/user": 176,
+    "history/assistant": 192,
+    "history/target": 192,
+    "history/user": 384,
+    "json_probe/target": 144,
+    "json_probe/user": 144,
+    "order/target": 128,
+    "order/user": 128,
+    "prior/assistant": 5084,
+    "prior/expected": 6424,
+    "prior/reference": 704,
+    "prior/source": 704,
+    "prior/user": 13436,
+    "probes/target": 1728,
+    "probes/user": 2112,
+    "review19/assistant": 6,
+    "review19/target": 24,
+    "review19/user": 30,
+    "screen/assistant": 32,
+    "screen/target": 192,
+    "screen/user": 224,
+    "tests-holdout-v3/legacy_key": 275,
+    "tests-holdout-v3/user": 90,
+    "tests/legacy_key": 48,
+    "tests/user": 18,
+    "train/assistant": 1178503,
+    "train/empty_assistant": 20593,
+    "train/empty_user": 99,
+    "train/user": 1136967,
+    "val/assistant": 6309,
+    "val/user": 6311
+  },
+  "new_templates": 32,
+  "old_copy_families": 26,
+  "old_copy_templates": 66,
+  "prior_conversations": 6452,
+  "reverse": [
+    {
+      "count": 384,
+      "length": 2,
+      "origin": "history",
+      "role": "target"
+    },
+    {
+      "count": 3536,
+      "length": 1,
+      "origin": "prior",
+      "role": "expected"
+    },
+    {
+      "count": 176,
+      "length": 2,
+      "origin": "prior",
+      "role": "expected"
+    },
+    {
+      "count": 3792,
+      "length": 2,
+      "origin": "probes",
+      "role": "target"
+    },
+    {
+      "count": 96,
+      "length": 3,
+      "origin": "probes",
+      "role": "target"
+    },
+    {
+      "count": 96,
+      "length": 1,
+      "origin": "tests",
+      "role": "legacy_key"
+    },
+    {
+      "count": 16,
+      "length": 2,
+      "origin": "tests",
+      "role": "legacy_key"
+    },
+    {
+      "count": 16,
+      "length": 6,
+      "origin": "tests",
+      "role": "legacy_key"
+    },
+    {
+      "count": 112,
+      "length": 1,
+      "origin": "tests-holdout-v3",
+      "role": "legacy_key"
+    },
+    {
+      "count": 40,
+      "length": 2,
+      "origin": "tests-holdout-v3",
+      "role": "legacy_key"
+    },
+    {
+      "count": 48,
+      "length": 3,
+      "origin": "tests-holdout-v3",
+      "role": "legacy_key"
+    },
+    {
+      "count": 50608,
+      "length": 1,
+      "origin": "train",
+      "role": "assistant"
+    },
+    {
+      "count": 8692,
+      "length": 2,
+      "origin": "train",
+      "role": "assistant"
+    },
+    {
+      "count": 20,
+      "length": 3,
+      "origin": "train",
+      "role": "assistant"
+    },
+    {
+      "count": 384,
+      "length": 7,
+      "origin": "train",
+      "role": "assistant"
+    },
+    {
+      "count": 6008,
+      "length": 1,
+      "origin": "train",
+      "role": "user"
+    },
+    {
+      "count": 728,
+      "length": 2,
+      "origin": "train",
+      "role": "user"
+    },
+    {
+      "count": 142,
+      "length": 3,
+      "origin": "train",
+      "role": "user"
+    },
+    {
+      "count": 72,
+      "length": 4,
+      "origin": "train",
+      "role": "user"
+    },
+    {
+      "count": 32,
+      "length": 6,
+      "origin": "train",
+      "role": "user"
+    }
+  ],
+  "training_domains": 6
+}

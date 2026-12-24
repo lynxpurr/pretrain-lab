@@ -5,7 +5,7 @@ and the [verification report](../reports/2026-12-19-v110-repro.md).
 Sections 3–6 preserve the earlier 3B-base experiments and review history.
 The [December 21 sampler screen](#12-sampler-screen-2026-12-21) used the
 released model as a reference. It did not change the release.
-Sections 13–22 cover the local short-answer studies, the
+Sections 13–23 cover the local short-answer studies, the
 [limits of the field review](#18-coverage-of-the-field-review-2026-12-22)
 and the [copy regressions](#22-training-data-overlap-and-copy-regressions-2026-12-23).
 
@@ -663,3 +663,34 @@ showed the same loss across all seeds. The [offline check](reproduction.md)
 keeps all 96 copy requests and lists the three known regressions separately.
 These are development examples. They cannot establish translation or
 long-answer retention, and the original acceptance decision stands.
+
+## 23. Copying new sentences with two word orders (2026-12-23)
+
+The [F13 pilot](../reports/v3-keep-20261223-f13/README.md) used 16 new
+English contexts. Each has two word orders, two names and two numbers.
+For each word order all four combinations must be copied exactly and
+end normally to pass a group. The 32 groups share 16 contexts. All
+three S0 baselines passed groups from at least five contexts. The
+[candidate decision](../reports/v3-keep-20261223-f13/candidate-review.json)
+then authorized the same 128 requests for each S2 checkpoint.
+
+| Seed | Complete groups S0 → S2 /32 | Exact copies S0 → S2 /128 | Change in name retention /128 [95% interval] |
+|---|---:|---:|---:|
+| 42 | 12 → 17 | 73 → 94 | −15 [−30, −3] |
+| 43 | 6 → 17 | 54 → 88 | −13 [−24, −3] |
+| 44 | 6 → 11 | 44 → 71 | −23 [−38, −9] |
+
+The deployed reference A passed 17 groups and copied 90 sentences.
+[Paired intervals](../reports/v3-keep-20261223-f13/comparison/contrasts.csv)
+resample whole contexts 10,000 times. Only seed 43 had a group gain
+interval entirely above zero. The three name retention intervals all
+fell below zero. The study is exploratory and uses one instruction.
+Moving the modifier also changes punctuation, distance and input length.
+
+Seven requests in three contexts went from exact copying to dropping
+the name in every seed. A [post-hoc review](../reports/v3-keep-20261223-f13/posthoc/drops.csv)
+found that all 34 such losses across seeds kept a contiguous phrase
+containing the correct number and ended normally. They involved 18
+distinct requests. Of the 33, 45 and 44 newly correct copies, respectively
+15, 27 and 30 already had the full sentence as a prefix in S0.
+The pilot leaves long-answer and translation retention unresolved.

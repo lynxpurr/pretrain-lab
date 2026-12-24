@@ -1,0 +1,11 @@
+test_boundaries (__main__.PilotTests.test_boundaries) ... ok
+test_cluster_contrasts_and_turnovers (__main__.PilotTests.test_cluster_contrasts_and_turnovers) ... ok
+test_controls (__main__.PilotTests.test_controls) ... ok
+test_join (__main__.PilotTests.test_join) ... ok
+test_pairs (__main__.PilotTests.test_pairs) ... ok
+test_stop_by_family (__main__.PilotTests.test_stop_by_family) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.036s
+
+OK

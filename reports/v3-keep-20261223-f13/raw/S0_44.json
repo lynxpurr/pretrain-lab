@@ -1,0 +1,23 @@
+{
+  "batch_limit": 24,
+  "cases": "a35e53a785bea3d20aa7051d4e55551aedbb62f0d1ac2a6b8e048be9cdb16619",
+  "checkpoint": "out/v3-replication/20261221-r1/S0_44/last.pt",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "greedy": true,
+  "inputs": "5d29cd0deb6166e438e9935d093cf0f83a152c08203285a7677ba0f399d6a961",
+  "limit": 64,
+  "model": "S0_44",
+  "outputs": "3b5fa5b24e7acb1f4e54f51bd03dc3c136fd4f4a3c63a331878a14fb69d70a53",
+  "precision": "fp32",
+  "seconds": 9.41,
+  "sha256": "0544c7cd25e029cf5caf11b2620df5575fca04fb9de14cb82f863f6b5b2c2820",
+  "step": 3815,
+  "stop_ids": [
+    0,
+    2
+  ],
+  "system": false,
+  "timestamp": "2026-12-23T19:06:46+08:00",
+  "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6",
+  "torch": "2.11.0+cu128"
+}

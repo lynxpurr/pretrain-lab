@@ -317,3 +317,9 @@
 [T4](../reports/v3-audit-20261223-t4/README.md)使用历史版本 `3e0cd42` 的原写入器，临时重建 v2e 并记录 595,348 段会话区间。四个训练和验证文件指纹不变。S2 增补的 74,871 个单元按实际位置及标记重新检查。只公开[输入指纹](../reports/v3-audit-20261223-t4/inputs.sha256)、[工具指纹](../reports/v3-audit-20261223-t4/code.sha256)、[本地文件指纹](../reports/v3-audit-20261223-t4/local.sha256)及汇总表，训练原文与逐轮关联键保留在本地。完整重放通过。
 
 [F12](../reports/v3-keep-20261223-f12/README.md)只读取已有 [d1 归档](../reports/v3-instruction-20261222-d1/SHA256SUMS)中的 96 个英文源句及对应整句复制和英译中回答。按题池、题族及同种子作对照，保留[完整源句号](../reports/v3-keep-20261223-f12/tables/sources.csv)及[输入指纹](../reports/v3-keep-20261223-f12/inputs.sha256)。这些均为已曝光开发题。本轮未添加训练样本、生成新回答或变更发布件。
+
+### 2026-12-23 晚 · 05f F13 独立句型复制小试
+
+[F13](../reports/v3-keep-20261223-f13/README.md)复用 d1 的 7 份权重和英文复制指令。新开发输入为 16 个情境、两种语序、两个人名和两个数值，共 128 条。使用真实分词检查同组非槽位不变，完整提示与目标句核对旧开发题及 S2 训练和验证段。训练样本的反向包含明细仅存本地。未读取独立盲测题面。F13 题已曝光，不作训练补丁或独立验收。
+
+[输入来源](../reports/v3-keep-20261223-f13/prepared/sources.sha256) · [去重统计](../reports/v3-keep-20261223-f13/prepared/audit.json) · [检查点引用](../reports/v3-keep-20261223-f13/references.json) · [冻结清单](../reports/v3-keep-20261223-f13/frozen.sha256) · [基线后登记](../reports/v3-keep-20261223-f13/candidate-review.json) · [完整归档](../reports/v3-keep-20261223-f13/SHA256SUMS)。896 条新回答仅用于开发诊断，没有产生新权重。

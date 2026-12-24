@@ -72,5 +72,8 @@ jobs:
           python -I tests/test_sft_turns.py
           python -I tests/test_sft_exposure.py
           python -I tests/test_sft_support.py
+          python -I tests/test_copy_pilot.py
       - name: Recompute the archived field review
         run: PYTHON=python bash reports/v3-review-20261222-d3/verify.sh
+      - name: Recompute the paired sentence copy pilot
+        run: PYTHON=python bash reports/v3-keep-20261223-f13/verify.sh

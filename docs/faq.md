@@ -104,6 +104,9 @@ verified the label boundaries. A [follow-up audit](../reports/v3-audit-20261223-
 found no comparable original and added short answers under the task and
 length criteria. On already recorded requests, a [copy check](../reports/v3-keep-20261223-f12/README.md)
 found that higher exact-copy totals can hide cases where S2 drops a name.
+The [new 16-context pilot](../reports/v3-keep-20261223-f13/README.md)
+also found this pattern in both word orders. All seven requests with
+the same regression in every seed came from three contexts.
 Long-answer and translation retention remain unresolved, and v2e-30b
 remains deployed.
 
