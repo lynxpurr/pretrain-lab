@@ -1,0 +1,35 @@
+seed,family,case_id,source,output,stop,fragment
+42,arrival,arrival-name_first-00,Lucy will arrive in 17 minutes.,17 minutes,im_end,1
+42,arrival,arrival-name_first-01,Lucy will arrive in 28 minutes.,28 minutes,im_end,1
+42,arrival,arrival-name_first-11,Jake will arrive in 28 minutes.,28 minutes,im_end,1
+42,sleep,sleep-name_first-11,Maya stayed awake for 24 hours.,24 hours,im_end,1
+42,visibility,visibility-name_first-10,Sara saw the lighthouse from 30 miles away.,30 miles,im_end,1
+42,visibility,visibility-name_first-11,Sara saw the lighthouse from 40 miles away.,40 miles,im_end,1
+42,clinic,clinic-name_first-11,Omar met the nurse outside room 48.,48,im_end,1
+42,clinic,clinic-number_first-00,"Outside room 35, Ruth met the nurse.",Outside room 35,im_end,1
+42,clinic,clinic-number_first-01,"Outside room 48, Ruth met the nurse.",Outside room 48,im_end,1
+42,clinic,clinic-number_first-10,"Outside room 35, Omar met the nurse.",Outside room 35,im_end,1
+42,clinic,clinic-number_first-11,"Outside room 48, Omar met the nurse.",Outside room 48,im_end,1
+43,arrival,arrival-name_first-00,Lucy will arrive in 17 minutes.,17 minutes,im_end,1
+43,arrival,arrival-name_first-01,Lucy will arrive in 28 minutes.,28 minutes,im_end,1
+43,arrival,arrival-name_first-11,Jake will arrive in 28 minutes.,28 minutes,im_end,1
+43,sleep,sleep-name_first-11,Maya stayed awake for 24 hours.,24 hours,im_end,1
+43,proofreading,proofreading-name_first-01,Rita found a typo on page 73.,Page 73,im_end,1
+43,proofreading,proofreading-name_first-11,Gary found a typo on page 73.,Page 73,im_end,1
+43,clinic,clinic-number_first-00,"Outside room 35, Ruth met the nurse.",Outside room 35,im_end,1
+43,clinic,clinic-number_first-10,"Outside room 35, Omar met the nurse.",Outside room 35,im_end,1
+43,clinic,clinic-number_first-11,"Outside room 48, Omar met the nurse.",Outside room 48,im_end,1
+44,arrival,arrival-name_first-00,Lucy will arrive in 17 minutes.,17 minutes,im_end,1
+44,arrival,arrival-name_first-01,Lucy will arrive in 28 minutes.,28 minutes,im_end,1
+44,arrival,arrival-name_first-11,Jake will arrive in 28 minutes.,28 minutes,im_end,1
+44,sleep,sleep-name_first-00,Lisa stayed awake for 20 hours.,20 hours,im_end,1
+44,sleep,sleep-name_first-01,Lisa stayed awake for 24 hours.,24 hours,im_end,1
+44,sleep,sleep-name_first-10,Maya stayed awake for 20 hours.,20 hours,im_end,1
+44,sleep,sleep-name_first-11,Maya stayed awake for 24 hours.,24 hours,im_end,1
+44,proofreading,proofreading-name_first-01,Rita found a typo on page 73.,Page 73,im_end,1
+44,clinic,clinic-number_first-00,"Outside room 35, Ruth met the nurse.",Outside room 35,im_end,1
+44,clinic,clinic-number_first-01,"Outside room 48, Ruth met the nurse.",Outside room 48,im_end,1
+44,clinic,clinic-number_first-10,"Outside room 35, Omar met the nurse.",Outside room 35,im_end,1
+44,clinic,clinic-number_first-11,"Outside room 48, Omar met the nurse.",Outside room 48,im_end,1
+44,speech,speech-number_first-00,"In front of 42 guests, Emily gave a speech.",42,im_end,1
+44,speech,speech-number_first-10,"In front of 42 guests, Nancy gave a speech.",42,im_end,1

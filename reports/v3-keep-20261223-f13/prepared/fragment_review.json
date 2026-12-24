@@ -1,0 +1,13 @@
+{
+  "local_sha256": "b9bdfc30cbbca8285566209bb4eca06f8930c4845fd0ba01f0be08ca8a7c9638",
+  "reverse_rows": 6250,
+  "reverse_count": 74998,
+  "inspect_rows": 160,
+  "distinct_long": 2,
+  "by_length": {
+    "6": 32,
+    "7": 128
+  },
+  "decision": "pass",
+  "reason": "Two distinct longer fragments. One is an instruction adverb, the other occurs across a normalized word boundary. Neither is a whole sentence, a full prompt or a reused name and number pair. Assistant review only."
+}

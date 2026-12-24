@@ -1,0 +1,4 @@
+seed,gained,gain_after_continued,gain_after_cut,gain_after_cut_continued,lost,exact_to_missing,ended_number,contiguous,numeral_alone,continued_loss
+42,33,15,17,7,12,11,11,11,1,0
+43,45,27,40,24,11,9,9,9,0,0
+44,44,30,32,19,17,14,14,14,2,0

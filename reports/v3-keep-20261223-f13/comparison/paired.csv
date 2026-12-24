@@ -1,0 +1,10 @@
+arm,order,n,affected_families,gained,lost,exact_to_missing,inexact_to_missing,exact_to_missing_ended_number,name_gain,name_loss
+S2_42,all,128,4,33,12,11,4,11,0,15
+S2_42,name_first,64,4,6,8,7,3,7,0,10
+S2_42,number_first,64,1,27,4,4,1,4,0,5
+S2_43,all,128,4,45,11,9,4,9,0,13
+S2_43,name_first,64,3,22,8,6,0,6,0,6
+S2_43,number_first,64,1,23,3,3,4,3,0,7
+S2_44,all,128,5,44,17,14,10,14,1,24
+S2_44,name_first,64,3,18,11,8,7,8,1,15
+S2_44,number_first,64,2,26,6,6,3,6,0,9

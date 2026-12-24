@@ -1,0 +1,7 @@
+2026-12-23T19:07:03+08:00
+A full 17 families 13 omit min 15 both orders 4
+S0_42 full 12 families 6 omit min 10 both orders 6
+S0_43 full 6 families 5 omit min 4 both orders 1
+S0_44 full 6 families 6 omit min 5 both orders 0
+All S0 common group count 3
+All S0 any-order family intersection ['arrival', 'election', 'sleep']

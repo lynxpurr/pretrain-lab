@@ -1,0 +1,37 @@
+{
+  "A": {
+    "checkpoint": "out/sft-v2e-30b/last.pt",
+    "sha256": "0177c3a1522fdd4894862f9225629a289fbad1f292299bc49f94b4fae808c649",
+    "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6"
+  },
+  "S0_42": {
+    "checkpoint": "out/v3-sampler/20261221-s42/C/last.pt",
+    "sha256": "f63b2543c89a5fc47222aa6ae2fd7957370ff4473f90b3b851b5ca239dcbc21f",
+    "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6"
+  },
+  "S0_43": {
+    "checkpoint": "out/v3-replication/20261221-r1/S0_43/last.pt",
+    "sha256": "da47961a8b111b6ee3a520fcd9f225710a4005d7ba3eafeb8aef92ac590b77b9",
+    "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6"
+  },
+  "S0_44": {
+    "checkpoint": "out/v3-replication/20261221-r1/S0_44/last.pt",
+    "sha256": "0544c7cd25e029cf5caf11b2620df5575fca04fb9de14cb82f863f6b5b2c2820",
+    "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6"
+  },
+  "S2_42": {
+    "checkpoint": "out/v3-short/20261221-p1/S2/last.pt",
+    "sha256": "4b64ddf5f7dbdce6ed1e559c01f8fccbd7e0481bd0695cc4329b78dbabc14b09",
+    "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6"
+  },
+  "S2_43": {
+    "checkpoint": "out/v3-replication/20261221-r1/S2_43/last.pt",
+    "sha256": "4e6a6d6f090a1e62a6bee68a49a4a968edc65be8b4052af64950a9b7feef639e",
+    "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6"
+  },
+  "S2_44": {
+    "checkpoint": "out/v3-replication/20261221-r1/S2_44/last.pt",
+    "sha256": "fd0d7eea76cde3ba287b1de4ff99794e5d02451d897fb4f009c754babd67238b",
+    "tokenizer": "05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6"
+  }
+}

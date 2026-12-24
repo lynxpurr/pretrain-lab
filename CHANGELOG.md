@@ -19,6 +19,12 @@ without model weights. The released checkpoint remains v2e-30b.
 
 ### Local evaluation (2026-12-23)
 
+- Ran a [sentence copying pilot](reports/v3-keep-20261223-f13/README.md)
+  with 16 new contexts and seven existing checkpoints. Exact copying
+  improved in all three paired runs. Name retention fell in all three.
+  Added a two-stage evaluation, negative controls and CPU archive replay.
+  The original retention decision and deployed checkpoint are unchanged.
+
 - Reconstructed conversation boundaries in the [training-data audit](reports/v3-audit-20261223-t4/README.md).
   No comparable short answers remained after matching the task and value
   requirements. Stopped the proposed comparison.

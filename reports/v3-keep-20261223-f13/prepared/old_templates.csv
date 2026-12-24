@@ -1,0 +1,67 @@
+pool,unit,template,rows
+guards,02,{name} baked {number} loaves of bread yesterday.,4
+guards,03,{name} has not checked those {number} chairs yet.,4
+guards,06,{name} saw {number} butterflies in the garden.,4
+guards,07,{name} will not bring those {number} umbrellas tomorrow.,4
+guards,10,{name} hung {number} pictures in the living room.,4
+guards,11,{name} did not make those {number} calls last night.,4
+guards,14,{name} received {number} parcels yesterday.,4
+guards,15,{name} did not replace those {number} windows.,4
+guards,18,{name} prepared {number} lunches in the kitchen.,4
+guards,19,{name} did not print those {number} reports on Monday.,4
+k1,00,{name} did not repair {number} radios yesterday.,1
+k1,00,{name} repaired {number} radios yesterday.,1
+k1,00,{name} repaired {number} radios.,1
+k1,01,{name} did not mail {number} catalogues today.,1
+k1,01,{name} did not mail {number} catalogues.,1
+k1,01,{name} mailed {number} catalogues.,1
+k1,02,{name} did not wash {number} buckets on Monday.,1
+k1,02,{name} washed {number} buckets on Monday.,1
+k1,02,{name} washed {number} buckets.,1
+k1,03,{name} did not lend out {number} ladders last week.,1
+k1,03,{name} did not lend out {number} ladders.,1
+k1,03,{name} lent out {number} ladders.,1
+k1,04,{name} did not record {number} observations yesterday.,1
+k1,04,{name} recorded {number} observations yesterday.,1
+k1,04,{name} recorded {number} observations.,1
+k1,05,{name} bound {number} notebooks.,1
+k1,05,{name} did not bind {number} notebooks today.,1
+k1,05,{name} did not bind {number} notebooks.,1
+k1,06,{name} did not plant {number} succulents on Monday.,1
+k1,06,{name} planted {number} succulents on Monday.,1
+k1,06,{name} planted {number} succulents.,1
+k1,07,{name} carried {number} planks.,1
+k1,07,{name} did not carry {number} planks last week.,1
+k1,07,{name} did not carry {number} planks.,1
+new,00,{name} did not pack {number} suitcases yesterday.,1
+new,00,{name} did not pack {number} suitcases.,1
+new,00,{name} packed {number} suitcases yesterday.,1
+new,00,{name} packed {number} suitcases.,1
+new,01,{name} did not fold {number} towels yesterday.,1
+new,01,{name} did not fold {number} towels.,1
+new,01,{name} folded {number} towels yesterday.,1
+new,01,{name} folded {number} towels.,1
+new,02,{name} counted {number} shells yesterday.,1
+new,02,{name} counted {number} shells.,1
+new,02,{name} did not count {number} shells yesterday.,1
+new,02,{name} did not count {number} shells.,1
+new,03,{name} did not paint {number} fences yesterday.,1
+new,03,{name} did not paint {number} fences.,1
+new,03,{name} painted {number} fences yesterday.,1
+new,03,{name} painted {number} fences.,1
+new,04,{name} did not weigh {number} melons yesterday.,1
+new,04,{name} did not weigh {number} melons.,1
+new,04,{name} weighed {number} melons yesterday.,1
+new,04,{name} weighed {number} melons.,1
+new,05,{name} did not sharpen {number} pencils yesterday.,1
+new,05,{name} did not sharpen {number} pencils.,1
+new,05,{name} sharpened {number} pencils yesterday.,1
+new,05,{name} sharpened {number} pencils.,1
+new,06,{name} did not polish {number} mirrors yesterday.,1
+new,06,{name} did not polish {number} mirrors.,1
+new,06,{name} polished {number} mirrors yesterday.,1
+new,06,{name} polished {number} mirrors.,1
+new,07,{name} did not fill {number} bottles yesterday.,1
+new,07,{name} did not fill {number} bottles.,1
+new,07,{name} filled {number} bottles yesterday.,1
+new,07,{name} filled {number} bottles.,1
