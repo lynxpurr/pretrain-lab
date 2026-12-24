@@ -1,0 +1,18 @@
+{
+  "affected_families": [
+    "arrival",
+    "sleep",
+    "swimming"
+  ],
+  "affected_rows": 20,
+  "distinct_normalized_phrases": 5,
+  "full_collisions": 0,
+  "local_sha256": "301bef847b5d0b192ce3c7bfc1a99255e2b3b7ff3779e14d28a2006b09194a0a",
+  "long_reverse_kinds": 1,
+  "long_reverse_reason": "Normalized words crossing the boundary in before turning.",
+  "reverse_count": 164260,
+  "status": "accepted",
+  "supplemental": "Also summarize the unaffected contexts, excluding whole families in both orders. Keep every source in the primary analysis.",
+  "time": "before inference",
+  "training_number_phrase_occurrences": 18
+}

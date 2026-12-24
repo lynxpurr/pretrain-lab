@@ -1,0 +1,6 @@
+2026-12-24T08:09:33+08:00
+F13 sources 128 F14 prompts 384 old case files 13
+Positive overlap controls passed
+turns {('tests', 'user'): 18, ('tests', 'legacy_key'): 48, ('tests-holdout-v3', 'user'): 90, ('tests-holdout-v3', 'legacy_key'): 275, ('screen', 'user'): 224, ('screen', 'target'): 192, ('screen', 'assistant'): 32, ('review19', 'user'): 30, ('review19', 'target'): 24, ('review19', 'assistant'): 6, ('probes', 'user'): 2112, ('probes', 'target'): 1728, ('order', 'user'): 128, ('order', 'target'): 128, ('json_probe', 'user'): 144, ('json_probe', 'target'): 144, ('example', 'user'): 176, ('example', 'target'): 176, ('history', 'user'): 384, ('history', 'assistant'): 192, ('history', 'target'): 192, ('prior', 'user'): 13436, ('prior', 'expected'): 6424, ('prior', 'assistant'): 5084, ('prior', 'source'): 704, ('prior', 'reference'): 704, ('train', 'user'): 1136967, ('train', 'empty_user'): 99, ('train', 'assistant'): 1178503, ('train', 'empty_assistant'): 20593, ('val', 'user'): 6311, ('val', 'assistant'): 6309} pairs {'value_only': 45496, 'short_fragment': 118710, 'inspect_fragment': 72}
+F14 input and overlap checks passed
+2026-12-24T08:11:19+08:00

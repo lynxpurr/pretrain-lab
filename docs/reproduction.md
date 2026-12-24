@@ -299,6 +299,29 @@ The original overlap scan used local packed S2 training and validation
 messages. Only aggregate counts and file fingerprints accompany the
 public cases. The offline replay does not repeat the training-data scan.
 
+The [F14 switching baseline](../reports/v3-keep-20261224-f14/README.md)
+uses the same offline dependencies and both the F13 and F14 report directories.
+It verifies the three requests per line, both word orders and the stop
+decision. The [F15 copy checks](../reports/v3-keep-20261224-f15/README.md)
+need only Python and the d1, F12 and F13 archives.
+
+```bash
+.venv-pre/bin/python -IB tests/test_switch_pilot.py
+bash reports/v3-keep-20261224-f14/verify.sh
+python3 -IB tests/test_copy_regression.py
+python3 -IB tools/copy_regression.py --seed 42 \
+  --keep reports/v3-instruction-20261222-d1/raw/S2_42-keep.jsonl \
+  --pilot reports/v3-keep-20261223-f13/raw/S2_42.jsonl \
+  | cmp - reports/v3-keep-20261224-f15/S2_42.json
+```
+
+Both input files must have sibling JSON metadata for the same candidate
+and checkpoint digest. The tool checks histories against the selected
+seed, verifies the original case lists and rescores the supplied answers.
+For an unknown candidate without seed metadata the pairing relies on
+the command-line seed. New model identities cannot be independently
+verified without the corresponding weights.
+
 The full local checks below also require the original research weights,
 the corresponding `out/` directories and the evaluation environment.
 They verify archived outputs and rebuild the comparisons without running

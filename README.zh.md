@@ -131,6 +131,10 @@ SFT 验证损失从 1.6065 降到 1.4848，留出集复读率从 0.138 降到 0.
 三个种子的 S2 比同种子 S0 多完整复制 21、34、27 句，保留姓名的回答却少了 15、13、23 条。
 其中 7 条请求在三个种子上均从完整复制变为仅保留含数字的片段，集中在 3 个情境。
 
+[F14 同行指令切换](reports/v3-keep-20261224-f14/README.md)在同一行中标出两段，
+分别要求复制整行、姓名段和数字段。A 与三个 S0 均无严格命中，按方案停止，未测 S2。
+[F15 离线回归](reports/v3-keep-20261224-f15/README.md)沿用已有自然句任务，分开报告整句得失和姓名保留。
+
 [进展、变更与后续任务](specs/2026-12-23-v3-integration.md) ·
 [归档核验](docs/reproduction.md#verify-the-v3-research-archive) ·
 [复验结项](reports/2026-12-22-v3-replication-closeout/README.md) ·

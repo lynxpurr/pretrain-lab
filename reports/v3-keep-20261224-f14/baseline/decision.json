@@ -1,0 +1,27 @@
+{
+  "ac5": "indeterminate",
+  "coverage": {
+    "A": {
+      "six_families": [],
+      "triple_families": []
+    },
+    "S0_42": {
+      "six_families": [],
+      "triple_families": []
+    },
+    "S0_43": {
+      "six_families": [],
+      "triple_families": []
+    },
+    "S0_44": {
+      "six_families": [],
+      "triple_families": []
+    }
+  },
+  "decision": "stop",
+  "failed_s0": [
+    "S0_42",
+    "S0_43",
+    "S0_44"
+  ]
+}

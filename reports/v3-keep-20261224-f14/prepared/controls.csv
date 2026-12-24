@@ -1,0 +1,14 @@
+mode,full,name,number,both,triple,all_ended,six
+gold,128,128,128,128,128,128,64
+always_full,128,0,0,0,0,128,0
+left,0,64,64,0,0,128,0
+right,0,64,64,0,0,128,0
+numeric_side,0,0,128,0,0,128,0
+bare_number,0,0,0,0,0,128,0
+bare_name,0,0,0,0,0,128,0
+echo,0,0,0,0,0,128,0
+opposite,128,0,0,0,0,128,0
+extra,0,0,0,0,0,128,0
+cut,0,0,0,0,0,0,0
+fixed_name_left,128,64,64,64,64,128,0
+fixed_name_right,128,64,64,64,64,128,0

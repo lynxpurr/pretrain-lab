@@ -1,0 +1,585 @@
+{
+  "full_collisions": 0,
+  "hits": [
+    {
+      "count": 192,
+      "dataset": "history",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 2,
+      "role": "target"
+    },
+    {
+      "count": 48,
+      "dataset": "history",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 2,
+      "role": "target"
+    },
+    {
+      "count": 576,
+      "dataset": "history",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 2,
+      "role": "target"
+    },
+    {
+      "count": 1768,
+      "dataset": "prior",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 1,
+      "role": "expected"
+    },
+    {
+      "count": 88,
+      "dataset": "prior",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 2,
+      "role": "expected"
+    },
+    {
+      "count": 442,
+      "dataset": "prior",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 1,
+      "role": "expected"
+    },
+    {
+      "count": 22,
+      "dataset": "prior",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 2,
+      "role": "expected"
+    },
+    {
+      "count": 5304,
+      "dataset": "prior",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 1,
+      "role": "expected"
+    },
+    {
+      "count": 264,
+      "dataset": "prior",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 2,
+      "role": "expected"
+    },
+    {
+      "count": 1896,
+      "dataset": "probes",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 2,
+      "role": "target"
+    },
+    {
+      "count": 48,
+      "dataset": "probes",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 3,
+      "role": "target"
+    },
+    {
+      "count": 12,
+      "dataset": "probes",
+      "direction": "reverse",
+      "kind": "name",
+      "length": 3,
+      "role": "target"
+    },
+    {
+      "count": 474,
+      "dataset": "probes",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 2,
+      "role": "target"
+    },
+    {
+      "count": 5688,
+      "dataset": "probes",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 2,
+      "role": "target"
+    },
+    {
+      "count": 144,
+      "dataset": "probes",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 3,
+      "role": "target"
+    },
+    {
+      "count": 48,
+      "dataset": "tests",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 1,
+      "role": "legacy_key"
+    },
+    {
+      "count": 8,
+      "dataset": "tests",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 2,
+      "role": "legacy_key"
+    },
+    {
+      "count": 8,
+      "dataset": "tests",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 6,
+      "role": "legacy_key"
+    },
+    {
+      "count": 12,
+      "dataset": "tests",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 1,
+      "role": "legacy_key"
+    },
+    {
+      "count": 2,
+      "dataset": "tests",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 2,
+      "role": "legacy_key"
+    },
+    {
+      "count": 2,
+      "dataset": "tests",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 6,
+      "role": "legacy_key"
+    },
+    {
+      "count": 144,
+      "dataset": "tests",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 1,
+      "role": "legacy_key"
+    },
+    {
+      "count": 280,
+      "dataset": "tests",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 2,
+      "role": "legacy_key"
+    },
+    {
+      "count": 24,
+      "dataset": "tests",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 6,
+      "role": "legacy_key"
+    },
+    {
+      "count": 56,
+      "dataset": "tests-holdout-v3",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 1,
+      "role": "legacy_key"
+    },
+    {
+      "count": 20,
+      "dataset": "tests-holdout-v3",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 2,
+      "role": "legacy_key"
+    },
+    {
+      "count": 24,
+      "dataset": "tests-holdout-v3",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 3,
+      "role": "legacy_key"
+    },
+    {
+      "count": 14,
+      "dataset": "tests-holdout-v3",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 1,
+      "role": "legacy_key"
+    },
+    {
+      "count": 5,
+      "dataset": "tests-holdout-v3",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 2,
+      "role": "legacy_key"
+    },
+    {
+      "count": 6,
+      "dataset": "tests-holdout-v3",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 3,
+      "role": "legacy_key"
+    },
+    {
+      "count": 168,
+      "dataset": "tests-holdout-v3",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 1,
+      "role": "legacy_key"
+    },
+    {
+      "count": 828,
+      "dataset": "tests-holdout-v3",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 2,
+      "role": "legacy_key"
+    },
+    {
+      "count": 72,
+      "dataset": "tests-holdout-v3",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 3,
+      "role": "legacy_key"
+    },
+    {
+      "count": 8,
+      "dataset": "train",
+      "direction": "forward",
+      "kind": "number",
+      "length": 10,
+      "role": "assistant"
+    },
+    {
+      "count": 4,
+      "dataset": "train",
+      "direction": "forward",
+      "kind": "number",
+      "length": 12,
+      "role": "assistant"
+    },
+    {
+      "count": 24748,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 1,
+      "role": "assistant"
+    },
+    {
+      "count": 4284,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 2,
+      "role": "assistant"
+    },
+    {
+      "count": 10,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 3,
+      "role": "assistant"
+    },
+    {
+      "count": 506,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "name",
+      "length": 1,
+      "role": "assistant"
+    },
+    {
+      "count": 27,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "name",
+      "length": 2,
+      "role": "assistant"
+    },
+    {
+      "count": 5837,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 1,
+      "role": "assistant"
+    },
+    {
+      "count": 1043,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 2,
+      "role": "assistant"
+    },
+    {
+      "count": 2,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 3,
+      "role": "assistant"
+    },
+    {
+      "count": 78876,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 1,
+      "role": "assistant"
+    },
+    {
+      "count": 13212,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 2,
+      "role": "assistant"
+    },
+    {
+      "count": 414,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 3,
+      "role": "assistant"
+    },
+    {
+      "count": 4,
+      "dataset": "train",
+      "direction": "forward",
+      "kind": "number",
+      "length": 10,
+      "role": "user"
+    },
+    {
+      "count": 1,
+      "dataset": "train",
+      "direction": "forward",
+      "kind": "number",
+      "length": 11,
+      "role": "user"
+    },
+    {
+      "count": 1,
+      "dataset": "train",
+      "direction": "forward",
+      "kind": "number",
+      "length": 12,
+      "role": "user"
+    },
+    {
+      "count": 2652,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 1,
+      "role": "user"
+    },
+    {
+      "count": 116,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 2,
+      "role": "user"
+    },
+    {
+      "count": 64,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 3,
+      "role": "user"
+    },
+    {
+      "count": 36,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 4,
+      "role": "user"
+    },
+    {
+      "count": 16,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "full",
+      "length": 6,
+      "role": "user"
+    },
+    {
+      "count": 494,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "name",
+      "length": 1,
+      "role": "user"
+    },
+    {
+      "count": 13,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "name",
+      "length": 2,
+      "role": "user"
+    },
+    {
+      "count": 4,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "name",
+      "length": 3,
+      "role": "user"
+    },
+    {
+      "count": 3,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "name",
+      "length": 4,
+      "role": "user"
+    },
+    {
+      "count": 389,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 1,
+      "role": "user"
+    },
+    {
+      "count": 17,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 2,
+      "role": "user"
+    },
+    {
+      "count": 12,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 3,
+      "role": "user"
+    },
+    {
+      "count": 6,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 4,
+      "role": "user"
+    },
+    {
+      "count": 4,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "number",
+      "length": 6,
+      "role": "user"
+    },
+    {
+      "count": 11052,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 1,
+      "role": "user"
+    },
+    {
+      "count": 1004,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 2,
+      "role": "user"
+    },
+    {
+      "count": 208,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 3,
+      "role": "user"
+    },
+    {
+      "count": 476,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 4,
+      "role": "user"
+    },
+    {
+      "count": 48,
+      "dataset": "train",
+      "direction": "reverse",
+      "kind": "prompt",
+      "length": 6,
+      "role": "user"
+    }
+  ],
+  "intentional_f13_reuse": 128,
+  "private_digest": "301bef847b5d0b192ce3c7bfc1a99255e2b3b7ff3779e14d28a2006b09194a0a",
+  "seen": {
+    "example/target": 176,
+    "example/user": 176,
+    "history/assistant": 192,
+    "history/target": 192,
+    "history/user": 384,
+    "json_probe/target": 144,
+    "json_probe/user": 144,
+    "order/target": 128,
+    "order/user": 128,
+    "prior/assistant": 5084,
+    "prior/expected": 6424,
+    "prior/reference": 704,
+    "prior/source": 704,
+    "prior/user": 13436,
+    "probes/target": 1728,
+    "probes/user": 2112,
+    "review19/assistant": 6,
+    "review19/target": 24,
+    "review19/user": 30,
+    "screen/assistant": 32,
+    "screen/target": 192,
+    "screen/user": 224,
+    "tests-holdout-v3/legacy_key": 275,
+    "tests-holdout-v3/user": 90,
+    "tests/legacy_key": 48,
+    "tests/user": 18,
+    "train/assistant": 1178503,
+    "train/empty_assistant": 20593,
+    "train/empty_user": 99,
+    "train/user": 1136967,
+    "val/assistant": 6309,
+    "val/user": 6311
+  }
+}

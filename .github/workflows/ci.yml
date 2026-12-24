@@ -34,6 +34,7 @@ jobs:
         run: |
           python -I tests/test_v3_archives.py
           python -I tests/test_short_copy_regression.py
+          python -I tests/test_copy_regression.py
           bash reports/v3-keep-20261223-f12/verify.sh
 
       - name: Shell syntax
@@ -73,7 +74,10 @@ jobs:
           python -I tests/test_sft_exposure.py
           python -I tests/test_sft_support.py
           python -I tests/test_copy_pilot.py
+          python -I tests/test_switch_pilot.py
       - name: Recompute the archived field review
         run: PYTHON=python bash reports/v3-review-20261222-d3/verify.sh
       - name: Recompute the paired sentence copy pilot
         run: PYTHON=python bash reports/v3-keep-20261223-f13/verify.sh
+      - name: Recompute the same-line switching baseline and stopping decision
+        run: PYTHON=python bash reports/v3-keep-20261224-f14/verify.sh

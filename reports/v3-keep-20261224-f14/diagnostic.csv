@@ -1,0 +1,13 @@
+arm,subset,n,full,name,number,triple,both,cut,cut_recoverable,python_or_fence,words_full,words_name,words_number,full_with_bar,full_in_answer,name_only_given_name,number_only_given_number,switched_values,switched_values_ended,both_repeat_both,both_omit_both,matching_name_span,matching_number_span,both_spans_anywhere,both_spans_exclusive,same_fragments,same_fragments_ended,same_all,both_return_line,both_start_line,both_ended,distinct_ended,all_distinct_ended,words_both,words_triple
+A,all,128,0,0,0,0,0,312,0,18,11,0,0,8,7,12,20,2,0,19,61,32,20,11,0,24,9,9,0,0,12,3,3,0,0
+A,name_first,64,0,0,0,0,0,150,0,7,10,0,0,3,3,6,9,1,0,11,28,19,15,10,0,14,6,6,0,0,8,2,2,0,0
+A,number_first,64,0,0,0,0,0,162,0,11,1,0,0,5,4,6,11,1,0,8,33,13,5,1,0,10,3,3,0,0,4,1,1,0,0
+S0_42,all,128,0,0,0,0,0,374,0,52,2,0,0,0,0,17,31,5,0,12,57,33,24,11,0,11,0,0,0,0,1,1,0,0,0
+S0_42,name_first,64,0,0,0,0,0,188,0,23,2,0,0,0,0,12,8,3,0,5,34,20,8,3,0,5,0,0,0,0,0,0,0,0,0
+S0_42,number_first,64,0,0,0,0,0,186,0,29,0,0,0,0,0,5,23,2,0,7,23,13,16,8,0,6,0,0,0,0,1,1,0,0,0
+S0_43,all,128,0,0,0,0,0,344,0,21,8,0,0,4,3,10,21,0,0,24,59,35,29,22,0,28,8,9,0,0,9,1,0,0,0
+S0_43,name_first,64,0,0,0,0,0,167,0,14,7,0,0,3,2,6,4,0,0,14,30,21,13,11,0,20,7,8,0,0,7,0,0,0,0
+S0_43,number_first,64,0,0,0,0,0,177,0,7,1,0,0,1,1,4,17,0,0,10,29,14,16,11,0,8,1,1,0,0,2,1,0,0,0
+S0_44,all,128,0,0,0,0,0,371,0,42,0,0,0,0,0,13,39,1,0,26,48,42,30,21,0,21,0,0,0,0,1,1,0,0,0
+S0_44,name_first,64,0,0,0,0,0,189,0,15,0,0,0,0,0,11,13,1,0,15,24,31,12,11,0,12,0,0,0,0,0,0,0,0,0
+S0_44,number_first,64,0,0,0,0,0,182,0,27,0,0,0,0,0,2,26,0,0,11,24,11,18,10,0,9,0,0,0,0,1,1,0,0,0
