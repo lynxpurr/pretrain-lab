@@ -1,0 +1,12 @@
+pool,source,category,writes,source_turns,pairs,labels,repeats_from_writer,duplicate_source_pairs,repeated_pairs,raw_prompts,normalized_prompts,multianswer_exact,multianswer_normalized,most_answers,utterances_before,utterances_after,auxiliary_fields,clipped_conversations,clipped_pairs
+missing,raw,mined_calib,3,3,3,334,0,0,0,3,3,0,0,1,0,0,0,0,0
+missing,raw,mined_listy_kept,18,18,18,2946,0,0,0,16,15,2,2,3,0,0,0,0,0
+missing,raw,mined_plain,2502,2502,2440,85267,0,62,36,851,721,253,240,145,3,0,0,0,0
+to_zh,raw,mined_calib,1,1,1,315,0,0,0,1,1,0,0,1,0,1,0,0,0
+to_zh,raw,mined_plain,199,199,137,9862,0,62,26,114,109,11,12,8,0,118,134,0,0
+to_zh,raw,mined_translate,87,29,29,11610,58,0,29,29,29,0,0,1,0,6,0,0,0
+to_zh,translate,translate,60,10,10,366,50,0,10,10,10,0,0,1,0,0,0,0,0
+to_en,raw,mined_en_helpful_up,2,1,1,224,1,0,1,1,1,0,0,1,0,0,0,0,0
+to_en,raw,mined_listy_kept,1,1,1,179,0,0,0,1,1,0,0,1,0,0,0,0,0
+to_en,raw,mined_plain,69,69,69,7975,0,0,0,69,69,0,0,1,1,6,6,0,0
+to_en,translate,translate,60,10,10,426,50,0,10,10,10,0,0,1,0,0,0,0,0

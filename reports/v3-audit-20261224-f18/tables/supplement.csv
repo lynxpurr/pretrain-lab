@@ -1,0 +1,4 @@
+cue,written,unique_prompts,excluded_writes,remaining,sample,matches,ambiguous,missing,ok,error,unknown
+translation_delta,12,8,1,7,7,0,1,3,0,0,1
+invitation_delta,58,55,2,53,12,8,0,0,3,3,2
+missing_hint,2523,728,208,710,12,12,0,12,0,0,0

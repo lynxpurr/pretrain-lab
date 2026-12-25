@@ -111,6 +111,12 @@ The [marked-line pilot](../reports/v3-keep-20261224-f14/README.md)
 stopped at the baseline stage. Future regressions can use the
 [existing natural-sentence tasks](../reports/v3-keep-20261224-f15/README.md)
 to track lost names and gains from stopping on time separately.
+The [retention audit](../reports/v3-keep-20261224-f16/README.md) found
+that matching names and digits can still mask a changed action. The
+[training sample review](../reports/v3-audit-20261224-f18/README.md)
+also found translation requests without source text. The [source audit](../reports/v3-audit-20261224-f19/README.md)
+traced all 2,523 flagged turns. The next step is to check whether the new
+review flags preserve valid requests for clarification on unseen prompts.
 Long-answer and translation retention remain unresolved, and v2e-30b
 remains deployed.
 

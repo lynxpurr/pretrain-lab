@@ -1,0 +1,17 @@
+feature,rows,unique_pairs
+broad_deadline,0,0
+broad_keep,0,0
+broad_name_number,3,3
+broad_notice,1,1
+notice,580,561
+notice_write,106,105
+translate_ambiguous,6141,4417
+translate_ambiguous_shared,95,83
+translate_ambiguous_title_number,244,179
+translate_en,2695,2480
+translate_en_shared,7,5
+translate_en_title_number,15,13
+translate_zh,4325,3985
+translate_zh_shared,12,8
+translate_zh_title_number,39,27
+translation,13161,10882

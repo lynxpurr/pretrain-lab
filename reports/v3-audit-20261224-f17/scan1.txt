@@ -1,0 +1,8 @@
+2026-12-24T13:24:36+08:00
+Verified original conversations 100000
+Verified original conversations 200000
+Verified original conversations 300000
+Verified original conversations 400000
+Verified original conversations 500000
+F16 unique normalized requests 420 F17 complete [{'source': 'base', 'conversations': 595348, 'headers': 879019, 'empty': 20557, 'cut': 904, 'complete': 857558, 'other_predecessor': 41424, 'pairs': 816134, 'labels': 125448335}, {'source': 'added', 'conversations': 149742, 'headers': 299484, 'empty': 0, 'cut': 0, 'complete': 299484, 'other_predecessor': 0, 'pairs': 299484, 'labels': 1729826}]
+2026-12-24T13:25:15+08:00

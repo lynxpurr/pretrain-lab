@@ -1,0 +1,6 @@
+queue,pairs,writes,labels,ask,ask_extra,restate,unsupported,other,uncertain
+prior_context,3,3,1196,0,0,0,0,0,0
+ask_cue,1101,1112,25374,30,0,0,2,0,0
+ask_with_extra,116,118,9660,5,5,0,0,0,0
+instruction_cue,199,248,2131,0,0,1,0,0,0
+inspect_other,1042,1042,50186,0,0,2,24,7,1

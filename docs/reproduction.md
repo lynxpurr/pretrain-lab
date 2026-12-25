@@ -322,6 +322,56 @@ For an unknown candidate without seed metadata the pairing relies on
 the command-line seed. New model identities cannot be independently
 verified without the corresponding weights.
 
+The [F16 retention review](../reports/v3-keep-20261224-f16/README.md)
+rebuilds the anonymous screening sheet and reconciles earlier labels
+using only Python 3.11 or newer and the repository. The [F17 training
+inventory](../reports/v3-audit-20261224-f17/README.md) uses NumPy and
+tokenizers for controls and public table checks.
+
+```bash
+python3 -IB tests/test_retention_audit.py
+bash reports/v3-keep-20261224-f16/verify.sh
+bash reports/v3-audit-20261224-f17/verify.sh
+```
+
+With the original v2e and S2 data, tokenizer, T4 interval index and
+replication inputs available locally, append `--local` to the F17
+command to reconstruct its three tables from packed inputs. The check
+reads existing labels and does not load model weights.
+
+The [F18 sample review](../reports/v3-audit-20261224-f18/README.md)
+publishes aggregate counts and finite-population checks. From the
+repository root, these commands use only the Python standard library.
+
+```bash
+python3 -IB tests/test_quality_design.py
+python3 -IB reports/v3-audit-20261224-f18/verify.py
+```
+
+With NumPy and tokenizers installed, run
+`.venv-pre/bin/python -IB tests/test_quality_frame.py` to check the
+stratification rules. Full replay with `verify.py --local` also needs
+the original F17 inputs and the private F18 draw and review files. It
+regenerates both samples and reuses the recorded decisions. The public
+check cannot validate the underlying semantic judgments.
+
+The [F19 source audit](../reports/v3-audit-20261224-f19/README.md)
+includes a standard-library check of source counts and sampling intervals.
+The synthetic tests need NumPy and tokenizers.
+
+```bash
+python3 -IB reports/v3-audit-20261224-f19/verify.py
+.venv-pre/bin/python -IB tests/test_translation_provenance.py
+```
+
+At the original workstation use the virtual environment to run the
+F19 verification script with `--local` for a fresh join against the
+private source map or `--rebuild` for a new historical packing replay.
+Both require the original inputs, private exclusions and review files.
+The full replay also uses the historical Git object and existing
+validation split. The tools write to temporary or new local directories
+and leave the training files unchanged.
+
 The full local checks below also require the original research weights,
 the corresponding `out/` directories and the evaluation environment.
 They verify archived outputs and rebuild the comparisons without running

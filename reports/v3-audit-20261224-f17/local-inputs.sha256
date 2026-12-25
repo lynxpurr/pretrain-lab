@@ -1,0 +1,5 @@
+d78596d2d526090455da5a8dbd4d2544bc3206d77153b71ed843062ec2cd9e13  data/sft-mix-v2e/meta.json
+e111ce68e2babd048042d834f07d977508e877fa5e91fe4fda74525ec367dadc  data/sft-mix-v2e/SHA256SUMS
+3f32114cac7f1004b885e56fd7b6e7c95b2d842e5f2bb82acd4abefc8c442004  out/v3-short/20261221-p1/s2/SHA256SUMS
+05e9ef17eda551bf76cd90fc74ae10fdd4486e58b9289ce2ed8554e24d2066c6  data/tokenizer-32k/tokenizer.json
+54fe8b0e3d94cb2479afa195b69d8ca9dd61bc81cf027ceb7695c62e1dce2490  out/v3-audit/20261223-t4/local/intervals.csv

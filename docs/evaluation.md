@@ -5,7 +5,7 @@ and the [verification report](../reports/2026-12-19-v110-repro.md).
 Sections 3–6 preserve the earlier 3B-base experiments and review history.
 The [December 21 sampler screen](#12-sampler-screen-2026-12-21) used the
 released model as a reference. It did not change the release.
-Sections 13–24 cover the local short-answer studies, the
+Sections 13–27 cover the local short-answer studies, the
 [limits of the field review](#18-coverage-of-the-field-review-2026-12-22)
 and the [copy regressions](#22-training-data-overlap-and-copy-regressions-2026-12-23).
 
@@ -722,3 +722,74 @@ normally ended phrase matches.
 The [F15 regression reader](../reports/v3-keep-20261224-f15/README.md)
 returns separate results for three d1 pools and F13. It uses recorded
 natural-sentence answers, with no new inference or change to acceptance.
+
+## 25. Retention and supervision audits (2026-12-24)
+
+The [retention audit](../reports/v3-keep-20261224-f16/README.md) checked
+3,612 records from seven checkpoints. Excluding 420 references to earlier
+answers and 252 extended outputs leaves 420 distinct requests per model.
+Different instructions can share the same source sentence. The counts
+below describe repeated observations across models.
+
+| Task | Observations | Normal stop | Passed the combined lexical screen | Confirmed complete in review |
+|---|---:|---:|---:|---:|
+| Translation | 1,820 | 1,746 | 34 | 0 |
+| Notices | 1,120 | 271 | 5 | 2 |
+
+The translation screen checked names, numbers, source repetition, script,
+polarity and explicit time expressions. It could still credit a changed
+action. Notice checks could mistake a generic suggestion for actionable
+preparation. The audit supplemented earlier labels with 90 assistant
+judgments on deduplicated candidates. Unreviewed outputs remain ungraded
+for meaning. No independent blind review was conducted.
+
+None of the [17 conditions](../reports/v3-keep-20261224-f16/tables/feasibility.csv)
+had verified successes in two distinct contexts for each S0 seed. The
+original retention assessment remains indeterminate. The separate
+[supervision audit](../reports/v3-audit-20261224-f17/README.md) checked
+816,134 original and 299,484 additional immediate user and assistant pairs.
+The absence of exact task cues leaves open the possibility of paraphrases.
+
+## 26. Stratified review of training tasks (2026-12-24)
+
+The [F18 audit](../reports/v3-audit-20261224-f18/README.md) sampled
+distinct immediate question-answer pairs and stored occurrences separately
+in 14 strata. The two draws shared 177 pairs. An assistant reviewed
+209 distinct pairs, including 12 from the augmentation. The sample
+deliberately oversampled rare cues.
+
+Of 29 identifiable Chinese-English translation tasks, 12 answers met
+the request, 12 had clear errors and five were uncertain. Another 34
+requests lacked a source text, and 21 of their answers asked for it.
+These counts describe the reviewed sample. The [weighted estimates](../reports/v3-audit-20261224-f18/tables/estimates.csv)
+have wide intervals, especially for missed tasks. Thirty-one additional
+queries were checked after excluding previously sampled normalized
+questions. The new cues are for inspection only. No training records
+were changed and the original retention decision stands.
+
+## 27. Tracing translation supervision to the input (2026-12-24)
+
+Two [historical replays](../reports/v3-audit-20261224-f19/README.md)
+reproduced the four train and validation files and the conversation
+boundaries. The 2,523 flagged turns came from 2,523 different input
+records. Three had earlier dialogue to translate. The other 2,520
+started with a request lacking the text. No clipping or additional
+copies from the writer were found in this group.
+
+Removing prior dialogue and previously reviewed prompts left 2,218
+distinct pairs, 2,270 writes and 79,387 supervised tokens. The three
+draws shared part of their random order. Each selected token was
+linked back to its full response for review.
+
+| Unit | Asked for the source, including examples | Supplied content without a source |
+|---|---:|---:|
+| Distinct adjacent pair | 20/40 | 14/40 |
+| Stored occurrence | 19/40 | 14/40 |
+| Supervised token | 22/40 | 12/40 |
+
+The [intervals](../reports/v3-audit-20261224-f19/tables/estimates.csv)
+cover sampling uncertainty within each frame. They exclude judgment
+error. The assistant reviewed 77 distinct flagged responses and 48
+comparison responses. The estimates cannot establish a training effect.
+The new flags route examples for review only. The original AC5
+retention decision remains indeterminate.
