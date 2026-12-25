@@ -161,6 +161,18 @@ scored zero on exact copying and extraction, so this check stopped before
 testing S2. The [offline copy regression tool](reports/v3-keep-20261224-f15/README.md)
 uses the earlier natural-sentence tasks and keeps their denominators separate.
 
+An [audit of archived translations and notices](reports/v3-keep-20261224-f16/README.md)
+found insufficient verified successes in all 17 baseline conditions.
+The [training-data check](reports/v3-audit-20261224-f17/README.md)
+found translation-related wording in 13,161 original dialogue turns.
+A [stratified review](reports/v3-audit-20261224-f18/README.md)
+found both missed tasks and translation requests without source text.
+The [source replay](reports/v3-audit-20261224-f19/README.md) traced
+2,523 flagged turns to separate original records. Three had material in
+earlier messages. The other 2,520 were already missing the text in the
+local input. Some responses appropriately asked for clarification.
+No examples were removed. The deployed model remains v2e-30b.
+
 [Replication](reports/2026-12-22-v3-replication-closeout/README.md) ·
 [Recheck](reports/2026-12-22-v3-recheck/README.md) ·
 [Review](reports/2026-12-21-s2-review/README.md) ·

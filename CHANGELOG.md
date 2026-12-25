@@ -19,6 +19,22 @@ without model weights. The released checkpoint remains v2e-30b.
 
 ### Local evaluation (2026-12-24)
 
+- [Traced translation requests to the original records](reports/v3-audit-20261224-f19/README.md).
+  Reproduced the historical files and checked all 595,348 conversation
+  boundaries. Added read-only review flags and compared samples of
+  distinct pairs, stored occurrences and supervised tokens.
+
+- [Reviewed training examples](reports/v3-audit-20261224-f18/README.md)
+  using separate draws over distinct pairs and stored occurrences.
+  Added supplemental checks for missed tasks and absent translation
+  sources. Private examples and row-level decisions remain local.
+- [Audited notice and translation retention](reports/v3-keep-20261224-f16/README.md)
+  across 3,612 archived observations. Separated repeated references,
+  extended outputs and conflicting tense examples. None of the 17 conditions
+  supported a cross-context acceptance baseline.
+- [Checked the corresponding training cues](reports/v3-audit-20261224-f17/README.md)
+  in original and added dialogues. Included an independent check of the
+  original pair boundaries. No new inference or training was performed.
 - Completed the [F14 switching baseline](reports/v3-keep-20261224-f14/README.md).
   No exact answers were observed across 1,536 requests. The protocol stopped
   the comparison before candidate inference.

@@ -1,0 +1,16 @@
+source,field,judgment,reviewed
+base,combined_task,error,7
+base,combined_task,ok,2
+base,negation,ok,2
+base,person,ok,6
+base,person_and_quantity_task,error,2
+base,person_and_quantity_task,ok,4
+base,predicate,error,11
+base,predicate,ok,16
+base,predicate,unknown,9
+base,preparation,error,1
+base,quantity,error,2
+base,quantity,ok,12
+base,quantity,unknown,3
+base,time,error,4
+base,time,ok,8

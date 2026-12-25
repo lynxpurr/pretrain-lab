@@ -1,0 +1,10 @@
+pool,view,population,n,distinct
+missing,pair,2218,40,40
+missing,write,2270,40,40
+missing,label,79387,40,40
+to_zh,pair,159,12,12
+to_zh,write,314,12,11
+to_zh,label,18886,12,12
+to_en,pair,78,12,12
+to_en,write,129,12,12
+to_en,label,8520,12,10

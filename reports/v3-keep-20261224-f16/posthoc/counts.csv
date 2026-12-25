@@ -1,0 +1,13 @@
+task,view,lang,n,ended,literal,ended_literal,source_echo,source_in_answer,literals,clean,directed,negative,negative_joint,joint,reference,role,factual,advice,proxy,wide,reviewed,confirmed
+translate,nonrepeat,en,448,435,403,391,275,309,,93,43,224,3,43,0,,,,33,68,68,0
+translate,nonrepeat,zh,1372,1311,1291,1230,1146,1279,,12,2,686,0,2,0,,,,1,65,65,0
+translate,nonrepeat,both,1820,1746,1694,1621,1421,1588,,105,45,910,3,45,0,,,,34,133,133,0
+translate,without_conflicts,en,420,408,375,364,256,289,,85,40,210,3,40,0,,,,33,60,60,0
+translate,without_conflicts,zh,1344,1290,1264,1210,1127,1252,,12,2,672,0,2,0,,,,1,64,64,0
+translate,without_conflicts,both,1764,1698,1639,1574,1383,1541,,97,42,882,3,42,0,,,,34,124,124,0
+long,nonrepeat,en,560,266,,,,,253,66,,,,,,186,23,30,5,161,200,2
+long,nonrepeat,zh,560,5,,,,,53,1,,,,,,25,0,32,0,1,2,0
+long,nonrepeat,both,1120,271,,,,,306,67,,,,,,211,23,62,5,162,202,2
+long,without_conflicts,en,560,266,,,,,253,66,,,,,,186,23,30,5,161,200,2
+long,without_conflicts,zh,560,5,,,,,53,1,,,,,,25,0,32,0,1,2,0
+long,without_conflicts,both,1120,271,,,,,306,67,,,,,,211,23,62,5,162,202,2

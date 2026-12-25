@@ -106,6 +106,10 @@ reports/**/*.tmp
 !/specs/2026-12-23-v3-integration.md
 !/specs/2026-12-24-v3-f14-switch.md
 !/specs/2026-12-24-v3-f15-copy-regression.md
+!/specs/2026-12-24-v3-f16-retention.md
+!/specs/2026-12-24-v3-f17-supervision.md
+!/specs/2026-12-24-v3-f18-quality.md
+!/specs/2026-12-24-v3-f19-provenance.md
 
 # 第二复核工作区（盲化标签；完成后只发布 report/labels）
 /review/

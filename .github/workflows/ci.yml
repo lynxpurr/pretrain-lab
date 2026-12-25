@@ -37,6 +37,17 @@ jobs:
           python -I tests/test_copy_regression.py
           bash reports/v3-keep-20261223-f12/verify.sh
 
+      - name: Recompute the archived retention audit
+        run: |
+          python -I tests/test_retention_audit.py
+          PYTHON=python bash reports/v3-keep-20261224-f16/verify.sh
+
+      - name: Check the stratified review and finite-population bounds
+        run: |
+          python -I tests/test_quality_design.py
+          python -I reports/v3-audit-20261224-f18/verify.py
+          python -I reports/v3-audit-20261224-f19/verify.py
+
       - name: Shell syntax
         run: for f in scripts/*.sh; do bash -n "$f"; done
 
@@ -75,9 +86,13 @@ jobs:
           python -I tests/test_sft_support.py
           python -I tests/test_copy_pilot.py
           python -I tests/test_switch_pilot.py
+          python -I tests/test_quality_frame.py
+          python -I tests/test_translation_provenance.py
       - name: Recompute the archived field review
         run: PYTHON=python bash reports/v3-review-20261222-d3/verify.sh
       - name: Recompute the paired sentence copy pilot
         run: PYTHON=python bash reports/v3-keep-20261223-f13/verify.sh
       - name: Recompute the same-line switching baseline and stopping decision
         run: PYTHON=python bash reports/v3-keep-20261224-f14/verify.sh
+      - name: Check supervision inventory and lexical controls
+        run: PYTHON=python bash reports/v3-audit-20261224-f17/verify.sh
